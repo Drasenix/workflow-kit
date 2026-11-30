@@ -41,7 +41,7 @@ Et côté projet consommateur :
 <projet>/
 ├─ workflow-kit/            # le kit, gitignoré par le projet ; son core/ est lu en direct
 ├─ .opencode/               # GÉNÉRÉ (runtime opencode), gitignoré : agents, commandes, skills
-├─ .claude/                 # runtime Claude Code : agents + skills GÉNÉRÉS (agents/* et skills/* gitignorés)
+├─ .claude/                 # runtime Claude Code : agents, skills, commandes GÉNÉRÉS (agents/*, skills/*, commands/* gitignorés)
 ├─ .agents/                 # COMMITÉ : conventions, glossaire, specs, templates…
 ├─ AGENTS.md                # COMMITÉ
 ├─ CLAUDE.md                # COMMITÉ : un bloc géré par le kit (runtime claude)
@@ -81,7 +81,7 @@ Contraste à retenir :
 
 ### 3.1 Point d'entrée
 
-Une CLI Node (Node ≥ 18, aucune dépendance), `workflow-kit/bin/workflow-kit.mjs` :
+Une CLI Node (Node ≥ 18.3, aucune dépendance ; liste complète : `--help`), `workflow-kit/bin/workflow-kit.mjs` :
 
 - **Nouveau projet** : `init` (interactif si les options manquent).
 - **Mise à jour des seeds et régénération des adaptateurs** : `sync`.
@@ -89,7 +89,9 @@ Une CLI Node (Node ≥ 18, aucune dépendance), `workflow-kit/bin/workflow-kit.m
 - **Contrôle d'un fichier de feature** : `check <fichier>` ; fichiers meta du projet seuls : `check-meta` (skill `controle-livraison`) : spec parallèle (`--spec`), référence des utilitaires (`--utilitaires`, si elle déclare le format `.agents/ecrire-un-utilitaire.md` : titres, champs, sommaire `.agents/reference-utilitaires-sommaire.md` à jour (régénéré par `node .agents/verifier-utilitaires.mjs --sommaire`), méthodes citées déclarées dans le code, ni numéro de ligne ni historique), références mortes (`--refs`).
 - **Dérive de la spec** (étape 0 de `/raffiner`) : `derive --regles <SP-*> --fichiers <chemins>` liste les commits d'autres auteurs à relire.
 - **Sans le kit** (collaborateur, session cloud) : la synchronisation pose dans le projet des copies autonomes, toujours écrasées, à ne pas modifier : `.agents/specs/verifier-spec.mjs` (contrôle de la spec parallèle, tests cités compris, Node seul, toute techno) et `.agents/specs/ecrire-une-regle.md` (format d'une entrée) ; `.agents/verifier-utilitaires.mjs` (contrôle de la référence des utilitaires, méthodes citées comprises, Node seul, toute techno) et `.agents/ecrire-un-utilitaire.md` (format d'une entrée, lecture). `check-meta` signale une copie périmée.
+- **Plan et revue** (étapes 3 et 5) : `recherches <terme…>` écrit la ligne « Recherches » du plan, `tolerances <fichier…>` la ligne « Tolérances » (`--bilan` : variation par règle depuis le départ de la branche, pour la revue) ; `regles` régénère le sommaire `.agents/regles-architecture.md` depuis les tests d'architecture.
 - **Compaction d'un fichier de feature clos** : `compact <fichier>` (skill `compacter-feature`).
+- **Worktree** : `worktree` équipe un worktree git (voir § 3.6).
 - **Clôture d'une recette** : `cloturer-recette <feature>` (skill `cloturer-recette`), depuis le checkout principal.
 
 Exemple :
@@ -106,8 +108,8 @@ Si le kit n'est pas encore dans le projet, lancer la commande depuis une copie d
 2. **Matérialise les seeds** : `packs/<stack>/agents/**` + `project/agents/**` → `.agents/`, et `project/AGENTS.md` → `AGENTS.md`. Ajoute ou met à jour ensuite le bloc géré d'`AGENTS.md` (`project/AGENTS.bloc.md`), même quand le fichier existait déjà.
 3. **Génère les adaptateurs** demandés :
    - `opencode` : `.opencode/{agents,command,skills}` (commandes du core et du pack) et fusion de `opencode.json` (permissions `agent.<agent principal>.permission.task` des subagents du Build et du raffineur, `instructions: [".agents/workflow-commands.md"]`). Le reste (`plugin`, `mcp`) est préservé.
-   - `claude` : `.claude/{agents,skills}`, un bloc géré dans `CLAUDE.md` (imports `@AGENTS.md` et `@.agents/workflow-commands.md`) et un dans `.worktreeinclude`, et dans `.claude/settings.json` les seules clés `attribution.commit` et `worktree.symlinkDirectories` (voir § 3.6). Le reste de ces fichiers n'est jamais touché.
-4. **Complète le `.gitignore`** : `workflow-kit` (sans `/` final, pour couvrir aussi le lien d'un worktree), `.opencode`, et pour Claude `.claude/agents/*` et `.claude/skills/*` (le reste de `.claude/`, par ex. `settings.json`, n'est pas ignoré ; pour versionner un agent ou une skill à toi, ajoute une exception `!.claude/skills/ma-skill/`).
+   - `claude` : `.claude/{agents,skills,commands}` (une commande qui a une skill du même nom n'est pas dupliquée), un bloc géré dans `CLAUDE.md` (imports `@AGENTS.md` et `@.agents/workflow-commands.md`) et un dans `.worktreeinclude`, et dans `.claude/settings.json` les seules clés `attribution.commit` et `worktree.symlinkDirectories` (voir § 3.6). Le reste de ces fichiers n'est jamais touché.
+4. **Complète le `.gitignore`** : `workflow-kit` (sans `/` final, pour couvrir aussi le lien d'un worktree), `.opencode`, et pour Claude `.claude/agents/*`, `.claude/skills/*` et `.claude/commands/*` (le reste de `.claude/`, par ex. `settings.json`, n'est pas ignoré ; pour versionner un agent ou une skill à toi, ajoute une exception `!.claude/skills/ma-skill/`).
 5. **Réécrit les anciens chemins** `.opencode/…` et `.workflow/…` cités dans `.agents/**.md` et `AGENTS.md` (voir `docs/mise-a-jour.md`, « Migration »).
 6. **Crée `.agents/feature/`** et affiche la checklist post-installation.
 
