@@ -121,7 +121,7 @@ Si le kit n'est pas encore dans le projet, lancer la commande depuis une copie d
 - `--force` (ou `--on-conflict overwrite`) écrase aussi les fichiers projet.
 - `.agents/doublons/` reste visible dans `git status` (à traiter à la main, puis supprimer).
 - `CLAUDE.md` : seul le bloc entre les marqueurs `<!-- workflow-kit:start -->` et `<!-- workflow-kit:end -->` est géré par le kit. Si `CLAUDE.md` est un lien (par ex. vers `AGENTS.md`), le kit n'y écrit pas.
-- `AGENTS.md` : jamais écrasé, mais son bloc `workflow-kit` (règles du workflow : workflow présent, règle `SP-*` consignée hors d'une étape de feature) est ajouté ou mis à jour à chaque `sync`. C'est le seul fichier lu par tous les outils, y compris ceux d'un collègue qui ne suit pas le workflow : une règle née du workflow va dans `project/AGENTS.bloc.md`, jamais dans le modèle `project/AGENTS.md`, que les projets déjà installés ne reçoivent pas. `check-meta` signale un bloc absent ou périmé.
+- `AGENTS.md` : jamais écrasé, mais son bloc `workflow-kit` (règles du workflow : workflow présent, règle `SP-*` consignée hors d'une étape de feature, présentation des pauses et des questions) est ajouté ou mis à jour à chaque `sync`. C'est le seul fichier lu par tous les outils, y compris ceux d'un collègue qui ne suit pas le workflow : une règle née du workflow va dans `project/AGENTS.bloc.md`, jamais dans le modèle `project/AGENTS.md`, que les projets déjà installés ne reçoivent pas. `check-meta` signale un bloc absent ou périmé.
 
 ### 3.4 Après l'installation (manuel)
 
