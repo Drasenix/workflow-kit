@@ -98,6 +98,32 @@ Deux phases, **chacune dans sa session** :
 
 Pas à pas, retour au raffinement en cas de trou métier, features ouvertes avant ce modèle : `docs/guide.md` § 4.1 et `docs/mise-a-jour.md`.
 
+### Avant : cadrer un sujet trop large pour une feature (cadrage PO)
+
+Un sujet encore flou ou trop gros pour une seule feature (un module, une refonte, des règles que le client doit trancher) se **cadre** d'abord, en amont du workflow : c'est le travail du Product Owner, d'où le nom.
+
+1. **`/cadrage-po [sujet]`** ouvre un **chantier** : un dossier `.agents/feature/<domaine>/<sujet>/` avec trois fichiers temporaires, `SPECS.md` (règles en vigueur, user stories, comportement actuel, questions), `BACKLOG.md` (découpage en lots et releases) et `FICHE-REUNION.md` (support brut de la réunion client).
+2. **Les questions** sont le cœur du cadrage : chacune passe de `[INCONNU]` à `[HYPOTHESE]` puis `[VALIDE]`. `@doc` écarte celles que la spec ou une règle `SP-*` tranche déjà ; `@explorateur` établit une seule fois le comportement actuel.
+3. **Réunion client**, puis consignation des décisions dans `SPECS.md`.
+4. **`/cloturer-chantier`** (session Build, sur « go ») : les décisions deviennent des règles `SP-*` de la spec parallèle, chaque lot devient un fichier `LOT-<nn>-<slug>.md`, les trois fichiers du chantier sont supprimés.
+5. **Chaque lot se mène ensuite comme une feature** : `/raffiner le lot <nn> du chantier <sujet>`. Le raffineur refuse un lot tant que le chantier n'est pas clos.
+
+Détail (lentilles de détection des questions, contrôles avant envoi, garde-fous) : `docs/guide.md` § 5.2.
+
+### Après la livraison : recette et dossier client
+
+Une fois la feature en `DONE-*`, le Build **propose** (jamais imposé) :
+
+| Commande | Ce qu'elle produit |
+|---|---|
+| `/compacter-feature` | Le fichier de feature clos, débarrassé de ce qui ne servait qu'à la réalisation |
+| `/recette [feature ou chantier]` | Une **recette manuelle** : scénarios utilisateur (Étant donné / Quand je / Alors je dois voir) tirés des `DONE-*`, jeu de données jetable, fiche de recette à part. Le tout sur une branche `recette/<feature>`, jamais fusionnée vers la production |
+| `/recette-navigateur [feature]` | La même recette **jouée par l'agent** dans le navigateur : captures, constats OK / KO, et un PDF de recette en langage métier pour le client, livrés hors dépôt |
+| `/spec-pdf-feature [feature]` | La **note de synthèse** du client (PDF : ce que fait le produit, règles en vigueur, état final seulement) et la page « À lire d'abord » du dossier envoyé |
+| `/cloturer-recette [feature]` | Une fois la recette close : retire le worktree, son environnement et la branche `recette/<feature>`, sans toucher au dossier de livraison |
+
+`/recette` et `/recette-navigateur` viennent du **pack** (skills techno dans `.agents/skills/`, car un jeu de données et un navigateur dépendent de la stack) : complètes dans `laravel-livewire`, en squelette dans `_blank`, absentes d'`electron-react-ts` pour l'instant ; les autres, du `core/`. Détail : `docs/guide.md` § 5.5, 5.7 à 5.9.
+
 ## Écrasement & sécurité
 
 | Zone | Emplacement | Si la cible existe |

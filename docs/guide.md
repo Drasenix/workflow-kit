@@ -256,7 +256,7 @@ Chargées **à la demande** (via leur `description`), jamais systématiquement. 
 - `controle-livraison` — contrôle mécanique d'un fichier de feature (Progression, Definition of Ready, traces non tranchées, fichiers meta). → `/controle-livraison`
 - `retouche` — petite modification hors workflow, menée par l'agent principal seul ; sur demande explicite uniquement (§ 5.6). → `/retouche`
 - `spec-pdf-feature` — dossier client d'une feature livrée : note de synthèse (PDF) et page « À lire d'abord » : règles en vigueur, langage métier, état final seulement (§ 5.7). → `/spec-pdf-feature`
-- `cloturer-recette` — clôture d'une recette livrée : environnement du worktree, worktree, branche `recette/<feature>` locale et distante, résidus (§ 5.8). → `/cloturer-recette`
+- `cloturer-recette` — clôture d'une recette livrée : environnement du worktree, worktree, branche `recette/<feature>` locale et distante, résidus (§ 5.9). → `/cloturer-recette`
 
 ### 4.5 Les 12 slash-commandes (`core/commands/*.md`)
 
@@ -279,7 +279,7 @@ Chaque skill du kit dispose d'une **slash-commande** `/nom` : c'est le raccourci
 
 Elles prennent `$ARGUMENTS` et demandent la précision manquante si besoin.
 
-Un pack peut ajouter des commandes pour ses skills techno (`packs/<stack>/commands/*.md`, générées au même endroit) : les packs `laravel-livewire` et `_blank` fournissent `/recette` (skill `recette`, `.agents/skills/recette/SKILL.md`) et `/recette-navigateur` (skill `recette-navigateur` : la recette jouée par l'agent dans le navigateur, avec captures, constats et un PDF de recette écrit pour la cliente).
+Un pack peut ajouter des commandes pour ses skills techno (`packs/<stack>/commands/*.md`, générées au même endroit) : les packs `laravel-livewire` et `_blank` fournissent `/recette` (skill `recette`, `.agents/skills/recette/SKILL.md`) et `/recette-navigateur` (skill `recette-navigateur` : la recette jouée par l'agent dans le navigateur, avec captures, constats et un PDF de recette écrit pour la cliente) ; voir § 5.8.
 
 ### 4.6 Fichiers du projet (`.agents/`) et leur rôle
 
@@ -445,7 +445,25 @@ SOCLE (consult-workflow)            index.md · agent-workflow.md · agent-build
 **Exemple** : `/spec-pdf-feature facturation/prepaiement`. L'agent demande où livrer et comment imprimer, lit les deux `DONE-*` et les treize règles en vigueur qu'ils citent, relance le test global, rédige une note de deux pages (la facture, l'écran, le contrôle des factures de plusieurs mois, les achats ponctuels, les treize règles, ce qui n'est pas touché), retire du texte un « initialement » repéré par le contrôle, puis livre le PDF et rend son rapport.
 
 
-### 5.8 `cloturer-recette` — jeter une recette livrée
+### 5.8 `recette` et `recette-navigateur` — vérifier une feature livrée comme un utilisateur
+
+Deux skills **du pack** (`.agents/skills/`, commandes `/recette` et `/recette-navigateur`) : préparer un jeu de données et piloter un navigateur dépend de la stack. Le pack `laravel-livewire` les fournit complètes ; `_blank` en donne le squelette à compléter ; `electron-react-ts` ne les a pas encore (partir du squelette de `_blank`).
+
+**`recette` — écrire la recette.** Après une feature passée en `DONE-*` (ou un chantier dont tous les lots sont livrés) :
+1. lire les `DONE-*` du périmètre (résumé métier, GWT, edge cases, règles `SP-*`) et les commits livrés, pour cerner ce que l'utilisateur **voit** ;
+2. en tirer des **scénarios utilisateur** regroupés par parcours (Étant donné / Quand je / Alors je dois voir, et ce que chacun couvre) : nominal, erreur, cas limites, non-régression ; ce qui ne se joue pas à la main est listé à part ;
+3. créer un **jeu de données jetable** (seeder isolé et idempotent, jamais branché sur les seeders du projet) quand l'état de départ n'est pas atteignable par l'interface ;
+4. écrire la **fiche de recette**, en langage métier, dans un fichier à part (`RECETTE.md` d'un chantier, `RECETTE-<slug>.md` à côté d'un `DONE`), avec un tableau `## Constats` vide.
+
+Seeder et fiche vivent sur une branche **`recette/<feature>`**, jamais fusionnée vers la production. Garde-fous : environnement local uniquement, aucun code métier touché (la recette vérifie, elle ne corrige pas).
+
+**`recette-navigateur` — la faire jouer par l'agent.** À partir de la fiche (sans fiche, l'agent propose `/recette` : les scénarios ne s'improvisent pas), l'agent déroule chaque scénario dans un navigateur piloté : actions réelles dans l'interface, texte relevé puis capture, vérifications hors écran (boîte mail de développement, services externes en lecture seule), constat `OK`, `KO` ou `Non joué`. Il livre, **hors dépôt** : les captures, un README technique, et un **PDF de recette écrit pour le client** (aucun terme technique, contrôle mécanique des termes ; un KO n'y figure qu'avec l'accord de l'utilisateur). Dans le dépôt, il ne touche qu'au tableau `## Constats` de la fiche. Garde-fous : aucune écriture manuelle en base, aucune correction de code, constats honnêtes (jamais un KO maquillé en OK).
+
+**Ensuite** : `/spec-pdf-feature` pour la note de synthèse (§ 5.7), puis, la recette close, `/cloturer-recette` (§ 5.9).
+
+**Exemple** : `/recette facturation/prepaiement` écrit six scénarios en deux parcours et un seeder, commités sur `recette/prepaiement` ; `/recette-navigateur facturation/prepaiement` les joue, trouve un libellé de bouton différent de la fiche (KO), demande s'il faut attendre la correction avant de produire le PDF, puis livre captures, README et PDF dans le dossier de recettes.
+
+### 5.9 `cloturer-recette` — jeter une recette livrée
 
 **But** : une branche `recette/<feature>` porte la fiche de recette, le seeder jetable et les constats ; elle ne part jamais en production. Une fois la recette livrée (PDF et captures dans le dossier de livraison, hors dépôt), il reste un worktree, son environnement (services, conteneurs, volumes), la branche en local et sur `origin`, et quelques résidus de l'agent. La skill retire tout cela en une commande, sans toucher au dossier de livraison.
 
