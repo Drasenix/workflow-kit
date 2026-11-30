@@ -77,7 +77,7 @@ node workflow-kit/bin/workflow-kit.mjs init --target C:\www\mon-projet --stack l
 1. **Place le kit** dans `<projet>/workflow-kit/` (clone, sinon copie locale sans `.git`) ; la stack et les runtimes sont notés dans `workflow.config.json`.
 2. **Matérialise** `.agents/` (seeds projet) + `AGENTS.md`, puis ajoute ou met à jour le **bloc géré d'`AGENTS.md`** (règles du workflow, source `project/AGENTS.bloc.md`), et pose les **copies tenues par le kit**.
 3. **Génère les adaptateurs** demandés : `.opencode/` + fusion de `opencode.json` (permissions subagents + `instructions: [".agents/workflow-commands.md"]`), et/ou `.claude/` (agents, skills, commandes) + blocs gérés de `CLAUDE.md` et `.worktreeinclude` + deux clés de `.claude/settings.json`.
-4. **Complète le `.gitignore`** (`workflow-kit` et `.opencode`, sans `/` final pour couvrir aussi le lien d'un worktree, et pour Claude `.claude/agents/*`, `.claude/skills/*`, `.claude/commands/*`).
+4. **Complète le `.gitignore`** (`workflow-kit` et `.opencode`, sans `/` final pour couvrir aussi le lien d'un worktree ; une ancienne ligne `workflow-kit/` est élargie sur place, pas doublée ; et pour Claude `.claude/agents/*`, `.claude/skills/*`, `.claude/commands/*`).
 5. **Migre** les anciens chemins `.opencode/…` et `.workflow/…` des fichiers du projet (voir `docs/mise-a-jour.md`).
 6. Crée `.agents/feature/` et rappelle la checklist.
 
