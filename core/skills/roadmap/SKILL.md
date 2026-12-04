@@ -68,7 +68,7 @@ Le **cadre de décision**, en tête du fichier, dit qui décide du contenu, ce q
    - **petit sujet** : une seule activité, aucune notion métier absente de `.agents/domain-glossary.md` (grep ciblé du terme) ;
    - **gros thème** : plusieurs activités, ou une notion métier nouvelle.
 5. **Gros thème** : tenter d'abord un **découpage** en cartes plus petites (par étape du parcours, par règle, cas simple puis cas complexe). Découpage possible → le proposer (cartes à ajouter à la place de la carte d'origine, retirée par `roadmap retirer`). Impossible sans comprendre le domaine → le thème part en cadrage.
-6. **Préparer la story** : proposer, pour la carte à tirer, sa formulation (qui, quoi, **pour que**) et la liste des critères déjà connus (ses lignes `Décision`), en langage métier. L'utilisateur corrige ; la valeur s'écrit par `roadmap maj C-nnn --pour-que "…"`. Les scénarios détaillés ne s'écrivent pas ici : c'est le raffinement (exemples, cas limites, questions).
+6. **Valeur** : si la carte à tirer n'a pas de `Pour que`, en proposer un ; l'utilisateur corrige, puis `roadmap maj C-nnn --pour-que "…"`.
 7. Présenter la carte, la taille jugée et la suite, **attendre l'accord**, puis `roadmap tirer C-nnn` et dire la suite :
    - petit sujet → ouvrir une session de raffinement : `/raffiner C-nnn` ;
    - gros thème → skill `cadrage-po` sur la carte `C-nnn`.
