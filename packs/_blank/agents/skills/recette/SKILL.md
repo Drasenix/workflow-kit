@@ -25,3 +25,4 @@ description: "Recette manuelle post-DONE (feature livree, ou chantier dont tous 
 3. Creer un jeu de donnees jetable si l'etat n'est pas atteignable via l'UI.
 4. Executer en local, ecrire la fiche (avec son tableau `## Constats` vide), commiter sur la branche de recette.
 5. Proposer `/recette-navigateur` pour la faire jouer par l'agent.
+6. **Apres les constats** : un KO est un defaut, corrige tout de suite (`/retouche`, ou une feature si le comportement decide est en cause) ; une remarque qui demande autre chose que ce qui a ete decide est une nouvelle demande : proposer `/roadmap ajouter` si le projet tient une feuille de route (`.agents/feature/ROADMAP.md`).

@@ -242,14 +242,15 @@ Une **nouvelle** session sur l'agent par défaut (le Build) : opencode, l'agent 
 
 Ils ne s'invoquent **pas** entre eux : seul l'agent principal de la session (raffineur ou Build) orchestre. L'utilisateur peut aussi les appeler manuellement avec `@nom`.
 
-### 4.4 Les 11 skills (`core/skills/*/SKILL.md`)
+### 4.4 Les 12 skills (`core/skills/*/SKILL.md`)
 
 Chargées **à la demande** (via leur `description`), jamais systématiquement. Chaque skill est **invocable directement par l'utilisateur** : en la nommant en langage naturel, ou via sa **slash-commande** `/nom` (voir § 4.5).
 
 - `consult-workflow` — socle commun du lazy-loading ; seul, dit où en est une feature et quelle commande lancer. → `/consult-workflow`
 - `raffiner` — fait endosser le rôle du raffineur à l'agent principal (session non lancée sur l'agent raffineur). → `/raffiner`
 - `realiser` — point d'entrée de la réalisation : garde-fous, socle et phase réalisation. → `/realiser`
-- `cadrage-po` — patron PO amont (SPECS / BACKLOG / FICHE-REUNION), et sa clôture. → `/cadrage-po`, `/cloturer-chantier`
+- `roadmap` — feuille de route du projet : ajouter une demande en cartes, tirer la carte suivante, préparer les prochaines (§ 5.10). → `/roadmap`
+- `cadrage-po` — patron PO amont d'un gros thème (SPECS / BACKLOG / FICHE-REUNION), et sa clôture. → `/cadrage-po`, `/cloturer-chantier`
 - `analyse-flashback` — analyse du code à une date passée via tags prod. → `/analyse-flashback`
 - `doc` — questions métier, réponse sourcée en 2 blocs. → `/doc`
 - `compacter-feature` — compaction d'un fichier de feature clos. → `/compacter-feature`
@@ -258,7 +259,7 @@ Chargées **à la demande** (via leur `description`), jamais systématiquement. 
 - `spec-pdf-feature` — dossier client d'une feature livrée : note de synthèse (PDF) et page « À lire d'abord » : règles en vigueur, langage métier, état final seulement (§ 5.7). → `/spec-pdf-feature`
 - `cloturer-recette` — clôture d'une recette livrée : environnement du worktree, worktree, branche `recette/<feature>` locale et distante, résidus (§ 5.9). → `/cloturer-recette`
 
-### 4.5 Les 12 slash-commandes (`core/commands/*.md`)
+### 4.5 Les 13 slash-commandes (`core/commands/*.md`)
 
 Chaque skill du kit dispose d'une **slash-commande** `/nom` : c'est le raccourci avec lequel l'utilisateur l'invoque directement. La commande charge la skill correspondante (`/cloturer-chantier` charge `cadrage-po` pour sa clôture) :
 
@@ -267,6 +268,7 @@ Chaque skill du kit dispose d'une **slash-commande** `/nom` : c'est le raccourci
 | `/consult-workflow` | `consult-workflow` |
 | `/raffiner` | `raffiner` |
 | `/realiser` | `realiser` |
+| `/roadmap` | `roadmap` |
 | `/cadrage-po` | `cadrage-po` |
 | `/cloturer-chantier` | `cadrage-po` (§ « Clôture du chantier ») |
 | `/analyse-flashback` | `analyse-flashback` |
@@ -318,7 +320,7 @@ SOCLE (consult-workflow)            index.md · agent-workflow.md · agent-build
 
 **But** : la phase **PO amont**, avant de découper un sujet en features exécutables.
 
-**Déclencheur** : « je commence [sujet] » en mode cadrage, « mets en place le chantier PO », « prépare une réunion cliente sur [sujet] ».
+**Déclencheur** : une carte de gros thème tirée de la feuille de route (§ 5.10), « je commence [sujet] » en mode cadrage, « mets en place le chantier PO », « prépare une réunion cliente sur [sujet] ». **Un seul thème** par chantier : une liste de demandes (cahier des charges, série de retours) passe d'abord par `/roadmap ajouter`. Le **cadre de décision** de la feuille de route trie les questions : ce qu'il permet de trancher devient une décision interne annoncée au client, la fiche de réunion ne garde que ce que seul le client peut trancher.
 
 **Le patron** : un **dossier de chantier** `<domaine>/<sujet>/` avec 3 fichiers :
 
@@ -337,7 +339,7 @@ SOCLE (consult-workflow)            index.md · agent-workflow.md · agent-build
 2. Réunion cliente       → FICHE-REUNION (décisions)
 3. Consignation          → SPECS §6 (tags + décisions) + §8 (SP-* préparés)
 4. Clôture du chantier   → /cloturer-chantier (session Build, sur « go ») :
-                           SP-* dans la spec parallèle, un LOT-<nn>-<slug>.md par lot,
+                           SP-* dans la spec parallèle, un LOT-<nn>-<slug>.md et une carte par lot,
                            suppression de SPECS, BACKLOG, FICHE-REUNION
 5. Exécution             → /raffiner <lot> (LOT- retiré) + workflow 0→7
 ```
@@ -473,6 +475,30 @@ Seeder et fiche vivent sur une branche **`recette/<feature>`**, jamais fusionné
 
 ---
 
+### 5.10 `roadmap` — la feuille de route
+
+**But** : tenir l'amont du workflow sans tout détailler d'un coup. Une **liste ordonnée et permanente** des évolutions à venir, `.agents/feature/ROADMAP.md` ; on n'affine que ce qui arrive (affinage du haut du backlog, story mapping, flux tiré un par un).
+
+**Le fichier** (gabarit `core/templates/roadmap.md`) : le **cadre de décision** du projet (qui décide du contenu, ce qui se tranche sans le client, rôle des documents du client, horizon de préparation), puis les **cartes** (la première carte `prêt` est la prochaine), puis le **parking** (cartes `bloqué` par un tiers). Une carte :
+
+```
+### C-012 · Corriger le n° d'agrément imprimé
+- Activité : Documents
+- Classe : urgent
+- État : à éclaircir
+- Source : relevé du 2026-12-03
+- Question : Quel numéro est en vigueur ?
+```
+
+**Mécanique et jugement** : la commande `workflow-kit roadmap` tient le format (numéros jamais réutilisés, valeurs fermées, une seule carte `en cours`, retrait des cartes livrées, contrôle) ; la skill juge (découper une demande, formuler le besoin, proposer un rang, juger la taille).
+
+**Les trois actions** :
+- `ajouter` : une demande devient des cartes (titre = besoin, pas solution ; deux questions au plus) ; un défaut sur du livré n'est pas une carte ;
+- `suivante` : tirer la première carte `prêt` ; petit sujet → `/raffiner C-nnn` (la feature porte `> Carte : C-nnn` en en-tête) ; gros thème → découpage en cartes, sinon `cadrage-po` ;
+- `préparer` : sur les prochaines cartes choisies (horizon du cadre), chaque question devient une décision à annoncer, une recherche sourcée, une question du message au client, ou disparaît.
+
+**Raccordements** : l'étape 7 lance `roadmap livrer` ; toute écriture rattrape une carte citée par un `DONE-*` ou `ABANDON-*` ; à l'arrêt 1, le raffineur propose de réduire une carte trop grosse (commandes `roadmap ajouter` que l'utilisateur lance) ; une recette ou une retouche qui fait apparaître une nouvelle demande propose `/roadmap ajouter` ; la clôture d'un cadrage remplace la carte du thème par les cartes de ses lots ; `roadmap check` (et `check-meta`) signale une règle `SP-*` en attente que rien ne suit.
+
 ## 6. Aide-mémoire
 
 | Je veux… | Faire |
@@ -485,7 +511,9 @@ Seeder et fiche vivent sur une branche **`recette/<feature>`**, jamais fusionné
 | Passer à la réalisation | nouvelle session, puis `/realiser [feature]` |
 | Reprendre une feature | `/raffiner` ou `/realiser` selon sa phase ; « consulte le workflow » pour savoir laquelle |
 | Contrôler une feature | `/controle-livraison` (ou `workflow-kit check <fichier>`) |
-| Cadrer un sujet métier (PO) | `/cadrage-po [sujet]` |
+| Noter une demande, choisir la suite | `/roadmap ajouter`, `/roadmap suivante` |
+| Éclaircir les prochaines cartes | `/roadmap préparer` |
+| Cadrer un gros thème (PO) | `/cadrage-po [carte ou sujet]` |
 | Clôturer un chantier PO (avant le premier lot) | `/cloturer-chantier [dossier]`, session Build |
 | Diagnostiquer un ticket antidaté | `/analyse-flashback [date/domaine]` |
 | Poser une question métier | `/doc [question]` |

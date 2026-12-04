@@ -1,5 +1,5 @@
 ---
-description: Clôture un chantier PO (décisions vers la spec parallèle, un fichier LOT-* par lot, suppression de SPECS/BACKLOG/FICHE-REUNION)
+description: Clôture un chantier PO (décisions vers la spec parallèle, un fichier LOT-* et une carte de feuille de route par lot, suppression de SPECS/BACKLOG/FICHE-REUNION)
 ---
 
 Charge la skill `cadrage-po`, puis déroule sa section « Clôture du chantier » pour le dossier suivant : $ARGUMENTS

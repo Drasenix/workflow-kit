@@ -9,11 +9,19 @@ Patron **réutilisable** pour cadrer un sujet métier de bout en bout (travail d
 
 ## Déclenchement
 
+- Une **carte de gros thème** tirée de la feuille de route (`/roadmap suivante`, carte `en cours`).
 - « je commence [sujet] » en mode **cadrage** (pas une feature).
 - « mets en place le chantier PO », « consolide les specs de [sujet] ».
 - « nouvelle US/spec à cadrer », « prépare une réunion cliente sur [sujet] ».
 - Demande d'initialiser le trio `SPECS` / `BACKLOG` / `FICHE-REUNION`.
 - **Clôture** : `/cloturer-chantier <dossier>`, « clôture le chantier [sujet] », ou le raffineur qui la réclame au démarrage d'un lot (§ « Clôture du chantier »).
+
+## Entrée : une carte, un seul thème
+
+- **Un seul thème par chantier.** Quand le projet tient une feuille de route (`.agents/feature/ROADMAP.md`, skill `roadmap`), le thème est celui d'une carte `en cours` (`node workflow-kit/bin/workflow-kit.mjs roadmap show C-nnn`) ; `SPECS.md` porte en en-tête la ligne `> Carte : C-nnn`.
+- **Une liste de demandes ou plusieurs thèmes** (cahier des charges, série de retours) : pas de cadrage. Proposer `/roadmap ajouter`, qui en fait des cartes ; le cadrage reprend sur **une** carte.
+- **Un seul chantier ouvert à la fois** : un autre dossier de `.agents/feature/` contient encore `SPECS.md` → le signaler et s'arrêter.
+- **Cadre de décision** (en tête de la feuille de route) : il dit ce qui se tranche sans le client. Le lire avant le système de questions.
 
 ## Le patron
 
@@ -107,7 +115,8 @@ Toute Q **créée ou modifiée** — par une lentille, la revue croisée, un sec
 
 - **déjà tranchée** → pas de Q : elle passe en règle (§ 3) ou, si c'est un écart du code, en correction (§ 5) ;
 - **en partie tranchée** → la Q ne porte que sur la part ouverte, avec une ligne *Déjà tranché* (référence) ;
-- **proposition contraire à une `SP-*` en vigueur** → interdite, sauf si elle le dit explicitement : « Revient sur `SP-xx` (décision du …) ».
+- **proposition contraire à une `SP-*` en vigueur** → interdite, sauf si elle le dit explicitement : « Revient sur `SP-xx` (décision du …) » ;
+- **le cadre de décision permet de la trancher** → décision interne `[VALIDE]` (*Décision* : « décision interne du … »), annoncée au client sans lui être posée ; la fiche de réunion ne porte que ce que seul le client peut trancher.
 
 ### Lentilles de détection (par ordre de rendement)
 
@@ -180,8 +189,10 @@ Lien avec le workflow : `SPECS` + `BACKLOG` = phase PO **amont**, qui se termine
    - le transverse à préserver du BACKLOG et les vigilances techniques utiles au lot (section 5 de `SPECS.md`) (`fichier:ligne`, à revérifier par `@explorateur`).
 
    Les Q ouvertes reçues par le lot vont dans `## Questions specs (étape 0)`, en cases `- [ ]` au format du gabarit (source dans la spec officielle + trou), **sans leur numéro Q** : il disparaît avec le chantier.
+
+   **Feuille de route** (si le projet en tient une) : chaque lot devient une carte, dans l'ordre d'exécution, la première juste après la carte du thème : `node workflow-kit/bin/workflow-kit.mjs roadmap ajouter --titre "<intitulé du lot>" --activite "…" --classe <classe de la carte du thème> --etat prêt --source "cadrage <sujet>" --apres <carte précédente>` (`--etat à éclaircir` et une `--question` en une ligne par Q ouverte reçue). Chaque fichier `LOT-*` porte sous sa ligne `> Lot` la ligne `> Carte : C-nnn` de sa carte.
 5. **Vérification** — aucune mention de `SPECS.md`, `BACKLOG.md`, `FICHE-REUNION.md`, ni d'un numéro Q du chantier, hors du dossier du chantier et hors des trois fichiers eux-mêmes (`grep -rn` sur `.agents/`). Toute mention trouvée est réécrite (texte recopié ou `SP-*`) avant de continuer. Puis `node workflow-kit/bin/workflow-kit.mjs check-meta --refs`.
-6. **Suppression** — supprimer `SPECS.md`, `BACKLOG.md`, `FICHE-REUNION.md`, et proposer **un seul commit** (fichiers `LOT-*`, spec parallèle, glossaire, suppressions). L'historique git garde le chantier.
+6. **Suppression** — supprimer `SPECS.md`, `BACKLOG.md`, `FICHE-REUNION.md` ; puis, avec une feuille de route, retirer la carte du thème (`roadmap retirer C-nnn`, possible une fois `SPECS.md` supprimé) et lancer `roadmap check`. Proposer **un seul commit** (fichiers `LOT-*`, spec parallèle, glossaire, feuille de route, suppressions). L'historique git garde le chantier.
 
 ## Instanciation
 
@@ -195,6 +206,7 @@ Lien avec le workflow : `SPECS` + `BACKLOG` = phase PO **amont**, qui se termine
 
 ## Garde-fous
 
+- **Un thème, pas une liste** : un cadrage ne porte que sur un seul thème (§ « Entrée : une carte, un seul thème »).
 - **Pas de `SP-*` sans « go » explicite** : le report dans la spec parallèle se fait à la clôture, sur « go » (même garde-fou que `.agents/reference-utilitaires.md`).
 - **Rien ne cite le chantier** : aucun fichier hors du dossier du chantier ne renvoie à `SPECS.md`, `BACKLOG.md`, `FICHE-REUNION.md` ou à un numéro Q. Ce qui doit survivre est recopié ou porté par un `SP-*` (vérifié à l'étape 5 de la clôture).
 - **Pas d'invention de règle métier** : en cas d'ambiguïté, `[INCONNU]` + question à la cliente — jamais de supposition. Une proposition `[HYPOTHESE]` ne contredit jamais une `SP-*` en vigueur sans le dire (« Revient sur `SP-xx` »).

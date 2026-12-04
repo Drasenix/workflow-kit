@@ -48,6 +48,8 @@ Dire ce qui arrête et proposer `/raffiner` ; l'utilisateur décide de continuer
 - une migration de schéma est nécessaire ;
 - la demande laisse un choix de comportement à trancher (règle métier, cas non prévu) : ne pas le trancher seul.
 
+Un besoin nouveau qui apparaît en chemin, hors du périmètre de la retouche : ne pas élargir la retouche ; proposer `/roadmap ajouter` si le projet tient une feuille de route (`.agents/feature/ROADMAP.md`).
+
 ## Fin
 
 1. **Tests** (avant tout run : `.agents/skills/tests/SKILL.md`) : les tests ciblés de la zone et des usages repérés, puis le test global ; formatage des fichiers modifiés. Commandes : `.agents/workflow-commands.md`. Spec parallèle écrite, ou test renommé ou supprimé : `node .agents/specs/verifier-spec.mjs`, qui doit passer.

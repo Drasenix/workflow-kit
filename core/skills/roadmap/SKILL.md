@@ -1,0 +1,92 @@
+---
+name: "roadmap"
+description: "Feuille de route du projet (.agents/feature/ROADMAP.md) : liste ordonnée des évolutions à venir, une carte par besoin, format tenu par la commande workflow-kit roadmap. Trois actions : ajouter (une demande, un retour, une idée → cartes classées), suivante (tirer la prochaine carte prête et l'orienter vers /raffiner ou cadrage-po), préparer (éclaircir les prochaines cartes : décisions à annoncer ou message court au client). Use when the user says « /roadmap », « ajoute à la roadmap », « on prend quoi ensuite ? », « prépare les prochaines cartes », brings a new client request or idea, or when no feature is active."
+---
+
+# roadmap
+
+Tient la **feuille de route** du projet, `.agents/feature/ROADMAP.md` : la liste ordonnée des évolutions à venir, une **carte** par besoin. La première carte prête est la prochaine à tirer.
+
+- **Le mécanique passe par la commande** `node workflow-kit/bin/workflow-kit.mjs roadmap <action>` : numéros, valeurs, position, retrait des cartes livrées, contrôle. Jamais d'édition des cartes à la main. Seul le **cadre de décision** se remplit à la main, avec l'utilisateur, puis `roadmap check`.
+- **Le jugement revient à cette skill** : découper une demande, formuler le besoin, proposer un rang, juger la taille.
+- **Une carte n'est pas une spécification** : ni détail, ni solution, ni lecture du code. Le détail vient au cadrage (gros thème, skill `cadrage-po`) ou au raffinement (petit sujet, `/raffiner`), quand la carte est tirée.
+
+## Déclenchement
+
+- `/roadmap ajouter <demande>`, « ajoute à la roadmap », une demande du client, une idée, une nouvelle demande repérée en recette ou en retouche → **ajouter**.
+- `/roadmap suivante`, « on prend quoi ensuite ? », aucune feature active → **suivante**.
+- `/roadmap préparer`, « prépare les prochaines cartes » → **préparer**.
+- `/roadmap` seul : afficher `roadmap show`, puis demander l'action.
+
+## La carte
+
+| Champ | Contenu |
+|---|---|
+| Titre | le **besoin** en une phrase, formulé comme un problème (« les antennes ne savent pas qui a modifié un dossier »), pas comme une solution |
+| Activité | l'activité du parcours de l'utilisateur concernée (une colonne de la carte du parcours) |
+| Classe | `urgent` (passe devant tout), `date fixe` (échéance imposée), `standard` |
+| État | `prêt` (on sait quoi faire), `à éclaircir` (au moins une question), `bloqué` (attend un tiers, dit lequel), `en cours` (tirée) |
+| Source | qui l'a demandée, où, quand (« client, mail du 2026-12-03 », « recette de <feature> », « nous ») |
+| Question | une question en une ligne ; deux au plus à la création, seulement celles qui servent à la classer |
+| Décision | ce qui a été tranché, avec qui et quand (« … (nous, 2026-12-05) ») |
+| Posée | date d'envoi des questions au client |
+
+Le **parking** (section `## Parking`) reçoit les cartes bloquées par un tiers : fournisseur, pièce à recevoir, décision du client hors de portée. Une carte en sort par `roadmap maj C-nnn --rang N --etat …` quand le blocage tombe.
+
+Le **cadre de décision**, en tête du fichier, dit qui décide du contenu, ce qui se tranche sans le client, le rôle des documents du client, et l'horizon de préparation. Le lire avant toute proposition : il décide si une question devient une décision à annoncer ou une question au client.
+
+## Ajouter
+
+1. `roadmap show` (cadre et prochaines cartes), puis `grep -n '^### C-' .agents/feature/ROADMAP.md` pour repérer les doublons.
+2. **Découper l'entrée** en besoins distincts, une carte chacun. Un besoin déjà présent → proposer un `roadmap maj` de la carte existante (source ou question ajoutée), pas une nouvelle carte.
+3. **Défauts** : un écart à ce qui a été décidé, ou un bug sur une feature livrée, n'est **pas** une carte. Le signaler à l'utilisateur, qui le corrige tout de suite (`/retouche`, ou une feature si le comportement décidé est en cause). Ne rien rediriger soi-même.
+4. Pour chaque carte : titre, activité, classe, état, source, questions éventuelles (deux au plus).
+5. **Proposer un rang** avec sa raison en une ligne : classe de service, valeur (ce que la carte débloque), dépendance à une autre carte. Une carte bloquée par un tiers va au parking.
+6. Présenter les cartes et leurs rangs, **attendre l'accord**, puis lancer une commande par carte :
+   `node workflow-kit/bin/workflow-kit.mjs roadmap ajouter --titre "…" --activite "…" --classe standard --etat prêt --source "…" [--question "…"] [--rang N | --apres C-nnn | --parking]`
+7. `roadmap check`.
+
+**Jamais** : lire le code, détailler, proposer une solution, poser plus de deux questions par carte.
+
+## Suivante
+
+1. `roadmap show`. Une carte déjà `en cours` → la nommer et s'arrêter : une seule à la fois.
+2. Prendre la **première carte `prêt`** des cartes. Les cartes sautées (`à éclaircir`, `bloqué`) sont nommées, avec la proposition de lancer **préparer**.
+3. **Juger la taille** :
+   - **petit sujet** : une seule activité, aucune notion métier absente de `.agents/domain-glossary.md` (grep ciblé du terme) ;
+   - **gros thème** : plusieurs activités, ou une notion métier nouvelle.
+4. **Gros thème** : tenter d'abord un **découpage** en cartes plus petites (par étape du parcours, par règle, cas simple puis cas complexe). Découpage possible → le proposer (cartes à ajouter à la place de la carte d'origine, retirée par `roadmap retirer`). Impossible sans comprendre le domaine → le thème part en cadrage.
+5. Présenter la carte, la taille jugée et la suite, **attendre l'accord**, puis `roadmap tirer C-nnn` et dire la suite :
+   - petit sujet → ouvrir une session de raffinement : `/raffiner C-nnn` ;
+   - gros thème → skill `cadrage-po` sur la carte `C-nnn`.
+
+**Jamais** : lancer soi-même le raffinement ou le cadrage, tirer une carte qui n'est pas `prêt`.
+
+## Préparer
+
+But : que la chaîne ne s'arrête pas sur une carte à éclaircir.
+
+1. `roadmap show` : présenter les **N prochaines cartes** (N = horizon de préparation du cadre), avec leur état et leurs questions. **L'utilisateur choisit** lesquelles préparer (aucune à N).
+2. Pour chaque question des cartes choisies, une issue parmi quatre :
+   - **le cadre permet de trancher** → proposer une décision, avec sa raison et sa conséquence visible pour l'utilisateur de l'application, à annoncer au client ;
+   - **une source publique répond** (réglementation, norme, documentation d'un service) → chercher, citer l'URL et la date ;
+   - **seul le client peut répondre** → la question rejoint **un message court** au client, rédigé selon la règle de présentation des questions (bloc du kit dans `AGENTS.md`) ;
+   - **la question n'est plus utile** → proposer de la retirer.
+3. Présenter les décisions proposées et le projet de message, **attendre l'accord**.
+4. Reporter par la commande :
+   - décision prise : `roadmap maj C-nnn --decision "… (nous, AAAA-MM-JJ)"` ;
+   - questions restantes : `roadmap maj C-nnn --sans-questions --question "…"` ;
+   - message envoyé : `roadmap maj C-nnn --posee AAAA-MM-JJ` ;
+   - plus aucune question : `roadmap maj C-nnn --etat prêt`.
+5. Réponse du client reçue (plus tard) : mêmes commandes, décision attribuée au client.
+
+**Jamais** : préparer des cartes au-delà de l'horizon, détailler une carte.
+
+## Livraison
+
+Une carte sort de la feuille de route quand sa feature est livrée : l'étape 7 lance `roadmap livrer <fichier DONE->`, qui lit la ligne d'en-tête `> Carte : C-nnn` du fichier livré. Toute écriture de la commande rattrape un oubli (carte citée par un `DONE-*` ou `ABANDON-*`), et `roadmap check` le signale.
+
+## Intégrité
+
+- Toute série de commandes se termine par `roadmap check` ; un `[KO]` se corrige avant de rendre la main.
+- Cette skill n'écrit ni la spec parallèle, ni le glossaire, ni un fichier de feature.

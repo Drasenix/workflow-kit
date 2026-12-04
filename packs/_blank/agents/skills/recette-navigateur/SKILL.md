@@ -28,6 +28,7 @@ description: "Recette jouee par l'agent dans le navigateur a partir d'une fiche 
 1. Preparer : application locale, worker, boite mail de developpement, seeder relance.
 2. Derouler chaque scenario dans un navigateur pilote : texte releve, capture, verifications hors ecran, constat.
 3. Livrer : captures, README, `sources/scenarios.json`, PDF de recette (voir `generer-pdf.py` de la version complete), tableau `## Constats` de la fiche (branche `recette/<feature>`), rapport ; proposer `/spec-pdf-feature`, puis, la recette close, `/cloturer-recette`.
+4. **Apres les constats** : un KO est un defaut, corrige tout de suite (`/retouche`, ou une feature si le comportement decide est en cause) ; une remarque qui demande autre chose que ce qui a ete decide est une nouvelle demande : proposer `/roadmap ajouter` si le projet tient une feuille de route (`.agents/feature/ROADMAP.md`).
 
 ## Contexte local (a completer)
 

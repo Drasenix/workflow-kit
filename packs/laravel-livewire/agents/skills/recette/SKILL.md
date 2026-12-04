@@ -135,6 +135,7 @@ Rempli au passage (à la main, ou par la skill `recette-navigateur`).
 - Commiter seeder et fiche sur la branche de recette (jamais sur la branche de la feature), sur accord de l'utilisateur.
 - Rapporter : branche, fiche, seeder exécuté (identifiants, comptes, URL).
 - Proposer la suite : jouer la recette à la main en remplissant `## Constats`, ou la faire jouer par l'agent (`/recette-navigateur <feature>` : captures, constats, PDF de recette pour le client).
+- **Après les constats** : un KO est un défaut, corrigé tout de suite (`/retouche`, ou une feature si le comportement décidé est en cause) ; une remarque qui demande autre chose que ce qui a été décidé est une nouvelle demande : proposer `/roadmap ajouter` si le projet tient une feuille de route (`.agents/feature/ROADMAP.md`).
 
 ## Contexte local (rappel)
 

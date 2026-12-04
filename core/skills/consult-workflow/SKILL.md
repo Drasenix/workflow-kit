@@ -30,7 +30,8 @@ Lire la Progression de la feature active : l'étape en cours est la **première 
 
 - étape 0 ou 1 (y compris après un retour au raffinement), ou nouvelle feature → `/raffiner [feature]` ;
 - étape 2 à 7 → `/realiser [feature]` ;
-- aucune feature active → lister les lots à venir (`.agents/feature/**/LOT-*.md`, dans l'ordre de leur numéro), chacun **prêt** (chaque lot de sa ligne `dépend de` a son `DONE-<nn>-*.md` dans le même dossier) ou **en attente** du lot nommé, et demander lequel démarrer (`/raffiner [lot ou feature]`) ;
+- aucune feature active, et une feuille de route `.agents/feature/ROADMAP.md` → `/roadmap suivante` ;
+- aucune feature active, sans feuille de route → lister les lots à venir (`.agents/feature/**/LOT-*.md`, dans l'ordre de leur numéro), chacun **prêt** (chaque lot de sa ligne `dépend de` a son `DONE-<nn>-*.md` dans le même dossier) ou **en attente** du lot nommé, et demander lequel démarrer (`/raffiner [lot ou feature]`) ;
 - feature demandée déjà close (`DONE-*`) → dire la suite possible, sans l'imposer : `/recette`, puis `/recette-navigateur`, puis `/spec-pdf-feature` ;
 - un dossier de `.agents/feature/` contient encore `SPECS.md` → le signaler : chantier PO non clos, ses lots se démarrent après `/cloturer-chantier <dossier>` (session Build).
 
@@ -51,6 +52,7 @@ Si la session a déjà mené une phase, la commande de l'autre phase se lance da
 - Fichiers clos ou hors feature : `DONE-*.md`, `ABANDON-*.md`, `IRREPRODUCTIBLE-*.md`, `PLAN-*.md`, `REFACTO-*.md`
 - Docs de chantier PO : `.agents/feature/**/SPECS.md`, `BACKLOG.md`, `FICHE-REUNION.md` (skill `cadrage-po`, lus seulement si l'utilisateur les nomme ou à la clôture du chantier)
 - Lots à venir `LOT-*.md` : listés par l'aiguillage, lus seulement au démarrage de leur raffinement
+- Feuille de route `.agents/feature/ROADMAP.md` : lue par la skill `roadmap` (commande `roadmap show`), jamais chargée par le socle
 - Images `.agents/feature/**/maquettes/**`, living docs `doc/*.md` (opt-in)
 
 ## Profondeur à la demande

@@ -13,6 +13,7 @@ import { verify } from '../lib/verify.mjs';
 import { prepareWorktree } from '../lib/worktree.mjs';
 import { writeSommaireRegles } from '../lib/regles.mjs';
 import { ligneBilanTolerances, ligneTolerancesPlan } from '../lib/tolerances.mjs';
+import * as roadmap from '../lib/roadmap.mjs';
 
 const kitRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -26,7 +27,8 @@ const HELP = `workflow-kit <commande> [options]
                      (si declare), references mortes, tolerances des tests d'architecture ; --spec : integrite
                      seule ; --utilitaires : reference des utilitaires seule ; --refs : references seules ;
                      --tolerances : tolerances seules (aucune ne remonte par rapport a --base, defaut master ou main) ;
-                     --conventions : regles etiquetees des fichiers-roles et sommaire des regles a jour
+                     --conventions : regles etiquetees des fichiers-roles et sommaire des regles a jour ;
+                     --roadmap : feuille de route (roadmap check), dont les regles en attente sans suivi
   regles             Genere .agents/regles-architecture.md depuis les lignes "Regle :" des tests d'architecture
   recherches <terme...>  Ligne "Recherches" du plan (etape 3) : chaque terme cherche litteralement au commit courant,
                      fichiers suivis hors .agents/ et tests/ (nombre de lignes) ; sans terme : Aucune
@@ -45,6 +47,17 @@ const HELP = `workflow-kit <commande> [options]
                      Lance depuis le checkout principal. --teardown <commande> : demontage propre au projet, lance dans
                      le worktree ; --dry-run : decrit sans rien faire ; --force : passe outre un worktree non propre ou
                      des commits non pousses (perdus)
+  roadmap <action>   Feuille de route .agents/feature/ROADMAP.md (skill roadmap), format tenu par la commande :
+                     ajouter --titre --activite --classe --etat --source [--question …] [--decision …]
+                       [--rang N | --apres C-nnn | --parking] : nouvelle carte (C-nnn), cree le fichier au besoin ;
+                     tirer C-nnn : carte prete -> en cours (une seule a la fois) ;
+                     maj C-nnn [--etat] [--classe] [--titre] [--activite] [--source] [--question …] [--sans-questions]
+                       [--decision …] [--posee AAAA-MM-JJ] [--rang N | --apres C-nnn | --parking] ;
+                     retirer C-nnn : carte abandonnee avant d'etre tiree ; livrer <fichier> : retire la carte citee en
+                     en-tete (> Carte : C-nnn) du fichier livre ; show [C-nnn] : une carte, ou le cadre et l'horizon ;
+                     check : format, valeurs, une seule carte en cours, coherence avec les en-tetes des features,
+                     regles de la spec parallele en attente (Garde par : ... a venir) suivies par une carte ou une feature.
+                     Toute ecriture retire au passage les cartes citees par un fichier DONE- ou ABANDON-
 
 Options communes
   --target <dir>        Projet cible (defaut : cwd)
@@ -79,6 +92,19 @@ const { values, positionals } = parseArgs({
     auteur: { type: 'string', multiple: true },
     teardown: { type: 'string' },
     bilan: { type: 'boolean', default: false },
+    titre: { type: 'string' },
+    activite: { type: 'string' },
+    classe: { type: 'string' },
+    etat: { type: 'string' },
+    source: { type: 'string' },
+    question: { type: 'string', multiple: true },
+    decision: { type: 'string', multiple: true },
+    posee: { type: 'string' },
+    rang: { type: 'string' },
+    apres: { type: 'string' },
+    parking: { type: 'boolean', default: false },
+    roadmap: { type: 'boolean', default: false },
+    'sans-questions': { type: 'boolean', default: false },
     help: { type: 'boolean', short: 'h', default: false },
   },
 });
@@ -102,8 +128,8 @@ try {
   } else if (command === 'check-meta') {
     const root = projectRoot(values.target || process.cwd());
     if (!root) throw new Error('check-meta : aucun dossier .agents/ trouve depuis le dossier courant (ou --target)');
-    const all = !values.spec && !values.refs && !values.utilitaires && !values.tolerances && !values.conventions;
-    process.exitCode = checkMeta(root, { spec: all || values.spec, refs: all || values.refs, utilitaires: all || values.utilitaires, tolerances: all || values.tolerances, conventions: all || values.conventions, base: values.base ?? null });
+    const all = !values.spec && !values.refs && !values.utilitaires && !values.tolerances && !values.conventions && !values.roadmap;
+    process.exitCode = checkMeta(root, { spec: all || values.spec, refs: all || values.refs, utilitaires: all || values.utilitaires, tolerances: all || values.tolerances, conventions: all || values.conventions, roadmap: all || values.roadmap, base: values.base ?? null });
   } else if (command === 'regles') {
     const root = projectRoot(values.target || process.cwd());
     if (!root) throw new Error('regles : aucun dossier .agents/ trouve depuis le dossier courant (ou --target)');
@@ -131,6 +157,21 @@ try {
     process.exitCode = prepareWorktree({ target: values.target || process.cwd() });
   } else if (command === 'cloturer-recette') {
     process.exitCode = cloturerRecette({ target: values.target || process.cwd(), branche: positionals[1], teardown: values.teardown, dryRun: values['dry-run'], force: values.force });
+  } else if (command === 'roadmap') {
+    const root = projectRoot(values.target || process.cwd());
+    if (!root) throw new Error('roadmap : aucun dossier .agents/ trouve depuis le dossier courant (ou --target)');
+    const [, action, arg] = positionals;
+    if (action === 'check') {
+      const r = roadmap.check(root);
+      console.log(r.out);
+      process.exitCode = r.code;
+    } else if (action === 'ajouter') console.log(roadmap.ajouter(root, values));
+    else if (action === 'tirer') console.log(roadmap.tirer(root, arg));
+    else if (action === 'maj') console.log(roadmap.maj(root, arg, values));
+    else if (action === 'retirer') console.log(roadmap.retirer(root, arg));
+    else if (action === 'livrer') console.log(roadmap.livrer(root, arg));
+    else if (action === 'show') console.log(roadmap.show(root, arg));
+    else throw new Error('roadmap : action attendue (ajouter, tirer, maj, retirer, livrer, show, check)');
   } else {
     console.error(`Commande inconnue : ${command}\n\n${HELP}`);
     process.exitCode = 2;

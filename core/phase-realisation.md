@@ -68,7 +68,7 @@ Le Build vérifie en plus (jugement, non mécanisable) :
 - [ ] Les entrées et reports d'un **lot antérieur** que cette feature rend **faux** (lots à venir `LOT-*`, fichiers-rôles, `.agents/reference-utilitaires.md`) sont corrigés, ou signalés à l'utilisateur
 - [ ] Le Registre porte une ligne par décision, colonne « Consigné dans » complétée
 
-**Issue :** contrôle `[ok]` et points cochés → passage DONE (renommage). Sinon → **pause utilisateur** et procédure de la skill. Le Build relance le contrôle **avant de proposer le commit** de livraison (le fichier a pu bouger depuis le jalon).
+**Issue :** contrôle `[ok]` et points cochés → passage DONE (renommage), puis `node workflow-kit/bin/workflow-kit.mjs roadmap livrer <fichier DONE->` si son en-tête cite une carte. Sinon → **pause utilisateur** et procédure de la skill. Le Build relance le contrôle **avant de proposer le commit** de livraison (le fichier a pu bouger depuis le jalon).
 
 **Chevauchement en cours** (une autre feature est en étapes 0-1 dans une autre session, cf. `workflow-kit/core/phase-raffinement.md` § « Chevauchement de features ») : la feature en réalisation est prioritaire, et son commit de livraison n'embarque pas le `.md` de l'autre feature.
 

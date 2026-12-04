@@ -98,14 +98,25 @@ Deux phases, **chacune dans sa session** :
 
 Pas à pas, retour au raffinement en cas de trou métier, features ouvertes avant ce modèle : `docs/guide.md` § 4.1 et `docs/mise-a-jour.md`.
 
-### Avant : cadrer un sujet trop large pour une feature (cadrage PO)
+### Avant : la feuille de route (`/roadmap`)
 
-Un sujet encore flou ou trop gros pour une seule feature (un module, une refonte, des règles que le client doit trancher) se **cadre** d'abord, en amont du workflow : c'est le travail du Product Owner, d'où le nom.
+Les évolutions à venir vivent dans **une liste ordonnée et permanente**, `.agents/feature/ROADMAP.md` : une **carte** par besoin (titre formulé comme un problème, activité du parcours, classe `urgent` / `date fixe` / `standard`, état `prêt` / `à éclaircir` / `bloqué` / `en cours`, source, questions, décisions), un **parking** pour ce qui attend un tiers, et en tête le **cadre de décision** du projet (qui décide du contenu, ce qui se tranche sans le client, rôle des documents du client, horizon de préparation). Le format est tenu par la commande `workflow-kit roadmap` ; le jugement, par la skill.
+
+1. **`/roadmap ajouter`** : une demande (mail, cahier des charges, retour de recette, idée) devient des cartes classées, sans détail ni solution.
+2. **`/roadmap suivante`** : la première carte prête est tirée ; un **petit sujet** (une activité, aucune notion métier nouvelle) part en `/raffiner C-nnn`, un **gros thème** est découpé en cartes, ou cadré (ci-dessous).
+3. **`/roadmap préparer`** : sur les prochaines cartes choisies, les questions deviennent des décisions à annoncer (si le cadre le permet) ou un message court au client.
+4. **Livraison** : l'étape 7 retire la carte (`roadmap livrer`), par la ligne d'en-tête `> Carte : C-nnn` du fichier de feature.
+
+On ne détaille que ce qui arrive : une liste de demandes ne se cadre jamais d'un bloc. Détail : `docs/guide.md` § 5.10.
+
+### Un gros thème : le cadrer (cadrage PO)
+
+Un thème encore flou ou trop gros pour une seule feature (un module, une refonte, des règles que le client doit trancher) se **cadre** d'abord, en amont du workflow : c'est le travail du Product Owner, d'où le nom. Un cadrage porte sur **un seul** thème, une carte de la feuille de route quand le projet en tient une.
 
 1. **`/cadrage-po [sujet]`** ouvre un **chantier** : un dossier `.agents/feature/<domaine>/<sujet>/` avec trois fichiers temporaires, `SPECS.md` (règles en vigueur, user stories, comportement actuel, questions), `BACKLOG.md` (découpage en lots et releases) et `FICHE-REUNION.md` (support brut de la réunion client).
 2. **Les questions** sont le cœur du cadrage : chacune passe de `[INCONNU]` à `[HYPOTHESE]` puis `[VALIDE]`. `@doc` écarte celles que la spec ou une règle `SP-*` tranche déjà ; `@explorateur` établit une seule fois le comportement actuel.
 3. **Réunion client**, puis consignation des décisions dans `SPECS.md`.
-4. **`/cloturer-chantier`** (session Build, sur « go ») : les décisions deviennent des règles `SP-*` de la spec parallèle, chaque lot devient un fichier `LOT-<nn>-<slug>.md`, les trois fichiers du chantier sont supprimés.
+4. **`/cloturer-chantier`** (session Build, sur « go ») : les décisions deviennent des règles `SP-*` de la spec parallèle, chaque lot devient un fichier `LOT-<nn>-<slug>.md` et une carte de la feuille de route (à la place de celle du thème), les trois fichiers du chantier sont supprimés.
 5. **Chaque lot se mène ensuite comme une feature** : `/raffiner le lot <nn> du chantier <sujet>`. Le raffineur refuse un lot tant que le chantier n'est pas clos.
 
 Détail (lentilles de détection des questions, contrôles avant envoi, garde-fous) : `docs/guide.md` § 5.2.
@@ -121,6 +132,8 @@ Une fois la feature en `DONE-*`, le Build **propose** (jamais imposé) :
 | `/recette-navigateur [feature]` | La même recette **jouée par l'agent** dans le navigateur : captures, constats OK / KO, et un PDF de recette en langage métier pour le client, livrés hors dépôt |
 | `/spec-pdf-feature [feature]` | La **note de synthèse** du client (PDF : ce que fait le produit, règles en vigueur, état final seulement) et la page « À lire d'abord » du dossier envoyé |
 | `/cloturer-recette [feature]` | Une fois la recette close : retire le worktree, son environnement et la branche `recette/<feature>`, sans toucher au dossier de livraison |
+
+Après les constats : un KO est un **défaut**, corrigé tout de suite (`/retouche` ou une feature) ; une remarque qui demande autre chose est une **nouvelle demande**, qui devient une carte (`/roadmap ajouter`).
 
 `/recette` et `/recette-navigateur` viennent du **pack** (skills techno dans `.agents/skills/`, car un jeu de données et un navigateur dépendent de la stack) : complètes dans `laravel-livewire`, en squelette dans `_blank`, absentes d'`electron-react-ts` pour l'instant ; les autres, du `core/`. Détail : `docs/guide.md` § 5.5, 5.7 à 5.9.
 
@@ -184,7 +197,7 @@ Voir `packs/_schema.md`.
 | `init` / `sync` | Installer le kit dans un projet / rematérialiser seeds, copies et adaptateurs après un pull |
 | `verify` | Audit du kit lui-même (voir « Auditer ») |
 | `check <fichiers…>` | Contrôle d'un fichier de feature (jalons 1→2 et 6→7, avant commit, après backtrack) |
-| `check-meta` | Fichiers meta du projet : spec parallèle, référence des utilitaires, références mortes, tolérances des tests d'architecture, conventions et sommaire des règles (`--spec`, `--utilitaires`, `--refs`, `--tolerances`, `--conventions` pour un seul contrôle) |
+| `check-meta` | Fichiers meta du projet : spec parallèle, référence des utilitaires, références mortes, tolérances des tests d'architecture, conventions et sommaire des règles, feuille de route (`--spec`, `--utilitaires`, `--refs`, `--tolerances`, `--conventions`, `--roadmap` pour un seul contrôle) |
 | `regles` | Régénère `.agents/regles-architecture.md` depuis les lignes « Règle : » des tests d'architecture |
 | `recherches <terme…>` | Ligne « Recherches » du plan (étape 3) : chaque terme cherché au commit courant |
 | `tolerances <fichier…>` | Ligne « Tolérances » du plan (étape 3) ; `--bilan` : variation par règle depuis le départ de la branche (revue, étape 5) |
@@ -192,6 +205,7 @@ Voir `packs/_schema.md`.
 | `compact <fichier>` | Squelette compacté d'un fichier de feature clos (skill `compacter-feature`) ; `--check`, `--dry-run` |
 | `worktree` | Équipe un worktree git (voir « Worktrees ») |
 | `cloturer-recette <feature>` | Clôture une branche de recette (skill `cloturer-recette`), depuis le checkout principal |
+| `roadmap <action>` | Feuille de route (skill `roadmap`) : `ajouter`, `tirer`, `maj`, `retirer`, `livrer`, `show`, `check` (format, une seule carte en cours, cartes livrées oubliées, règles `SP-*` en attente sans carte ni feature qui les suit) |
 
 ## Auditer
 
@@ -217,3 +231,4 @@ Voir `packs/_schema.md`.
 18. **Ligne Recherches du plan** (format, relance au commit noté, lots précédents de la branche).
 19. **Lignes calculées d'un DONE** (décisions déjà codées, bilan des tolérances : écrites par `compact`, contrôlées par `compact --check`).
 20. **Budget de texte** : les consignes lues par les agents ne dépassent pas le plafond de `lib/budget-texte.json` (hausse seulement sur décision explicite).
+21. **Feuille de route** (numéros jamais réutilisés, valeurs fermées, positions, une seule carte en cours, lien par l'en-tête `> Carte`, livraison et rattrapage, règles en attente sans suivi).

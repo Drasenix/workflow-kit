@@ -32,6 +32,8 @@ Les deux arrêts sont les pauses des étapes 0 et 1 : entre eux, l'échange est 
   Puis s'arrêter.
 - **Lot d'un chantier clos** : un fichier `LOT-<nn>-<slug>.md` de `.agents/feature/**/` correspond au lot demandé (numéro ou intitulé ; plusieurs ou aucun → demander). **Dépendances** : sa ligne `> Lot : <nn> — <intitulé> · dépend de : <nn>, …` ; un lot requis sans `DONE-<nn>-*.md` dans le même dossier → le nommer et demander à l'utilisateur s'il faut continuer (un travail en parallèle reste possible) ; sans réponse positive, ne rien renommer. Le renommer sans le préfixe (`git mv` → `<nn>-<slug>.md`, dans le même dossier) : c'est la feature active. Sa section `## Périmètre du lot` (US, `SP-*`, décisions, transverse à préserver) est le **périmètre** transmis à `@doc` et `@explorateur` ; ses `## Questions specs (étape 0)` pré-remplies sont reprises à l'étape 0, complétées par les trous que remontent les sous-agents
 
+- **Carte de la feuille de route** : la demande nomme une carte `C-nnn`, lue par `roadmap show C-nnn` ; pas `en cours` → la faire tirer (`/roadmap suivante`) et s'arrêter ; un fichier `LOT-*` la cite → démarrer ce lot (puce suivante). Créer la feature comme une nouvelle, avec la ligne d'en-tête `> Carte : C-nnn` sous `> Date` ; la carte (besoin, questions, décisions) est le **périmètre** transmis à `@doc` et `@explorateur`, ses questions reprises à l'étape 0
+
 ## Étape 0 — Compréhension
 
 1. Invoquer **en parallèle** `@doc` en **mode raffinement** (périmètre + questions) et `@explorateur` (périmètre + questions). Le `@doc` de la commande `/doc` reste disponible pour les questions ad hoc de l'utilisateur.
@@ -40,7 +42,7 @@ Les deux arrêts sont les pauses des étapes 0 et 1 : entre eux, l'échange est 
    - `## Specs consultées (étape 0)` : les **références** rendues par `@doc` (pages/sections, `SP-*` avec statut, termes du glossaire), sans recopier leur contenu, et les **sources externes** consultées en ligne par le raffineur (URL, date, ce qu'elles établissent) ;
    - `## Contexte technique (étape 0)` : les faits de `@explorateur` utiles à la réalisation, avec leur `fichier:ligne` — point d'entrée, tests existants touchés, contraintes techniques, et la dérive (commits relus, avec leur verdict). Le comportement actuel sert aux baselines ; les zones d'ombre bloquantes deviennent des questions. `Aucun` si rien d'utile ;
    - `## Questions specs (étape 0)` : les **questions bloquantes** (ci-dessous).
-4. **ARRÊT 1** : présenter la synthèse, puis attendre la réponse de l'utilisateur.
+4. **ARRÊT 1** : présenter la synthèse, puis attendre la réponse de l'utilisateur. Une carte qui cache plusieurs comportements (plusieurs activités, notion métier nouvelle, points d'entrée distincts) : proposer de garder le premier et, pour le reste, les commandes `roadmap ajouter … --apres C-nnn` que l'utilisateur lance.
 
 ### Questions bloquantes
 
