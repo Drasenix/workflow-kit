@@ -490,7 +490,7 @@ Seeder et fiche vivent sur une branche **`recette/<feature>`**, jamais fusionné
 - Question : Quel numéro est en vigueur ?
 ```
 
-**Parcours** : la section `## Parcours` déclare les activités de l'utilisateur et leurs tâches (story mapping, Patton) ; déclaré, il rend `Activité` et `Tâche` obligatoires et contrôlés. `roadmap regroupements` en tire des **candidats à la fusion** (`[fort]` même tâche, `[à examiner]` même activité et une dépendance) : un signal, jamais appliqué ; par défaut on ne fusionne pas. `roadmap fusionner C-012 --dans C-002` reprend questions, décisions et dépendances de la carte absorbée, préfixées `[C-012]`, avec une trace `Fusionnée`.
+**Parcours** : la section `## Parcours` déclare les activités de l'utilisateur et leurs tâches (story mapping, Patton) ; déclaré, il rend `Activité` et `Tâche` obligatoires et contrôlés. `roadmap regroupements` en tire des **candidats à la fusion** (cartes de même activité et même tâche) : un signal, jamais appliqué ; par défaut on ne fusionne pas. `roadmap fusionner C-012 --dans C-002` reprend questions, décisions et dépendances de la carte absorbée, préfixées `[C-012]`, avec une trace `Fusionnée`.
 
 **Regroupement** : une carte porte au plus un **thème** déclaré (`- Thème : …`, `roadmap show --theme`) et ses **dépendances** (`- Dépend de : C-001`) : la commande refuse de tirer une carte avant ses dépendances, de la placer avant elles, ou un cycle ; un thème disparaît quand sa dernière carte est livrée.
 
