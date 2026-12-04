@@ -56,7 +56,7 @@ Le **cadre de décision**, en tête du fichier, dit qui décide du contenu, ce q
 
 ## Suivante
 
-1. `roadmap show`. Une carte déjà `en cours` → la nommer et s'arrêter : une seule à la fois.
+1. `roadmap show`. Deux cartes `en cours` au plus : une en **réalisation**, une en **raffinement** (chevauchement du workflow). Une carte en cours encore en raffinement (ligne 1 de sa Progression non faite), ou déjà deux en cours → les nommer et s'arrêter. Une carte en cours en réalisation → la suivante peut être tirée pour être raffinée en chevauchement : son jalon 1→2 attend le passage DONE de la première.
 2. Prendre la **première carte `prêt`** dont les dépendances sont livrées (absentes de la feuille de route). Les cartes sautées (`à éclaircir`, `bloqué`, dépendance non livrée) sont nommées, avec la proposition de lancer **préparer**.
 3. **Juger la taille** :
    - **petit sujet** : une seule activité, aucune notion métier absente de `.agents/domain-glossary.md` (grep ciblé du terme) ;

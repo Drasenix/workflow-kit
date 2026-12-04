@@ -205,7 +205,7 @@ Voir `packs/_schema.md`.
 | `compact <fichier>` | Squelette compacté d'un fichier de feature clos (skill `compacter-feature`) ; `--check`, `--dry-run` |
 | `worktree` | Équipe un worktree git (voir « Worktrees ») |
 | `cloturer-recette <feature>` | Clôture une branche de recette (skill `cloturer-recette`), depuis le checkout principal |
-| `roadmap <action>` | Feuille de route (skill `roadmap`) : `ajouter`, `tirer`, `maj`, `retirer`, `livrer`, `show`, `theme`, `check` (format, une seule carte en cours, cartes livrées oubliées, thèmes déclarés, dépendances livrées avant, placées avant et sans cycle, règles `SP-*` en attente sans carte ni feature qui les suit) |
+| `roadmap <action>` | Feuille de route (skill `roadmap`) : `ajouter`, `tirer`, `maj`, `retirer`, `livrer`, `show`, `theme`, `check` (format, deux cartes en cours au plus dont une en réalisation, cartes livrées oubliées, thèmes déclarés, dépendances livrées avant, placées avant et sans cycle, règles `SP-*` en attente sans carte ni feature qui les suit) |
 
 ## Auditer
 
@@ -231,4 +231,4 @@ Voir `packs/_schema.md`.
 18. **Ligne Recherches du plan** (format, relance au commit noté, lots précédents de la branche).
 19. **Lignes calculées d'un DONE** (décisions déjà codées, bilan des tolérances : écrites par `compact`, contrôlées par `compact --check`).
 20. **Budget de texte** : les consignes lues par les agents ne dépassent pas le plafond de `lib/budget-texte.json` (hausse seulement sur décision explicite).
-21. **Feuille de route** (numéros jamais réutilisés, valeurs fermées, positions, une seule carte en cours, lien par l'en-tête `> Carte`, livraison et rattrapage, règles en attente sans suivi, thèmes déclarés et retirés une fois vides, dépendances).
+21. **Feuille de route** (numéros jamais réutilisés, valeurs fermées, positions, cartes en cours (chevauchement), lien par l'en-tête `> Carte`, livraison et rattrapage, règles en attente sans suivi, thèmes déclarés et retirés une fois vides, dépendances).

@@ -492,7 +492,7 @@ Seeder et fiche vivent sur une branche **`recette/<feature>`**, jamais fusionné
 
 **Regroupement** : une carte porte au plus un **thème** déclaré (`- Thème : …`, `roadmap show --theme`) et ses **dépendances** (`- Dépend de : C-001`) : la commande refuse de tirer une carte avant ses dépendances, de la placer avant elles, ou un cycle ; un thème disparaît quand sa dernière carte est livrée.
 
-**Mécanique et jugement** : la commande `workflow-kit roadmap` tient le format (numéros jamais réutilisés, valeurs fermées, une seule carte `en cours`, retrait des cartes livrées, contrôle) ; la skill juge (découper une demande, formuler le besoin, proposer un rang, juger la taille).
+**Mécanique et jugement** : la commande `workflow-kit roadmap` tient le format (numéros jamais réutilisés, valeurs fermées, deux cartes `en cours` au plus (une en réalisation, une en raffinement, d'après la Progression de leur feature), retrait des cartes livrées, contrôle) ; la skill juge (découper une demande, formuler le besoin, proposer un rang, juger la taille).
 
 **Les trois actions** :
 - `ajouter` : une demande devient des cartes (titre = besoin, pas solution ; deux questions au plus) ; un défaut sur du livré n'est pas une carte ;

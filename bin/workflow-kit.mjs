@@ -51,14 +51,14 @@ const HELP = `workflow-kit <commande> [options]
                      ajouter --titre --activite --classe --etat --source [--bloque-par] [--theme] [--depend C-nnn …]
                        [--question …] [--decision …]
                        [--rang N | --apres C-nnn | --parking] : nouvelle carte (C-nnn), cree le fichier au besoin ;
-                     tirer C-nnn : carte prete -> en cours (une seule a la fois) ;
+                     tirer C-nnn : carte prete -> en cours (deux au plus : la seconde seulement si la premiere est en realisation) ;
                      maj C-nnn [--etat] [--bloque-par] [--classe] [--titre] [--activite] [--source] [--question …] [--sans-questions]
                        [--theme | --sans-theme] [--depend C-nnn …] [--sans-depend]
                        [--decision …] [--posee AAAA-MM-JJ] [--rang N | --apres C-nnn | --parking] ;
                      retirer C-nnn : carte abandonnee avant d'etre tiree ; livrer <fichier> : retire la carte citee en
                      en-tete (> Carte : C-nnn) du fichier livre ; show [C-nnn] [--theme <nom>] : une carte, les cartes d'un
                      theme, ou le cadre, les themes et l'horizon ; theme ajouter|maj <nom> --objectif "…", theme retirer <nom> ;
-                     check : format, valeurs, une seule carte en cours, coherence avec les en-tetes des features,
+                     check : format, valeurs, cartes en cours (deux au plus, dont une en realisation), coherence avec les en-tetes des features,
                      regles de la spec parallele en attente (Garde par : ... a venir) suivies par une carte ou une feature,
                      themes declares, dependances (existantes, avant la carte dans la liste, sans cycle) ; tirer refuse une
                      carte dont une dependance n'est pas livree.
