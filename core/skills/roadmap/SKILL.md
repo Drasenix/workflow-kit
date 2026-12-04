@@ -24,6 +24,7 @@ Tient la **feuille de route** du projet, `.agents/feature/ROADMAP.md` : la liste
 |---|---|
 | Titre | le **besoin** en une phrase, formulé comme un problème (« les antennes ne savent pas qui a modifié un dossier »), pas comme une solution |
 | Activité | l'activité du parcours de l'utilisateur concernée (une colonne de la carte du parcours) |
+| Pour que | la valeur attendue, en une phrase (« pour saisir un utilisateur sans hésiter ») : ce qui permet de trancher au raffinement ; posée au plus tard au tirage |
 | Tâche | ce que fait l'utilisateur dans cette activité (une tâche déclarée sous elle dans `## Parcours`) ; obligatoire quand le parcours est déclaré |
 | Classe | `urgent` (passe devant tout), `date fixe` (échéance imposée), `standard` |
 | État | `prêt` (on sait quoi faire), `à éclaircir` (au moins une question), `bloqué` (attend un tiers, dit lequel), `en cours` (tirée) |
@@ -31,7 +32,7 @@ Tient la **feuille de route** du projet, `.agents/feature/ROADMAP.md` : la liste
 | Bloqué par | pour une carte `bloqué` seulement, obligatoire : le tiers ou la pièce attendus ; retiré quand la carte change d'état |
 | Thème | facultatif, un seul : le grand besoin auquel la carte appartient, déclaré dans `## Thèmes` |
 | Dépend de | facultatif : les cartes à livrer avant celle-ci (`C-001, C-002`) |
-| Fusionnée | écrit par `fusionner` : une carte absorbée (`C-012 · titre`) ; ses questions et décisions portent le préfixe `[C-012]` |
+| Fusionnée | écrit par `fusionner` : une carte absorbée (`C-012 · titre`), suivie de sa trace (lignes `[C-012] …` : ce qu'elle avait en propre ; `Avant [C-012] …` : ce que la fusion a changé) ; ses questions et décisions portent le préfixe `[C-012]` ; ne jamais éditer à la main |
 | Question | une question en une ligne ; deux au plus à la création, seulement celles qui servent à la classer |
 | Décision | ce qui a été tranché, avec qui et quand (« … (nous, 2026-12-05) ») |
 | Posée | date d'envoi des questions au client |
@@ -62,12 +63,13 @@ Le **cadre de décision**, en tête du fichier, dit qui décide du contenu, ce q
 
 1. `roadmap show`. Deux cartes `en cours` au plus : une en **réalisation**, une en **raffinement** (chevauchement du workflow). Une carte en cours encore en raffinement (ligne 1 de sa Progression non faite), ou déjà deux en cours → les nommer et s'arrêter. Une carte en cours en réalisation → la suivante peut être tirée pour être raffinée en chevauchement : son jalon 1→2 attend le passage DONE de la première.
 2. Prendre la **première carte `prêt`** dont les dépendances sont livrées (absentes de la feuille de route). Les cartes sautées (`à éclaircir`, `bloqué`, dépendance non livrée) sont nommées, avec la proposition de lancer **préparer**.
-3. **Candidats au regroupement** : `roadmap regroupements`. Signal calculé, jamais appliqué : cartes de même activité et même tâche du parcours (sans parcours déclaré, aucun candidat). Pour la carte à tirer, présenter ses candidats avec la question : se recettent-ils en une fois (même écran, même raison) ? **Par défaut, on ne fusionne pas.** Sur accord seulement : `roadmap fusionner <absorbée> --dans <gardée>` (la gardée reprend questions, décisions et dépendances, préfixées par le numéro de l'absorbée). Une fusion qui se révèle fausse au raffinement se défait par recopie : `roadmap ajouter` avec les lignes préfixées de l'absorbée.
+3. **Candidats au regroupement** : `roadmap regroupements`. Signal calculé, jamais appliqué : cartes de même activité et même tâche du parcours (sans parcours déclaré, aucun candidat). Pour la carte à tirer, présenter ses candidats avec la question : se recettent-ils en une fois (même écran, même raison) ? **Par défaut, on ne fusionne pas.** Sur accord seulement : `roadmap fusionner <absorbée> --dans <gardée> --titre "<besoin commun>"` — la carte fusionnée doit se lire comme **un seul** besoin : proposer un titre qui couvre les deux, validé par l'utilisateur. Une fusion qui se révèle fausse au raffinement (arrêt 1 : points d'entrée distincts) se défait : `roadmap defusionner <absorbée> --de <gardée>` (rappelé par `roadmap show`) ; la carte absorbée revient avec son numéro, la gardée garde ce qui lui a été ajouté depuis.
 4. **Juger la taille** :
    - **petit sujet** : une seule activité, aucune notion métier absente de `.agents/domain-glossary.md` (grep ciblé du terme) ;
    - **gros thème** : plusieurs activités, ou une notion métier nouvelle.
 5. **Gros thème** : tenter d'abord un **découpage** en cartes plus petites (par étape du parcours, par règle, cas simple puis cas complexe). Découpage possible → le proposer (cartes à ajouter à la place de la carte d'origine, retirée par `roadmap retirer`). Impossible sans comprendre le domaine → le thème part en cadrage.
-6. Présenter la carte, la taille jugée et la suite, **attendre l'accord**, puis `roadmap tirer C-nnn` et dire la suite :
+6. **Préparer la story** : proposer, pour la carte à tirer, sa formulation (qui, quoi, **pour que**) et la liste des critères déjà connus (ses lignes `Décision`), en langage métier. L'utilisateur corrige ; la valeur s'écrit par `roadmap maj C-nnn --pour-que "…"`. Les scénarios détaillés ne s'écrivent pas ici : c'est le raffinement (exemples, cas limites, questions).
+7. Présenter la carte, la taille jugée et la suite, **attendre l'accord**, puis `roadmap tirer C-nnn` et dire la suite :
    - petit sujet → ouvrir une session de raffinement : `/raffiner C-nnn` ;
    - gros thème → skill `cadrage-po` sur la carte `C-nnn`.
 
@@ -100,4 +102,5 @@ Une carte sort de la feuille de route quand sa feature est livrée : l'étape 7 
 ## Intégrité
 
 - Toute série de commandes se termine par `roadmap check` ; un `[KO]` se corrige avant de rendre la main.
+- **Après un rebase ou une fusion de branches** qui touche la feuille de route : `roadmap check`. Un numéro en double (deux branches ont chacune ajouté une carte) se répare par `roadmap renumeroter C-nnn` ; une carte livrée revenue est retirée d'elle-même à l'écriture suivante.
 - Cette skill n'écrit ni la spec parallèle, ni le glossaire, ni un fichier de feature.
