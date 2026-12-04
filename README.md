@@ -100,7 +100,7 @@ Pas à pas, retour au raffinement en cas de trou métier, features ouvertes avan
 
 ### Avant : la feuille de route (`/roadmap`)
 
-Les évolutions à venir vivent dans **une liste ordonnée et permanente**, `.agents/feature/ROADMAP.md` : une **carte** par besoin (titre formulé comme un problème, activité du parcours, classe `urgent` / `date fixe` / `standard`, état `prêt` / `à éclaircir` / `bloqué` / `en cours`, source, questions, décisions), un **parking** pour ce qui attend un tiers, des **thèmes** qui regroupent les cartes d'un même grand besoin, des **dépendances** entre cartes, et en tête le **cadre de décision** du projet (qui décide du contenu, ce qui se tranche sans le client, rôle des documents du client, horizon de préparation). Le format est tenu par la commande `workflow-kit roadmap` ; le jugement, par la skill.
+Les évolutions à venir vivent dans **une liste ordonnée et permanente**, `.agents/feature/ROADMAP.md` : une **carte** par besoin (titre formulé comme un problème, activité du parcours, classe `urgent` / `date fixe` / `standard`, état `prêt` / `à éclaircir` / `bloqué` / `en cours`, source, questions, décisions), un **parking** pour ce qui attend un tiers, le **parcours** de l'utilisateur (activités et tâches, story mapping), des **thèmes** qui regroupent les cartes d'un même grand besoin, des **dépendances** entre cartes, et en tête le **cadre de décision** du projet (qui décide du contenu, ce qui se tranche sans le client, rôle des documents du client, horizon de préparation). Le format est tenu par la commande `workflow-kit roadmap` ; le jugement, par la skill.
 
 1. **`/roadmap ajouter`** : une demande (mail, cahier des charges, retour de recette, idée) devient des cartes classées, sans détail ni solution.
 2. **`/roadmap suivante`** : la première carte prête est tirée ; un **petit sujet** (une activité, aucune notion métier nouvelle) part en `/raffiner C-nnn`, un **gros thème** est découpé en cartes, ou cadré (ci-dessous).
@@ -205,7 +205,7 @@ Voir `packs/_schema.md`.
 | `compact <fichier>` | Squelette compacté d'un fichier de feature clos (skill `compacter-feature`) ; `--check`, `--dry-run` |
 | `worktree` | Équipe un worktree git (voir « Worktrees ») |
 | `cloturer-recette <feature>` | Clôture une branche de recette (skill `cloturer-recette`), depuis le checkout principal |
-| `roadmap <action>` | Feuille de route (skill `roadmap`) : `ajouter`, `tirer`, `maj`, `retirer`, `livrer`, `show`, `theme`, `check` (format, deux cartes en cours au plus dont une en réalisation, cartes livrées oubliées, thèmes déclarés, dépendances livrées avant, placées avant et sans cycle, règles `SP-*` en attente sans carte ni feature qui les suit) |
+| `roadmap <action>` | Feuille de route (skill `roadmap`) : `ajouter`, `tirer`, `maj`, `retirer`, `livrer`, `show`, `theme`, `parcours`, `regroupements`, `fusionner`, `check` (format, parcours déclaré (activité et tâche contrôlées), deux cartes en cours au plus dont une en réalisation, cartes livrées oubliées, thèmes déclarés, dépendances livrées avant, placées avant et sans cycle, règles `SP-*` en attente sans carte ni feature qui les suit) |
 
 ## Auditer
 
@@ -231,4 +231,4 @@ Voir `packs/_schema.md`.
 18. **Ligne Recherches du plan** (format, relance au commit noté, lots précédents de la branche).
 19. **Lignes calculées d'un DONE** (décisions déjà codées, bilan des tolérances : écrites par `compact`, contrôlées par `compact --check`).
 20. **Budget de texte** : les consignes lues par les agents ne dépassent pas le plafond de `lib/budget-texte.json` (hausse seulement sur décision explicite).
-21. **Feuille de route** (numéros jamais réutilisés, valeurs fermées, positions, cartes en cours (chevauchement), lien par l'en-tête `> Carte`, livraison et rattrapage, règles en attente sans suivi, thèmes déclarés et retirés une fois vides, dépendances).
+21. **Feuille de route** (numéros jamais réutilisés, valeurs fermées, positions, cartes en cours (chevauchement), lien par l'en-tête `> Carte`, livraison et rattrapage, règles en attente sans suivi, thèmes déclarés et retirés une fois vides, dépendances, parcours, candidats au regroupement, fusion et sa trace).

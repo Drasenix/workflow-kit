@@ -24,17 +24,21 @@ Tient la **feuille de route** du projet, `.agents/feature/ROADMAP.md` : la liste
 |---|---|
 | Titre | le **besoin** en une phrase, formulé comme un problème (« les antennes ne savent pas qui a modifié un dossier »), pas comme une solution |
 | Activité | l'activité du parcours de l'utilisateur concernée (une colonne de la carte du parcours) |
+| Tâche | ce que fait l'utilisateur dans cette activité (une tâche déclarée sous elle dans `## Parcours`) ; obligatoire quand le parcours est déclaré |
 | Classe | `urgent` (passe devant tout), `date fixe` (échéance imposée), `standard` |
 | État | `prêt` (on sait quoi faire), `à éclaircir` (au moins une question), `bloqué` (attend un tiers, dit lequel), `en cours` (tirée) |
 | Source | qui l'a demandée, où, quand (« client, mail du 2026-12-03 », « recette de <feature> », « nous ») |
 | Bloqué par | pour une carte `bloqué` seulement, obligatoire : le tiers ou la pièce attendus ; retiré quand la carte change d'état |
 | Thème | facultatif, un seul : le grand besoin auquel la carte appartient, déclaré dans `## Thèmes` |
 | Dépend de | facultatif : les cartes à livrer avant celle-ci (`C-001, C-002`) |
+| Fusionnée | écrit par `fusionner` : une carte absorbée (`C-012 · titre`) ; ses questions et décisions portent le préfixe `[C-012]` |
 | Question | une question en une ligne ; deux au plus à la création, seulement celles qui servent à la classer |
 | Décision | ce qui a été tranché, avec qui et quand (« … (nous, 2026-12-05) ») |
 | Posée | date d'envoi des questions au client |
 
 Le **parking** (section `## Parking`) reçoit les cartes bloquées par un tiers : fournisseur, pièce à recevoir, décision du client hors de portée. Une carte en sort par `roadmap maj C-nnn --rang N --etat …` quand le blocage tombe.
+
+Le **parcours** (section `## Parcours`, story mapping de Patton) déclare les **activités** de l'utilisateur et, sous chacune, ses **tâches** dans l'ordre où il les fait : `- <activité> : <tâche> · <tâche>` (`roadmap parcours ajouter "<activité>" --tache "…"`). Une tâche est un geste de l'utilisateur (« consulter la liste »), jamais un écran ni une solution. Déclaré, il rend `Activité` et `Tâche` obligatoires et contrôlés ; sans lui, l'activité reste libre. Pour migrer une feuille de route existante : déclarer le parcours, puis donner sa tâche à chaque carte (`maj C-nnn --tache "…"`) ; `check` signale les cartes restantes.
 
 Les **thèmes** (section `## Thèmes`, `- <nom> : <objectif en une phrase>`) regroupent les cartes d'un même grand besoin ; un gros thème cadré donne son thème aux cartes de ses lots. Un thème se déclare avant d'être porté (`roadmap theme ajouter "<nom>" --objectif "…"`) ; il disparaît de lui-même quand sa dernière carte est livrée. `roadmap show --theme "<nom>"` affiche ses cartes. Une **dépendance** s'écrit quand une carte suppose une autre déjà livrée (une notion, un écran, une règle qu'elle crée) ; la commande refuse de tirer la carte avant, de la placer avant sa dépendance, ou un cycle.
 
@@ -47,7 +51,7 @@ Le **cadre de décision**, en tête du fichier, dit qui décide du contenu, ce q
 3. **Défauts** : un écart à ce qui a été décidé, ou un bug sur une feature livrée, n'est **pas** une carte. Le signaler à l'utilisateur, qui le corrige tout de suite (`/retouche`, ou une feature si le comportement décidé est en cause). Ne rien rediriger soi-même.
 4. Pour chaque carte : titre, activité, classe, état, source, questions éventuelles (deux au plus).
 5. **Proposer un rang** avec sa raison en une ligne : classe de service, valeur (ce que la carte débloque), dépendance à une autre carte. Une carte bloquée par un tiers va au parking.
-6. **Proposer un thème** (existant, ou nouveau avec son objectif) quand la carte sert un grand besoin partagé avec d'autres, et **ses dépendances** (`--depend C-nnn`) quand elle suppose une carte non livrée ; une carte isolée n'a ni l'un ni l'autre.
+6. **Proposer une tâche** (parcours déclaré ; tâche nouvelle : `roadmap parcours ajouter "<activité>" --tache "…"` d'abord, sur accord), puis **un thème** (existant, ou nouveau avec son objectif) quand la carte sert un grand besoin partagé avec d'autres, et **ses dépendances** (`--depend C-nnn`) quand elle suppose une carte non livrée ; une carte isolée n'a ni l'un ni l'autre.
 7. Présenter les cartes et leurs rangs, **attendre l'accord**, puis lancer une commande par carte :
    `node workflow-kit/bin/workflow-kit.mjs roadmap ajouter --titre "…" --activite "…" --classe standard --etat prêt --source "…" [--theme "…"] [--depend C-nnn] [--question "…"] [--rang N | --apres C-nnn | --parking --etat bloqué --bloque-par "…"]` (un thème nouveau : `roadmap theme ajouter "…" --objectif "…"` d'abord)
 8. `roadmap check`.
@@ -58,11 +62,12 @@ Le **cadre de décision**, en tête du fichier, dit qui décide du contenu, ce q
 
 1. `roadmap show`. Deux cartes `en cours` au plus : une en **réalisation**, une en **raffinement** (chevauchement du workflow). Une carte en cours encore en raffinement (ligne 1 de sa Progression non faite), ou déjà deux en cours → les nommer et s'arrêter. Une carte en cours en réalisation → la suivante peut être tirée pour être raffinée en chevauchement : son jalon 1→2 attend le passage DONE de la première.
 2. Prendre la **première carte `prêt`** dont les dépendances sont livrées (absentes de la feuille de route). Les cartes sautées (`à éclaircir`, `bloqué`, dépendance non livrée) sont nommées, avec la proposition de lancer **préparer**.
-3. **Juger la taille** :
+3. **Candidats au regroupement** : `roadmap regroupements`. Signal calculé, jamais appliqué : `[fort]` même activité et même tâche, `[à examiner]` même activité et l'une dépend de l'autre. Pour la carte à tirer, présenter ses candidats avec la question : se recettent-ils en une fois (même écran, même raison) ? **Par défaut, on ne fusionne pas.** Sur accord seulement : `roadmap fusionner <absorbée> --dans <gardée>` (la gardée reprend questions, décisions et dépendances, préfixées par le numéro de l'absorbée). Une fusion qui se révèle fausse au raffinement se défait par recopie : `roadmap ajouter` avec les lignes préfixées de l'absorbée.
+4. **Juger la taille** :
    - **petit sujet** : une seule activité, aucune notion métier absente de `.agents/domain-glossary.md` (grep ciblé du terme) ;
    - **gros thème** : plusieurs activités, ou une notion métier nouvelle.
-4. **Gros thème** : tenter d'abord un **découpage** en cartes plus petites (par étape du parcours, par règle, cas simple puis cas complexe). Découpage possible → le proposer (cartes à ajouter à la place de la carte d'origine, retirée par `roadmap retirer`). Impossible sans comprendre le domaine → le thème part en cadrage.
-5. Présenter la carte, la taille jugée et la suite, **attendre l'accord**, puis `roadmap tirer C-nnn` et dire la suite :
+5. **Gros thème** : tenter d'abord un **découpage** en cartes plus petites (par étape du parcours, par règle, cas simple puis cas complexe). Découpage possible → le proposer (cartes à ajouter à la place de la carte d'origine, retirée par `roadmap retirer`). Impossible sans comprendre le domaine → le thème part en cadrage.
+6. Présenter la carte, la taille jugée et la suite, **attendre l'accord**, puis `roadmap tirer C-nnn` et dire la suite :
    - petit sujet → ouvrir une session de raffinement : `/raffiner C-nnn` ;
    - gros thème → skill `cadrage-po` sur la carte `C-nnn`.
 

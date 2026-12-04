@@ -48,16 +48,18 @@ const HELP = `workflow-kit <commande> [options]
                      le worktree ; --dry-run : decrit sans rien faire ; --force : passe outre un worktree non propre ou
                      des commits non pousses (perdus)
   roadmap <action>   Feuille de route .agents/feature/ROADMAP.md (skill roadmap), format tenu par la commande :
-                     ajouter --titre --activite --classe --etat --source [--bloque-par] [--theme] [--depend C-nnn …]
+                     ajouter --titre --activite [--tache] --classe --etat --source [--bloque-par] [--theme] [--depend C-nnn …]
                        [--question …] [--decision …]
                        [--rang N | --apres C-nnn | --parking] : nouvelle carte (C-nnn), cree le fichier au besoin ;
                      tirer C-nnn : carte prete -> en cours (deux au plus : la seconde seulement si la premiere est en realisation) ;
                      maj C-nnn [--etat] [--bloque-par] [--classe] [--titre] [--activite] [--source] [--question …] [--sans-questions]
-                       [--theme | --sans-theme] [--depend C-nnn …] [--sans-depend]
+                       [--tache] [--theme | --sans-theme] [--depend C-nnn …] [--sans-depend]
                        [--decision …] [--posee AAAA-MM-JJ] [--rang N | --apres C-nnn | --parking] ;
                      retirer C-nnn : carte abandonnee avant d'etre tiree ; livrer <fichier> : retire la carte citee en
                      en-tete (> Carte : C-nnn) du fichier livre ; show [C-nnn] [--theme <nom>] : une carte, les cartes d'un
-                     theme, ou le cadre, les themes et l'horizon ; theme ajouter|maj <nom> --objectif "…", theme retirer <nom> ;
+                     theme, ou le cadre, le parcours, les themes et l'horizon ; theme ajouter|maj <nom> --objectif "…",
+                     theme retirer <nom> ; parcours ajouter <activite> [--tache …], parcours retirer <activite> [--tache] ;
+                     regroupements : candidats a la fusion (signal, jamais applique) ; fusionner C-nnn --dans C-nnn ;
                      check : format, valeurs, cartes en cours (deux au plus, dont une en realisation), coherence avec les en-tetes des features,
                      regles de la spec parallele en attente (Garde par : ... a venir) suivies par une carte ou une feature,
                      themes declares, dependances (existantes, avant la carte dans la liste, sans cycle) ; tirer refuse une
@@ -116,6 +118,8 @@ const { values, positionals } = parseArgs({
     depend: { type: 'string', multiple: true },
     'sans-depend': { type: 'boolean', default: false },
     objectif: { type: 'string' },
+    tache: { type: 'string', multiple: true },
+    dans: { type: 'string' },
     help: { type: 'boolean', short: 'h', default: false },
   },
 });
@@ -182,13 +186,19 @@ try {
     else if (action === 'retirer') console.log(roadmap.retirer(root, arg));
     else if (action === 'livrer') console.log(roadmap.livrer(root, arg));
     else if (action === 'show') console.log(roadmap.show(root, arg, { theme: values.theme }));
+    else if (action === 'parcours') {
+      if (arg === 'ajouter') console.log(roadmap.parcoursAjouter(root, arg2, values.tache ?? []));
+      else if (arg === 'retirer') console.log(roadmap.parcoursRetirer(root, arg2, values.tache?.at(-1)));
+      else throw new Error('roadmap parcours : ajouter ou retirer (ex. roadmap parcours ajouter "Liste des dossiers" --tache "Consulter la liste")');
+    } else if (action === 'regroupements') console.log(roadmap.texteRegroupements(root));
+    else if (action === 'fusionner') console.log(roadmap.fusionner(root, arg, values.dans));
     else if (action === 'theme') {
       if (arg === 'ajouter') console.log(roadmap.themeAjouter(root, arg2, values.objectif));
       else if (arg === 'maj') console.log(roadmap.themeMaj(root, arg2, values.objectif));
       else if (arg === 'retirer') console.log(roadmap.themeRetirer(root, arg2));
       else throw new Error('roadmap theme : ajouter, maj ou retirer (ex. roadmap theme ajouter "Depose" --objectif "...")');
     }
-    else throw new Error('roadmap : action attendue (ajouter, tirer, maj, retirer, livrer, show, theme, check)');
+    else throw new Error('roadmap : action attendue (ajouter, tirer, maj, retirer, livrer, show, theme, parcours, regroupements, fusionner, check)');
   } else {
     console.error(`Commande inconnue : ${command}\n\n${HELP}`);
     process.exitCode = 2;
