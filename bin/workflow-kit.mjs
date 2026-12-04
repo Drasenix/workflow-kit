@@ -48,10 +48,10 @@ const HELP = `workflow-kit <commande> [options]
                      le worktree ; --dry-run : decrit sans rien faire ; --force : passe outre un worktree non propre ou
                      des commits non pousses (perdus)
   roadmap <action>   Feuille de route .agents/feature/ROADMAP.md (skill roadmap), format tenu par la commande :
-                     ajouter --titre --activite --classe --etat --source [--question …] [--decision …]
+                     ajouter --titre --activite --classe --etat --source [--bloque-par] [--question …] [--decision …]
                        [--rang N | --apres C-nnn | --parking] : nouvelle carte (C-nnn), cree le fichier au besoin ;
                      tirer C-nnn : carte prete -> en cours (une seule a la fois) ;
-                     maj C-nnn [--etat] [--classe] [--titre] [--activite] [--source] [--question …] [--sans-questions]
+                     maj C-nnn [--etat] [--bloque-par] [--classe] [--titre] [--activite] [--source] [--question …] [--sans-questions]
                        [--decision …] [--posee AAAA-MM-JJ] [--rang N | --apres C-nnn | --parking] ;
                      retirer C-nnn : carte abandonnee avant d'etre tiree ; livrer <fichier> : retire la carte citee en
                      en-tete (> Carte : C-nnn) du fichier livre ; show [C-nnn] : une carte, ou le cadre et l'horizon ;
@@ -100,6 +100,7 @@ const { values, positionals } = parseArgs({
     question: { type: 'string', multiple: true },
     decision: { type: 'string', multiple: true },
     posee: { type: 'string' },
+    'bloque-par': { type: 'string' },
     rang: { type: 'string' },
     apres: { type: 'string' },
     parking: { type: 'boolean', default: false },

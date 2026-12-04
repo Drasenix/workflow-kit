@@ -479,7 +479,7 @@ Seeder et fiche vivent sur une branche **`recette/<feature>`**, jamais fusionné
 
 **But** : tenir l'amont du workflow sans tout détailler d'un coup. Une **liste ordonnée et permanente** des évolutions à venir, `.agents/feature/ROADMAP.md` ; on n'affine que ce qui arrive (affinage du haut du backlog, story mapping, flux tiré un par un).
 
-**Le fichier** (gabarit `core/templates/roadmap.md`) : le **cadre de décision** du projet (qui décide du contenu, ce qui se tranche sans le client, rôle des documents du client, horizon de préparation), puis les **cartes** (la première carte `prêt` est la prochaine), puis le **parking** (cartes `bloqué` par un tiers). Une carte :
+**Le fichier** (gabarit `core/templates/roadmap.md`) : le **cadre de décision** du projet (qui décide du contenu, ce qui se tranche sans le client, rôle des documents du client, horizon de préparation), puis les **cartes** (la première carte `prêt` est la prochaine), puis le **parking** (cartes `bloqué` par un tiers, nommé dans leur champ `Bloqué par`). Une carte :
 
 ```
 ### C-012 · Corriger le n° d'agrément imprimé

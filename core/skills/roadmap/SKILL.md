@@ -27,6 +27,7 @@ Tient la **feuille de route** du projet, `.agents/feature/ROADMAP.md` : la liste
 | Classe | `urgent` (passe devant tout), `date fixe` (échéance imposée), `standard` |
 | État | `prêt` (on sait quoi faire), `à éclaircir` (au moins une question), `bloqué` (attend un tiers, dit lequel), `en cours` (tirée) |
 | Source | qui l'a demandée, où, quand (« client, mail du 2026-12-03 », « recette de <feature> », « nous ») |
+| Bloqué par | pour une carte `bloqué` seulement, obligatoire : le tiers ou la pièce attendus ; retiré quand la carte change d'état |
 | Question | une question en une ligne ; deux au plus à la création, seulement celles qui servent à la classer |
 | Décision | ce qui a été tranché, avec qui et quand (« … (nous, 2026-12-05) ») |
 | Posée | date d'envoi des questions au client |
@@ -43,7 +44,7 @@ Le **cadre de décision**, en tête du fichier, dit qui décide du contenu, ce q
 4. Pour chaque carte : titre, activité, classe, état, source, questions éventuelles (deux au plus).
 5. **Proposer un rang** avec sa raison en une ligne : classe de service, valeur (ce que la carte débloque), dépendance à une autre carte. Une carte bloquée par un tiers va au parking.
 6. Présenter les cartes et leurs rangs, **attendre l'accord**, puis lancer une commande par carte :
-   `node workflow-kit/bin/workflow-kit.mjs roadmap ajouter --titre "…" --activite "…" --classe standard --etat prêt --source "…" [--question "…"] [--rang N | --apres C-nnn | --parking]`
+   `node workflow-kit/bin/workflow-kit.mjs roadmap ajouter --titre "…" --activite "…" --classe standard --etat prêt --source "…" [--question "…"] [--rang N | --apres C-nnn | --parking --etat bloqué --bloque-par "…"]`
 7. `roadmap check`.
 
 **Jamais** : lire le code, détailler, proposer une solution, poser plus de deux questions par carte.
