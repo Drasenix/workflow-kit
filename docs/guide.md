@@ -479,7 +479,7 @@ Seeder et fiche vivent sur une branche **`recette/<feature>`**, jamais fusionné
 
 **But** : tenir l'amont du workflow sans tout détailler d'un coup. Une **liste ordonnée et permanente** des évolutions à venir, `.agents/feature/ROADMAP.md` ; on n'affine que ce qui arrive (affinage du haut du backlog, story mapping, flux tiré un par un).
 
-**Le fichier** (gabarit `core/templates/roadmap.md`) : le **cadre de décision** du projet (qui décide du contenu, ce qui se tranche sans le client, rôle des documents du client, horizon de préparation), puis les **cartes** (la première carte `prêt` est la prochaine), puis le **parking** (cartes `bloqué` par un tiers, nommé dans leur champ `Bloqué par`). Une carte :
+**Le fichier** (gabarit `core/templates/roadmap.md`) : le **cadre de décision** du projet (qui décide du contenu, ce qui se tranche sans le client, rôle des documents du client, horizon de préparation), les **thèmes** (grands besoins, chacun avec son objectif), puis les **cartes** (la première carte `prêt` est la prochaine), puis le **parking** (cartes `bloqué` par un tiers, nommé dans leur champ `Bloqué par`). Une carte :
 
 ```
 ### C-012 · Corriger le n° d'agrément imprimé
@@ -489,6 +489,8 @@ Seeder et fiche vivent sur une branche **`recette/<feature>`**, jamais fusionné
 - Source : relevé du 2026-12-03
 - Question : Quel numéro est en vigueur ?
 ```
+
+**Regroupement** : une carte porte au plus un **thème** déclaré (`- Thème : …`, `roadmap show --theme`) et ses **dépendances** (`- Dépend de : C-001`) : la commande refuse de tirer une carte avant ses dépendances, de la placer avant elles, ou un cycle ; un thème disparaît quand sa dernière carte est livrée.
 
 **Mécanique et jugement** : la commande `workflow-kit roadmap` tient le format (numéros jamais réutilisés, valeurs fermées, une seule carte `en cours`, retrait des cartes livrées, contrôle) ; la skill juge (découper une demande, formuler le besoin, proposer un rang, juger la taille).
 

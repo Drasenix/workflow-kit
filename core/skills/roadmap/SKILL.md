@@ -28,11 +28,15 @@ Tient la **feuille de route** du projet, `.agents/feature/ROADMAP.md` : la liste
 | État | `prêt` (on sait quoi faire), `à éclaircir` (au moins une question), `bloqué` (attend un tiers, dit lequel), `en cours` (tirée) |
 | Source | qui l'a demandée, où, quand (« client, mail du 2026-12-03 », « recette de <feature> », « nous ») |
 | Bloqué par | pour une carte `bloqué` seulement, obligatoire : le tiers ou la pièce attendus ; retiré quand la carte change d'état |
+| Thème | facultatif, un seul : le grand besoin auquel la carte appartient, déclaré dans `## Thèmes` |
+| Dépend de | facultatif : les cartes à livrer avant celle-ci (`C-001, C-002`) |
 | Question | une question en une ligne ; deux au plus à la création, seulement celles qui servent à la classer |
 | Décision | ce qui a été tranché, avec qui et quand (« … (nous, 2026-12-05) ») |
 | Posée | date d'envoi des questions au client |
 
 Le **parking** (section `## Parking`) reçoit les cartes bloquées par un tiers : fournisseur, pièce à recevoir, décision du client hors de portée. Une carte en sort par `roadmap maj C-nnn --rang N --etat …` quand le blocage tombe.
+
+Les **thèmes** (section `## Thèmes`, `- <nom> : <objectif en une phrase>`) regroupent les cartes d'un même grand besoin ; un gros thème cadré donne son thème aux cartes de ses lots. Un thème se déclare avant d'être porté (`roadmap theme ajouter "<nom>" --objectif "…"`) ; il disparaît de lui-même quand sa dernière carte est livrée. `roadmap show --theme "<nom>"` affiche ses cartes. Une **dépendance** s'écrit quand une carte suppose une autre déjà livrée (une notion, un écran, une règle qu'elle crée) ; la commande refuse de tirer la carte avant, de la placer avant sa dépendance, ou un cycle.
 
 Le **cadre de décision**, en tête du fichier, dit qui décide du contenu, ce qui se tranche sans le client, le rôle des documents du client, et l'horizon de préparation. Le lire avant toute proposition : il décide si une question devient une décision à annoncer ou une question au client.
 
@@ -43,16 +47,17 @@ Le **cadre de décision**, en tête du fichier, dit qui décide du contenu, ce q
 3. **Défauts** : un écart à ce qui a été décidé, ou un bug sur une feature livrée, n'est **pas** une carte. Le signaler à l'utilisateur, qui le corrige tout de suite (`/retouche`, ou une feature si le comportement décidé est en cause). Ne rien rediriger soi-même.
 4. Pour chaque carte : titre, activité, classe, état, source, questions éventuelles (deux au plus).
 5. **Proposer un rang** avec sa raison en une ligne : classe de service, valeur (ce que la carte débloque), dépendance à une autre carte. Une carte bloquée par un tiers va au parking.
-6. Présenter les cartes et leurs rangs, **attendre l'accord**, puis lancer une commande par carte :
-   `node workflow-kit/bin/workflow-kit.mjs roadmap ajouter --titre "…" --activite "…" --classe standard --etat prêt --source "…" [--question "…"] [--rang N | --apres C-nnn | --parking --etat bloqué --bloque-par "…"]`
-7. `roadmap check`.
+6. **Proposer un thème** (existant, ou nouveau avec son objectif) quand la carte sert un grand besoin partagé avec d'autres, et **ses dépendances** (`--depend C-nnn`) quand elle suppose une carte non livrée ; une carte isolée n'a ni l'un ni l'autre.
+7. Présenter les cartes et leurs rangs, **attendre l'accord**, puis lancer une commande par carte :
+   `node workflow-kit/bin/workflow-kit.mjs roadmap ajouter --titre "…" --activite "…" --classe standard --etat prêt --source "…" [--theme "…"] [--depend C-nnn] [--question "…"] [--rang N | --apres C-nnn | --parking --etat bloqué --bloque-par "…"]` (un thème nouveau : `roadmap theme ajouter "…" --objectif "…"` d'abord)
+8. `roadmap check`.
 
 **Jamais** : lire le code, détailler, proposer une solution, poser plus de deux questions par carte.
 
 ## Suivante
 
 1. `roadmap show`. Une carte déjà `en cours` → la nommer et s'arrêter : une seule à la fois.
-2. Prendre la **première carte `prêt`** des cartes. Les cartes sautées (`à éclaircir`, `bloqué`) sont nommées, avec la proposition de lancer **préparer**.
+2. Prendre la **première carte `prêt`** dont les dépendances sont livrées (absentes de la feuille de route). Les cartes sautées (`à éclaircir`, `bloqué`, dépendance non livrée) sont nommées, avec la proposition de lancer **préparer**.
 3. **Juger la taille** :
    - **petit sujet** : une seule activité, aucune notion métier absente de `.agents/domain-glossary.md` (grep ciblé du terme) ;
    - **gros thème** : plusieurs activités, ou une notion métier nouvelle.
