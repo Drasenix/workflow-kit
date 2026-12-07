@@ -32,7 +32,7 @@ Tient la **feuille de route** du projet, `.agents/feature/ROADMAP.md` : la liste
 | Bloqué par | pour une carte `bloqué` seulement, obligatoire : le tiers ou la pièce attendus ; retiré quand la carte change d'état |
 | Thème | facultatif, un seul : le grand besoin auquel la carte appartient, déclaré dans `## Thèmes` |
 | Dépend de | facultatif : les cartes à livrer avant celle-ci (`C-001, C-002`) |
-| Fusionnée | écrit par `fusionner` : une carte absorbée (`C-012 · titre`), suivie de sa trace (lignes `[C-012] …` : ce qu'elle avait en propre ; `Avant [C-012] …` : ce que la fusion a changé) ; ses questions et décisions portent le préfixe `[C-012]` ; ne jamais éditer à la main |
+| Fusionnée | écrit par `fusionner` : une carte absorbée (`C-012 · titre`) ; sa trace, en fin de carte, ne sert qu'à défaire la fusion (lignes `[C-012] …` : ce qu'elle avait en propre ; `Avant [C-012] …` : ce que la fusion a changé) ; ses questions et décisions portent le préfixe `[C-012]` ; ne jamais éditer à la main |
 | Question | une question en une ligne ; deux au plus à la création, seulement celles qui servent à la classer |
 | Décision | ce qui a été tranché, avec qui et quand (« … (nous, 2026-12-05) ») |
 | Posée | date d'envoi des questions au client |
