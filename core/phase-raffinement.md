@@ -39,7 +39,7 @@ Les deux arrêts sont les pauses des étapes 0 et 1 : entre eux, l'échange est 
 1. Invoquer **en parallèle** `@doc` en **mode raffinement** (périmètre + questions) et `@explorateur` (périmètre + questions). Le `@doc` de la commande `/doc` reste disponible pour les questions ad hoc de l'utilisateur.
 2. **Dérive de la spec**, au retour des deux agents : `node workflow-kit/bin/workflow-kit.mjs derive --regles <les SP-* rendus par @doc> --fichiers <les fichiers cités par @explorateur>`. La commande liste les commits d'**autres auteurs** (collaborateurs qui travaillent sans le workflow) qui ont modifié un test garant de ces règles depuis leur dernière mise à jour, ou ces fichiers depuis votre dernier commit dessus. Le raffineur ne lit que cette sortie (commits, messages, règles concernées), jamais le code : il transmet à `@explorateur` les règles concernées par chaque commit, avec leur énoncé rendu par `@doc`, et lui demande si le code actuel les respecte encore. Un écart est une question bloquante (comportement actuel du code qui contredit la spec), avec le commit pour source ; la règle est amendée à l'étape 6 une fois l'utilisateur fixé. `[ok]` : rien à transmettre.
 3. Reporter dans le fichier de feature :
-   - `## Specs consultées (étape 0)` : les **références** rendues par `@doc` (pages/sections, `SP-*` avec statut, termes du glossaire), sans recopier leur contenu, et les **sources externes** consultées en ligne par le raffineur (URL, date, ce qu'elles établissent) ;
+   - `## Specs consultées (étape 0)` : les **références** rendues par `@doc` (§ « Références »), sans recopier leur contenu, et les **sources externes** consultées en ligne par le raffineur (URL, date, ce qu'elles établissent) ;
    - `## Contexte technique (étape 0)` : les faits de `@explorateur` utiles à la réalisation, avec leur `fichier:ligne` — point d'entrée, tests existants touchés, contraintes techniques, et la dérive (commits relus, avec leur verdict). Le comportement actuel sert aux baselines ; les zones d'ombre bloquantes deviennent des questions. `Aucun` si rien d'utile ;
    - `## Questions specs (étape 0)` : les **questions bloquantes** (ci-dessous).
 4. **ARRÊT 1** : présenter la synthèse, puis attendre la réponse de l'utilisateur. Une carte qui cache plusieurs comportements (plusieurs activités, notion métier nouvelle, points d'entrée distincts) : proposer de garder le premier et, pour le reste, les commandes `roadmap ajouter … --apres C-nnn` que l'utilisateur lance.
@@ -54,7 +54,11 @@ Une question n'est légitime que si elle empêche de rédiger un GWT non ambigu,
 - un comportement actuel du code qui contredit la spec ou le besoin ;
 - une source externe (réglementation, norme, service tiers) qui contredit ou complète la spec.
 
-Chaque question **cite sa source** (page/section, terme de glossaire, `SP-*`, `fichier:ligne`, URL) **et le trou constaté** : `- [ ] <question> — source : <…> — trou : <…>`. `Aucune` est une réponse **valide et attendue** quand la spec et le code sont clairs.
+Chaque question **cite sa source** (§ « Références ») **et le trou constaté** : `- [ ] <question> — source : <…> — trou : <…>`. `Aucune` est une réponse **valide et attendue** quand la spec et le code sont clairs.
+
+### Références
+
+Code : `fichier:ligne`. Spec officielle (figée) : `EV-21 (l. 97-100)`, sans EV `§ IV (l. 67-82)`. Spec parallèle et glossaire, **sans numéro de ligne** : `SP-DOS-87` ; section `DOS §3.4` ; ligne de tableau `DOS §3.1 E5` ; puce `SUR §3.3 « <libellé en gras> »` ; cadrage `DOS Q29` ; `glossaire « DAT »`. Sans nom propre : la section. Contrôlé.
 
 ### Format de la synthèse (arrêt 1)
 
@@ -127,14 +131,14 @@ Chaque proposition est une **puce qui commence par son tag**, écrite dans `## A
 **Systématique** : une fois les GWT et edge cases rédigés, invoquer `@challenger` en lui indiquant les sections à lire : `## Registre des décisions`, `## Contexte technique`, `## Clé de lecture des scénarios`, les deux sections de scénarios, `## Edge cases identifiés`, `## Ambiguïtés à valider`.
 
 - Présenter chaque écart à l'utilisateur, qui l'**arbitre** : edge case ajouté, THEN ajouté ou corrigé, test existant à mettre à jour, ou écart refusé (avec sa raison). Chaque arbitrage passe au Registre.
-- Reporter le résultat dans `## Arbitrages du challenge (étape 1)` : une ligne par écart (cible, arbitrage, où il est répercuté). `Aucun écart` si le challenger n'en a rapporté aucun.
+- Reporter le résultat dans `## Arbitrages du challenge (étape 1)` : une ligne par écart (cible, arbitrage `D<n> (5 mots au plus)`, où il est répercuté). `Aucun écart` si le challenger n'en a rapporté aucun.
 - Un arbitrage qui **ajoute des scénarios** → nouveau passage de `@challenger`, limité aux scénarios ajoutés.
 
 ## Jalon 1→2 (GWT → tests) — Definition of Ready
 
-Le contrôle (skill `controle-livraison` (`workflow-kit/core/skills/controle-livraison/SKILL.md`)) tourne deux fois :
-- **fin de l'étape 1, avant l'arrêt 2** (ligne 1 encore `🔄`) : **un seul WHEN** et **au moins un THEN** par scénario, chaque edge case `✅ couvert` relié à un scénario et chaque `❌ non couvert` justifié, aucune case ouverte dans `## Questions specs`. `[KO]` → le raffineur corrige **avant** de présenter les GWT ;
-- **jalon 1→2** (ligne 1 à OK, après l'arrêt 2) : en plus, aucune case ouverte dans `## Ambiguïtés à valider` (tranchées à l'arrêt 2), `## Contexte technique` et `## Arbitrages du challenge` remplis, chaque écart arbitré. `[KO]` → pause.
+Le contrôle (skill `controle-livraison` (`workflow-kit/core/skills/controle-livraison/SKILL.md`), qui dit ce qu'il vérifie) tourne deux fois :
+- **fin de l'étape 1, avant l'arrêt 2** (ligne 1 encore `🔄`) : `[KO]` → le raffineur corrige **avant** de présenter les GWT ;
+- **jalon 1→2** (ligne 1 à OK, après l'arrêt 2) : `[KO]` → pause.
 
 Le raffineur vérifie en plus (jugement) :
 - [ ] Les termes métier des GWT figurent dans `.agents/domain-glossary.md` (vérifié par `@doc`), ou sont explicitement validés

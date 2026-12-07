@@ -39,7 +39,7 @@
 
 ## Specs consultées (étape 0)
 
-> Rempli par le raffineur à partir des références rendues par `@doc` : des références, pas de contenu recopié.
+> Rempli par le raffineur : références nommées rendues par `@doc` (`workflow-kit/core/phase-raffinement.md` § « Références »), sans contenu recopié.
 
 - **Page(s)/sections de spec** (via `.agents/specs/spec.txt`) : 
 - **Spec parallèle (`SP-*`)** (`.agents/specs/spec-parallele.md`) : 
@@ -51,7 +51,7 @@
 ## Questions specs (étape 0)
 
 > Rempli par le raffineur. Questions **bloquantes** uniquement (trou réel, spec ou code) — source + trou obligatoires.
-> Porter `Aucune` si la spec et le code sont clairs.
+> Porter `Aucune` si la spec et le code sont clairs. Tranchée : `- [x] → D<n> — <question>`.
 
 - [ ] 
 
@@ -133,7 +133,7 @@ THEN
 
 ## Arbitrages du challenge (étape 1)
 
-> Rempli par le raffineur après le passage de `@challenger` : une ligne par écart rapporté, avec l'arbitrage de l'utilisateur et l'endroit où il est répercuté (EC, scénario, Registre). Porter `Aucun écart` si le challenger n'en a rapporté aucun.
+> Rempli par le raffineur après le passage de `@challenger` : une ligne par écart rapporté, avec l'arbitrage de l'utilisateur (`D<n> (5 mots au plus)`) et l'endroit où il est répercuté (EC, scénario, Registre). Porter `Aucun écart` si le challenger n'en a rapporté aucun.
 
 | # | Cible | Écart | Arbitrage | Répercuté dans |
 |---|---|---|---|---|

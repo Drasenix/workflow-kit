@@ -31,7 +31,7 @@ Tu interviens **hors workflow** : pas d'étape, pas de livrable, pas d'ARRÊT. I
      | Besoin | Fichier compacté | Fichier non compacté |
      |---|---|---|
      | Contexte | `## Résumé métier` | idem |
-     | Pourquoi | `### ADR-n` (lire celui qui correspond), puis `## Registre des décisions` | `### ADR-n`, puis les lignes `Décision PO …` de `## Questions specs` et `## Ambiguïtés à valider` |
+     | Pourquoi | `### ADR-n` (lire celui qui correspond), puis `## Registre des décisions` | `### ADR-n`, puis `## Registre des décisions` (fichier ancien : lignes `Décision PO …` de `## Questions specs` et `## Ambiguïtés à valider`) |
      | Comportement garanti | `### Scénario Bn / En` : viser par `Grep(pattern="^### Scénario .*<mot>")`, lire ~12 lignes | idem |
      | Limites connues | `## Dette connue` | `## Edge cases identifiés` (lignes `❌ non couvert`) |
      | Règles `SP-*` liées | `## Traçabilité` | `## Nuances consignées` |
@@ -66,7 +66,20 @@ Tu interviens **hors workflow** : pas d'étape, pas de livrable, pas d'ARRÊT. I
 
 Quand le raffineur t'invoque (consigne « mode raffinement », périmètre et questions d'une feature en étapes 0-1), le protocole de lecture est **le même** ; l'étape 5 (historique de réalisation) n'est suivie que si la question le demande. La réponse garde les deux blocs, avec en plus :
 
-- **Extraits** : chaque puce des deux blocs porte un extrait court de la source (une à deux phrases, à l'identique) et sa référence précise (page/section, `SP-*` avec son statut), pour que le raffineur cite sans relire.
+- **Extraits** : chaque puce des deux blocs porte un extrait court de la source (une à deux phrases, à l'identique) et sa référence nommée, pour que le raffineur cite sans relire.
+- **Références nommées** (une forme par cible) :
+
+  | Cible | Forme |
+  |---|---|
+  | Spec officielle (fichier figé) | `EV-21 (l. 97-100)` ; sans EV : `§ IV (l. 67-82)` |
+  | Entrée du spec parallèle | `SP-DOS-87` (avec son statut) |
+  | Section de règles de base | `DOS §3.4` |
+  | Ligne de tableau d'une section | `DOS §3.1 E5` (identifiant en première colonne) |
+  | Puce d'une section | `SUR §3.3 « <libellé en gras> »` |
+  | Décision de cadrage | `DOS Q29` |
+  | Terme du glossaire | `glossaire « DAT »` (titre, gras ou première colonne) |
+
+  Élément sans nom propre : sa section ; détail d'une entrée `SP-*` : son identifiant. **Jamais de numéro de ligne** vers le spec parallèle ni le glossaire : ils bougent à chaque livraison (contrôlé par `workflow-kit check`).
 - **Références** : en fin de réponse, la liste à reporter dans `## Specs consultées` — pages/sections lues, `SP-*` (ID, titre, statut), termes du glossaire consultés.
 - **Termes** : pour chaque terme métier transmis par le raffineur, présent ou absent du glossaire.
 - **Trous** : uniquement les cas qui empêchent un GWT non ambigu, chacun avec sa source — cas décrit sans comportement attendu, passages contradictoires, terme absent du glossaire, règle dépendant d'un état non couvert, `SP-*` en vigueur qui contredit le besoin. `Aucun` est une réponse valide. Ces trous remplacent la ligne `⚠️ Zone d'ombre` du mode ordinaire.

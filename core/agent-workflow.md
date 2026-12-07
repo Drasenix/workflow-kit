@@ -76,6 +76,8 @@ Les étapes 0-1 sont menées par le **raffineur**, agent principal d'une session
 
 **Toute parole de l'utilisateur qui change le cours** — réponse à une pause, mais aussi correction en cours d'étape (« non, garde X »), « go refacto », retour à une étape, accord ou refus d'une mise à jour meta — donne **d'abord** une ligne au `## Registre des décisions` (identifiant, décision en une phrase, date), **puis** l'action. La colonne « Consigné dans » (ADR-n, `SP-*`, scénario, fichier-rôle) se complète au plus tard à l'étape 6. Section absente (fichier antérieur au gabarit) : la créer après `## Progression`.
 
+**Seule source** : une décision ne s'écrit qu'au Registre ; ailleurs, `→ D<n>` (arbitrage du challenge : `D<n> (5 mots au plus)`). Une décision qui précise une puce `[AMENDE SP-*]` / `[À CONSIGNER]` ne la réécrit pas : sa colonne « Consigné dans » cite la puce.
+
 Dans la même écriture, le Build répercute la décision sur sa trace :
 - utilitaire accepté → ligne `.agents/reference-utilitaires.md` dans `## Conventions (fichiers-rôles)` (⬜, écrite au plus tard à l'étape 6) et puce marquée `→ ✅ référencé` ; refusé → `→ ⛔ <raison>` ;
 - fichier-rôle `.agents/*.md`, `.agents/domain-glossary.md` ou référence morte à corriger → ligne ⬜ dans `## Conventions (fichiers-rôles)` ;

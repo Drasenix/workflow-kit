@@ -39,7 +39,7 @@ Les **écarts seulement**, jamais de ligne « conforme » :
 | # | Cible (scénario / EC) | Famille (1-6) | Constat | Source | Proposition |
 |---|---|---|---|---|---|
 
-- **Source** : `fichier:ligne`, `SP-*`, ou section de spec citée — un constat sans source n'est pas rapporté.
+- **Source** : `fichier:ligne` pour le code ; spec parallèle et glossaire sans numéro de ligne (`SP-DOS-87`, `DOS §3.4`, `glossaire « DAT »`) — un constat sans source n'est pas rapporté.
 - **Proposition** : nouvel edge case, THEN à ajouter ou corriger, test existant à mettre à jour, ou question à l'utilisateur.
 - Rien à signaler → `Aucun écart.` est une réponse **valide et attendue** ; jamais d'écart inventé pour remplir.
 

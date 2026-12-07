@@ -31,9 +31,11 @@ L'utilisateur peut aussi le demander à tout moment (« contrôle la feature »,
 | Étape 1 en cours ou faite | Chaque `### Scénario` des sections de scénarios : exactement un WHEN, au moins un THEN (blocs de code compris ; un scénario réduit à son titre est ignoré) | scénario mal formé |
 | Étape 1 en cours ou faite | `## Edge cases identifiés` : `✅ couvert` cite un scénario, `❌ non couvert` porte sa justification | edge case incomplet |
 | Étape 1 en cours ou faite | `## Questions specs` : aucune case `- [ ]` avec texte | case non cochée |
-| Étape 1 faite (jalon 1→2) | `## Ambiguïtés à valider` : aucune case `- [ ]` avec texte (tranchées à la pause 1) | case non cochée |
+| Étape 1 en cours ou faite² | Références au spec parallèle et au glossaire (`workflow-kit/core/phase-raffinement.md` § « Références ») : aucun numéro de ligne ; chaque référence nommée existe — entrée `SP-DOS-87`, section `DOS §3.4`, ligne de tableau `DOS §3.1 E5`, puce `SUR §3.3 « <libellé en gras> »`, décision `DOS Q29`, terme `glossaire « DAT »` | numéro de ligne / référence introuvable |
+| Étape 1 en cours ou faite² | `## Questions specs` : case cochée de la forme `- [x] → D<n> — …`, `D<n>` présent au Registre | case sans renvoi / décision absente du Registre |
+| Étape 1 faite (jalon 1→2) | `## Ambiguïtés à valider` : aucune case `- [ ]` avec texte (tranchées à la pause 1) ; case cochée de la forme `- [x] → D<n> — …`, `D<n>` présent au Registre² | case non cochée / case sans renvoi / décision absente du Registre |
 | Étape 1 faite (jalon 1→2)¹ | `## Contexte technique` rempli (faits du code, ou `Aucun`) | section vide |
-| Étape 1 faite (jalon 1→2)¹ | `## Arbitrages du challenge` rempli (`Aucun écart` ou une ligne par écart) ; chaque écart porte son arbitrage | section vide / écart non arbitré |
+| Étape 1 faite (jalon 1→2)¹ | `## Arbitrages du challenge` rempli (`Aucun écart` ou une ligne par écart) ; chaque écart porte son arbitrage, de la forme `D<n> (5 mots au plus)`, `D<n>` présent au Registre² | section vide / écart non arbitré / arbitrage hors forme / décision absente du Registre |
 | Étape 3 faite (pause 3)¹ | `## Plan` : `### Arbre de flux` et `### Fichiers à créer / modifier` remplis (`Aucun` admis) | section vide |
 | Étape 4 faite (jalon 4→5)¹ | `## Plan` : `### Écarts au plan` rempli (`Aucun` ou écarts déclarés) | section vide |
 | Étape 5 faite (pause 5)¹ | `### Décisions techniques` rempli (`Aucune` ou une ligne par décision) ; chaque ligne porte sa décision proposée | section vide / décision sans proposition |
@@ -50,6 +52,8 @@ Les contrôles « projet » existent aussi seuls : `node workflow-kit/bin/workfl
 
 ¹ Seulement si le fichier porte la section (gabarit à deux phases) : un fichier ouvert avec un gabarit antérieur n'est pas contrôlé sur ces points. Une section « remplie » a au moins un contenu hors consigne (`> …`) : un libellé de puce sans valeur (`- **Point d'entrée** :`) ou la ligne vide d'un tableau du gabarit ne comptent pas.
 
+² Pas sur un fichier `DONE-*` : livré avant ces règles, il reste la photo de son époque.
+
 Un fichier sans `## Progression` (compacté, ancien format) n'est pas contrôlé. Les fichiers clos avant cette convention ne sont pas à remettre en conformité : seule la feature en cours se contrôle.
 
 ## Procédure
@@ -58,6 +62,7 @@ Un fichier sans `## Progression` (compacté, ancien format) n'est pas contrôlé
 2. **`[ok]`** → continuer (passage DONE, proposition de commit, réinvocation du subagent).
 3. **`[KO]`** → ne pas continuer. Pour chaque écart, selon sa nature :
    - **à trancher** (case, tag, utilitaire) : le présenter à l'utilisateur, inscrire sa décision au `## Registre des décisions` **d'abord**, puis marquer la puce `→ ✅ <où>` ou `→ ⛔ <raison>` et, si une écriture est décidée, ajouter la ligne ⬜ dans `## Conventions (fichiers-rôles)` ;
+   - **référence ou renvoi** (fichier de feature) : numéro de ligne → la référence nommée ; référence introuvable → la corriger, ou écrire un terme absent du glossaire sans la forme `glossaire « … »` ; case ou arbitrage qui reformule une décision → `→ D<n>` / `D<n> (5 mots au plus)`, la décision restant au Registre ;
    - **référence morte / intégrité** : corriger le fichier meta (chemin, casse, index ↔ entrée) ; mention volontaire d'un fichier disparu → `<!-- refs:historique -->` ;
    - **à écrire** (ligne ⬜ des fichiers meta, `SP-*` absent) : l'écriture a déjà été validée → le Build l'écrit (`.agents/reference-utilitaires.md` au gabarit de `.agents/ecrire-un-utilitaire.md` puis `node .agents/verifier-utilitaires.mjs --sommaire`, `.agents/domain-glossary.md`, fichier-rôle, `.agents/specs/spec-parallele.md` puis `node workflow-kit/bin/workflow-kit.mjs check-meta --spec`, chacun jusqu'à `[ok]`), puis passe la ligne à ✅ ;
    - **structurel** (Progression, statut inconnu, backtrack non tracé) : corriger le tableau ou le Registre ; incohérence réelle → pause utilisateur (`workflow-kit/core/agent-workflow.md` § Incohérence de Progression).
