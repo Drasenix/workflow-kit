@@ -32,4 +32,5 @@ description: "Recette jouee par l'agent dans le navigateur a partir d'une fiche 
 
 ## Contexte local (a completer)
 
-- URL, comptes, boite mail de developpement, dossier de livraison, outil de capture, generation du PDF.
+- URL, comptes, boite mail de developpement, outil de capture, generation du PDF.
+- Dossier de livraison : jamais note ici, demande a l'utilisateur a chaque recette.

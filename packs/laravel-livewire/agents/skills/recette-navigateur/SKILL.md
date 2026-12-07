@@ -17,7 +17,7 @@ L'agent **joue lui-même** une recette manuelle déjà écrite : il la déroule 
 - **Fiche de recette** (skill `recette`, sur la branche `recette/<feature>`) : `RECETTE.md` du dossier d'un chantier, ou `RECETTE-<slug>.md` à côté d'un `DONE` ; ancien format : section `## Recette manuelle` d'un `DONE-*.md`. Avec son **seeder jetable**. Pas de fiche → s'arrêter et proposer `/recette` : les scénarios ne s'improvisent pas.
 - **Destinataire** : le PDF est écrit pour le client (§ Le PDF de recette) ; le détail technique reste dans `captures/README.md`, la fiche et le rapport.
 - **Périmètre** : les scénarios essentiels de la fiche ; options et scénarios à longue attente (plus de 15 min) seulement sur demande.
-- **Dossier de livraison**, hors dépôt : celui du § Contexte local (`<dossier de recettes>/<projet>/<feature>/`). Absent → le demander une fois, puis le noter dans le contexte local.
+- **Dossier de livraison**, hors dépôt (`<dossier de recettes>/<projet>/<feature>/`) : **demandé à l'utilisateur à chaque recette**, avant la première capture ; jamais noté dans cette skill ni déduit d'une recette précédente (le poste et le chemin changent).
 
 ## Garde-fous
 
@@ -99,7 +99,6 @@ Il est écrit pour le client : les scénarios joués, leurs captures, et pour ch
 
 - URL de l'application et comptes de recette.
 - Boîte mail de développement (URL).
-- Dossier de livraison des recettes.
 - Largeur de la barre latérale à rogner (px).
 - Réglages de durée des toasts (chemins, valeurs d'origine).
 - Où tourne Chrome sans interface.
