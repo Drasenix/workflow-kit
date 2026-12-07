@@ -3,7 +3,7 @@
 > Règles propres aux étapes 0 et 1 : création de la feature, compréhension, rédaction des GWT, challenge, gel (jalon 1→2). Chargées par la skill `raffiner` (`/raffiner [feature]`), ou au démarrage d'une session lancée sur l'agent `raffineur`.
 > Règles communes aux deux phases (séquence, pauses, Registre, backtrack, fichiers meta) : `workflow-kit/core/agent-workflow.md` et `workflow-kit/core/agent-build.md`. Qui lit quoi : `workflow-kit/core/index.md`.
 
-La phase se déroule dans une **session dédiée**, dont l'agent principal est le **raffineur** (`workflow-kit/core/agents/raffineur.md`) : l'utilisateur lui parle directement. La session est lancée sur l'agent `raffineur` quand l'outil le permet (`claude --agent raffineur`, Tab sous opencode) ; sinon l'agent par défaut en endosse le rôle par la skill `raffiner` (`/raffiner [feature]`), qui fonctionne partout. Le raffineur ne lit ni les specs ni le code ; il délègue la lecture à trois sous-agents en lecture seule — `@doc` (specs, spec parallèle, glossaire), `@explorateur` (code et tests), `@challenger` (écarts entre les GWT et le code).
+La phase se déroule dans une **session dédiée**, dont l'agent principal est le **raffineur** (`workflow-kit/core/agents/raffineur.md`) : l'utilisateur lui parle directement. Le raffineur ne lit ni les specs ni le code ; il délègue la lecture à trois sous-agents en lecture seule — `@doc` (specs, spec parallèle, glossaire), `@explorateur` (code et tests), `@challenger` (écarts entre les GWT et le code).
 
 ## Déroulé
 
@@ -94,6 +94,7 @@ THEN  <effet secondaire attendu>
 - **Baseline** (B1, B2…) : figent le comportement **actuel** (même buggé) — contrat avant modification. Ils se rédigent à partir du comportement observé par `@explorateur`, jamais de mémoire.
 - **Évolution** (E1, E2…) : décrivent le comportement **futur** attendu.
 - **Évolution déjà vraie = baseline** : un scénario dont **tous** les THEN sont déjà vrais sur le code actuel (typiquement des absences : action non proposée, rien envoyé, rien écrit) est une **baseline**, même s'il garde un comportement que la feature introduit : il protégera le nouveau code une fois écrit. Un scénario qui mêle une absence et une présence (« propose X et ne propose pas Y ») reste en évolution : sa partie positive le rend rouge.
+- **Tester une absence** : seulement si elle **dépend d'une condition** (état, droits, refus) ou **empêche une erreur plausible et coûteuse** (attribut natif qui tronque, filtre au mauvais champ, divulgation). Un élément **retiré sans condition** ne se teste pas : du code supprimé ne revient pas par accident. Un test existant qui le vérifie est **supprimé**, pas recentré, quand une feature le contredit.
 - Les libellés `B1`/`E1` sont des **repères du feature file uniquement** : ils ne se recopient pas dans les noms de tests.
 - Un scénario = **un seul WHEN** ; plusieurs THEN possibles.
 - Descriptions en français.

@@ -26,6 +26,7 @@ Tu es l'agent Challenge. Le raffineur t'invoque à l'étape 1, une fois les GWT 
 3. **Couverture réelle** : edge case `✅ couvert` qui ne l'est qu'en partie, variante qu'aucun THEN n'asserte, assertion insatisfiable, scénario d'évolution dont **tous** les THEN sont déjà satisfaits par le code actuel (à reclasser en baseline, sinon il sera vert avant l'implémentation).
 4. **Contradiction avec un `SP-*` ✅ en vigueur** que le fichier ne prévoit pas encore (aucune puce `[AMENDE SP-*]` ni décision au Registre).
 5. **Scénario retiré encore porteur** (gel limité) : un `SP-*` en vigueur, un edge case ou un autre scénario qui s'appuie encore sur un scénario marqué `⏭️ obsolète`.
+6. **Absence d'un élément retiré** : scénario ou test existant qui la vérifie (`workflow-kit/core/phase-raffinement.md` § « Règles GWT ») — à retirer.
 
 ## Ce que tu ignores
 
@@ -35,7 +36,7 @@ Tu es l'agent Challenge. Le raffineur t'invoque à l'étape 1, une fois les GWT 
 
 Les **écarts seulement**, jamais de ligne « conforme » :
 
-| # | Cible (scénario / EC) | Famille (1-4) | Constat | Source | Proposition |
+| # | Cible (scénario / EC) | Famille (1-6) | Constat | Source | Proposition |
 |---|---|---|---|---|---|
 
 - **Source** : `fichier:ligne`, `SP-*`, ou section de spec citée — un constat sans source n'est pas rapporté.
