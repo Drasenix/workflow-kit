@@ -1,0 +1,78 @@
+<!doctype html>
+<!-- Source de l'image docs/assets/quotidien.png (section « Au quotidien » du README).
+     Régénérer (Chrome ou Edge, profil jetable pour ne pas bloquer sur une instance ouverte) :
+       chrome --headless=new --hide-scrollbars --user-data-dir=<dossier-temp> --force-device-scale-factor=2
+              --window-size=900,740 --screenshot=<chemin>/docs/assets/quotidien.png file:///<chemin>/docs/assets/quotidien.html
+     Si le contenu change de hauteur : ajuster --window-size et la hauteur de html, body. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<style>
+  :root { --ink: #1f2937; --muted: #6b7280; --bg: #f6f8fb; --card: #ffffff; --mono: Consolas, "Cascadia Mono", monospace; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 900px; height: 740px; background: var(--bg); font-family: "Segoe UI", system-ui, sans-serif; color: var(--ink); }
+  .wrap { padding: 30px 40px; display: flex; flex-direction: column; gap: 22px; }
+
+  .sec h2 { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .sec h2 i { width: 10px; height: 10px; border-radius: 50%; background: var(--h); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .wide { grid-column: 1 / -1; }
+  .grid > .tile:not(.wide) { flex-direction: column; align-items: flex-start; justify-content: center; gap: 9px; }
+
+  .tile { background: var(--card); border-radius: 12px; padding: 13px 18px; border-left: 5px solid var(--c);
+          box-shadow: 0 1px 2px rgba(16,24,40,.06), 0 4px 14px rgba(16,24,40,.06);
+          display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+  .want { font-size: 16px; font-weight: 600; }
+  .want small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+  .cmds { display: flex; align-items: center; gap: 8px; flex: none; }
+  .cmd { font-family: var(--mono); font-size: 14.5px; padding: 3px 10px; border-radius: 7px; background: var(--soft); color: var(--c); font-weight: 600; white-space: nowrap; }
+  .say { font-size: 14.5px; padding: 3px 10px; border-radius: 7px; background: var(--soft); color: var(--c); font-weight: 600; font-style: italic; white-space: nowrap; }
+  .then { color: var(--muted); font-size: 14px; }
+
+  .blue   { --c: #2563eb; --soft: #e6efff; }
+  .violet { --c: #7c3aed; --soft: #f1e9ff; }
+  .teal   { --c: #0d9488; --soft: #ddf6f2; }
+  .amber  { --c: #d97706; --soft: #fff3df; }
+  .pink   { --c: #db2777; --soft: #fde7f1; }
+  .slate  { --c: #475569; --soft: #eef1f5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="sec" style="--h:#2563eb">
+    <h2><i></i>Organiser</h2>
+    <div class="grid">
+      <div class="tile blue"><div class="want">Noter une demande</div><div class="cmds"><span class="cmd">/roadmap ajouter</span></div></div>
+      <div class="tile blue"><div class="want">Savoir quoi faire ensuite</div><div class="cmds"><span class="cmd">/roadmap suivante</span></div></div>
+    </div>
+  </section>
+
+  <section class="sec" style="--h:#7c3aed">
+    <h2><i></i>Développer</h2>
+    <div class="grid">
+      <div class="tile violet"><div class="want">Commencer une feature</div><div class="cmds"><span class="cmd">/raffiner [feature]</span></div></div>
+      <div class="tile teal"><div class="want">La coder, une fois validée<small>dans une nouvelle session</small></div><div class="cmds"><span class="cmd">/realiser [feature]</span></div></div>
+      <div class="tile amber wide"><div class="want">Faire une petite modif sans ouvrir de feature<small>les tests et les specs restent à jour</small></div><div class="cmds"><span class="cmd">/retouche [ce qu'il faut changer]</span></div></div>
+    </div>
+  </section>
+
+  <section class="sec" style="--h:#db2777">
+    <h2><i></i>Livrer</h2>
+    <div class="grid">
+      <div class="tile pink wide"><div class="want">Vérifier une feature livrée<small>écrire les scénarios, puis les faire jouer par l'agent</small></div><div class="cmds"><span class="cmd">/recette [feature]</span><span class="then">puis</span><span class="cmd">/recette-navigateur [feature]</span></div></div>
+      <div class="tile pink wide"><div class="want">Préparer le dossier pour le client<small>note de synthèse en PDF</small></div><div class="cmds"><span class="cmd">/spec-pdf-feature [feature]</span></div></div>
+    </div>
+  </section>
+
+  <section class="sec" style="--h:#475569">
+    <h2><i></i>À tout moment</h2>
+    <div class="grid">
+      <div class="tile slate"><div class="want">Diagnostiquer un ticket antidaté<small>le code tel qu'il était en production à cette date</small></div><div class="cmds"><span class="cmd">/analyse-flashback [date/domaine]</span></div></div>
+      <div class="tile slate"><div class="want">Poser une question métier</div><div class="cmds"><span class="cmd">/doc [question]</span></div></div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

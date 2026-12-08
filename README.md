@@ -54,17 +54,7 @@ Tes fichiers existants ne sont jamais écrasés : si le kit veut en poser un qui
 
 ## Au quotidien
 
-| Je veux… | Je tape |
-|---|---|
-| Noter une demande | `/roadmap ajouter` |
-| Savoir quoi faire ensuite | `/roadmap suivante` |
-| Commencer une feature | `/raffiner [feature]` |
-| La coder, une fois validée | `/realiser [feature]`, **dans une nouvelle session** |
-| Savoir où en est une feature | « consulte le workflow » |
-| Faire une petite modif sans ouvrir de feature (tests et specs restent à jour) | `/retouche [ce qu'il faut changer]` |
-| Poser une question métier | `/doc [question]` |
-| Vérifier une feature livrée | `/recette [feature]` (écrit les scénarios), puis `/recette-navigateur [feature]` (l'agent les joue) |
-| Préparer le dossier pour le client | `/spec-pdf-feature [feature]` |
+![Au quotidien. Organiser : noter une demande (/roadmap ajouter), savoir quoi faire ensuite (/roadmap suivante). Développer : commencer une feature (/raffiner [feature]), la coder une fois validée, dans une nouvelle session (/realiser [feature]), faire une petite modif sans ouvrir de feature, tests et specs restent à jour (/retouche [ce qu'il faut changer]). Livrer : vérifier une feature livrée (/recette [feature] puis /recette-navigateur [feature]), préparer le dossier pour le client (/spec-pdf-feature [feature]). À tout moment : diagnostiquer un ticket antidaté, avec le code tel qu'il était en production à cette date (/analyse-flashback [date/domaine]), poser une question métier (/doc [question]).](docs/assets/quotidien.png)
 
 La liste complète est dans le [guide](docs/guide.md), § 6 « Aide-mémoire ».
 

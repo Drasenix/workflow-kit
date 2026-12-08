@@ -76,7 +76,7 @@ workflow-kit/
 │  │  ├─ domain-glossary.md  reference-utilitaires.md  reference-utilitaires-sommaire.md  regles-architecture.md
 │  │  └─ specs/{README.md,spec-parallele.md,spec.txt}
 │  └─ _models/living-doc.md      (modèle, non copié)
-└─ docs/                         guide.md, mise-a-jour.md, maintenance.md ; assets/cycle.{html,png} (schéma du README, PNG tiré du HTML)
+└─ docs/                         guide.md, mise-a-jour.md, maintenance.md ; assets/{cycle,quotidien}.{html,png} (images du README, PNG tiré du HTML)
 ```
 
 ## Capacités incluses (`core/`)
