@@ -14,7 +14,7 @@ Le kit s'installe dans n'importe quel projet, quelle que soit sa techno, et fonc
 
 ## Le cycle d'une évolution
 
-![Le cycle d'une évolution : une demande arrive, 1. feuille de route (/roadmap ajouter pour noter, /roadmap suivante pour tirer la prochaine carte ; un gros sujet passe d'abord par un cadrage avec le client : /cadrage-po, réunion, /cloturer-chantier, des lots), 2. raffinement (/raffiner), 3. réalisation (/realiser, nouvelle session), 4. recette (/recette puis /recette-navigateur)](docs/assets/cycle.png)
+![Le cycle d'une évolution : une demande arrive, 1. backlog (/backlog ajouter pour noter, /backlog suivante pour tirer la prochaine carte ; un gros sujet passe d'abord par un cadrage avec le client : /cadrage-po, réunion, /cloturer-chantier, des lots), 2. raffinement (/raffiner), 3. réalisation (/realiser, nouvelle session), 4. recette (/recette puis /recette-navigateur)](docs/assets/cycle.png)
 
 ---
 
@@ -54,7 +54,7 @@ Tes fichiers existants ne sont jamais écrasés : si le kit veut en poser un qui
 
 ## Au quotidien
 
-![Au quotidien. Organiser : noter une demande (/roadmap ajouter), savoir quoi faire ensuite (/roadmap suivante). Développer : commencer une feature (/raffiner [feature]), la coder une fois validée, dans une nouvelle session (/realiser [feature]), faire une petite modif sans ouvrir de feature, tests et specs restent à jour (/retouche [ce qu'il faut changer]). Livrer : vérifier une feature livrée (/recette [feature] puis /recette-navigateur [feature]), préparer le dossier pour le client (/spec-pdf-feature [feature]). À tout moment : diagnostiquer un ticket antidaté, avec le code tel qu'il était en production à cette date (/analyse-flashback [date/domaine]), poser une question métier (/doc [question]).](docs/assets/quotidien.png)
+![Au quotidien. Organiser : noter une demande (/backlog ajouter), savoir quoi faire ensuite (/backlog suivante). Développer : commencer une feature (/raffiner [feature]), la coder une fois validée, dans une nouvelle session (/realiser [feature]), faire une petite modif sans ouvrir de feature, tests et specs restent à jour (/retouche [ce qu'il faut changer]). Livrer : vérifier une feature livrée (/recette [feature] puis /recette-navigateur [feature]), préparer le dossier pour le client (/spec-pdf-feature [feature]). À tout moment : diagnostiquer un ticket antidaté, avec le code tel qu'il était en production à cette date (/analyse-flashback [date/domaine]), poser une question métier (/doc [question]).](docs/assets/quotidien.png)
 
 La liste complète est dans le [guide](docs/guide.md), § 6 « Aide-mémoire ».
 
@@ -77,7 +77,7 @@ Puis ouvre une **nouvelle session** de ton outil IA (il ne relit agents et comma
 | **Raffineur** | L'agent avec qui tu discutes du besoin, avant toute ligne de code |
 | **Build** | L'agent qui réalise : il confie tests, code et relecture à des agents spécialisés |
 | **Gel** | Le moment où tu valides le comportement attendu : la réalisation peut commencer |
-| **Carte** | Une ligne de la feuille de route : un besoin, pas encore une solution |
+| **Carte** | Une ligne du backlog : un besoin, pas encore une solution |
 | **Chantier** | Le cadrage d'un gros sujet avec le client, découpé ensuite en lots |
 | **Règle `SP-*`** | Une règle métier validée qui complète ou corrige la spec officielle |
 | **Pack** | Ce que le kit sait d'une techno (ex. `laravel-livewire`, `electron-react-ts`) ; `_blank` pour partir de zéro |

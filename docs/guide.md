@@ -249,8 +249,8 @@ Chargées **à la demande** (via leur `description`), jamais systématiquement. 
 - `consult-workflow` — socle commun du lazy-loading ; seul, dit où en est une feature et quelle commande lancer. → `/consult-workflow`
 - `raffiner` — fait endosser le rôle du raffineur à l'agent principal (session non lancée sur l'agent raffineur). → `/raffiner`
 - `realiser` — point d'entrée de la réalisation : garde-fous, socle et phase réalisation. → `/realiser`
-- `roadmap` — feuille de route du projet : ajouter une demande en cartes, tirer la carte suivante, préparer les prochaines (§ 5.10). → `/roadmap`
-- `cadrage-po` — patron PO amont d'un gros thème (SPECS / BACKLOG / FICHE-REUNION), et sa clôture. → `/cadrage-po`, `/cloturer-chantier`
+- `backlog` — backlog du projet : ajouter une demande en cartes, tirer la carte suivante, préparer les prochaines (§ 5.10). → `/backlog`
+- `cadrage-po` — patron PO amont d'un gros thème (SPECS / LIVRAISON / FICHE-REUNION), et sa clôture. → `/cadrage-po`, `/cloturer-chantier`
 - `analyse-flashback` — analyse du code à une date passée via tags prod. → `/analyse-flashback`
 - `doc` — questions métier, réponse sourcée en 2 blocs. → `/doc`
 - `compacter-feature` — compaction d'un fichier de feature clos. → `/compacter-feature`
@@ -268,7 +268,7 @@ Chaque skill du kit dispose d'une **slash-commande** `/nom` : c'est le raccourci
 | `/consult-workflow` | `consult-workflow` |
 | `/raffiner` | `raffiner` |
 | `/realiser` | `realiser` |
-| `/roadmap` | `roadmap` |
+| `/backlog` | `backlog` |
 | `/cadrage-po` | `cadrage-po` |
 | `/cloturer-chantier` | `cadrage-po` (§ « Clôture du chantier ») |
 | `/analyse-flashback` | `analyse-flashback` |
@@ -312,7 +312,7 @@ SOCLE (consult-workflow)            index.md · agent-workflow.md · agent-build
 
 **Ce qui se charge conditionnellement** : avant un run de test → `.agents/skills/tests/SKILL.md` ; sinon selon la table de `index.md` et l'étape **en cours**.
 
-**Ce qui ne se charge JAMAIS** : les prompts `agents/*.md` (auto-injectés à la délégation ; seule exception, `raffineur.md` lu par `raffiner`), la phase qui n'est pas celle de la session, `ui-rules` / `component-rules`, `reference-utilitaires` en entier, les `DONE-*`, les docs de chantier PO (`SPECS.md` / `BACKLOG.md` / `FICHE-REUNION.md`), les maquettes.
+**Ce qui ne se charge JAMAIS** : les prompts `agents/*.md` (auto-injectés à la délégation ; seule exception, `raffineur.md` lu par `raffiner`), la phase qui n'est pas celle de la session, `ui-rules` / `component-rules`, `reference-utilitaires` en entier, les `DONE-*`, les docs de chantier PO (`SPECS.md` / `LIVRAISON.md` / `FICHE-REUNION.md`), les maquettes.
 
 **Exemple** : `/raffiner remboursement` — le socle, `phase-raffinement.md`, le rôle du raffineur. Plus tard, dans une **nouvelle** session, `/realiser remboursement` — le socle et `phase-realisation.md` ; le Build reprend à l'étape 2. Chacun travaille sur l'étape **en cours** du tableau Progression — pas les étapes futures.
 
@@ -320,14 +320,14 @@ SOCLE (consult-workflow)            index.md · agent-workflow.md · agent-build
 
 **But** : la phase **PO amont**, avant de découper un sujet en features exécutables.
 
-**Déclencheur** : une carte de gros thème tirée de la feuille de route (§ 5.10), « je commence [sujet] » en mode cadrage, « mets en place le chantier PO », « prépare une réunion cliente sur [sujet] ». **Un seul thème** par chantier : une liste de demandes (cahier des charges, série de retours) passe d'abord par `/roadmap ajouter`. Le **cadre de décision** de la feuille de route trie les questions : ce qu'il permet de trancher devient une décision interne annoncée au client, la fiche de réunion ne garde que ce que seul le client peut trancher.
+**Déclencheur** : une carte de gros thème tirée du backlog (§ 5.10), « je commence [sujet] » en mode cadrage, « mets en place le chantier PO », « prépare une réunion cliente sur [sujet] ». **Un seul thème** par chantier : une liste de demandes (cahier des charges, série de retours) passe d'abord par `/backlog ajouter`. Le **cadre de décision** du backlog trie les questions : ce qu'il permet de trancher devient une décision interne annoncée au client, la fiche de réunion ne garde que ce que seul le client peut trancher.
 
 **Le patron** : un **dossier de chantier** `<domaine>/<sujet>/` avec 3 fichiers :
 
 | Fichier | Rôle | Public |
 |---|---|---|
 | `SPECS.md` | Référentiel consolidé (8 sections) | Cliente |
-| `BACKLOG.md` | Roadmap des lots de dev + releases | Dev |
+| `LIVRAISON.md` | Plan de livraison des lots + releases | Dev |
 | `FICHE-REUNION.md` | Support de réunion brut | Cliente (réunion) |
 
 **Le cœur** : le **système de questions Q**, avec un cycle de vie `[INCONNU]` → `[HYPOTHESE]` → `[VALIDE]`. Les Q sont détectées via 7 « lentilles » : grille CRUD × entités, marqueurs d'ambiguïté, diff spec↔code, analogies inter-domaines, grille des frontières, test des GWT, revue 3-amigos. Le DoD ne porte pas sur « on a toutes les Q » (impossible) mais sur « on a appliqué toutes les lentilles ». **Avant** toute Q, l'agent `@doc` fait l'inventaire des règles en vigueur (`SP-*`, spec, glossaire), recopié en § 3 ; **chaque** Q créée ou modifiée est filtrée par `@doc` (déjà tranchée → règle ou correction, pas de Q ; en partie → seule la part ouverte ; proposition contraire à une `SP-*` → interdite sauf « Revient sur `SP-xx` ») ; le comportement actuel est établi **une seule fois** par `@explorateur` (constats vérifiés en § 5, avec le chemin réel dans l'interface), et les contextes ne citent que ces constats ; avant l'envoi, **un passage** de contrôle (`@doc` sur les règles, contextes comparés aux constats), avec un **seuil de gravité** (seuls bloquent : question déjà tranchée, décision mal attribuée, contradiction tue, fait faux) et au plus un repassage.
@@ -340,7 +340,7 @@ SOCLE (consult-workflow)            index.md · agent-workflow.md · agent-build
 3. Consignation          → SPECS §6 (tags + décisions) + §8 (SP-* préparés)
 4. Clôture du chantier   → /cloturer-chantier (session Build, sur « go ») :
                            SP-* dans la spec parallèle, un LOT-<nn>-<slug>.md et une carte par lot,
-                           suppression de SPECS, BACKLOG, FICHE-REUNION
+                           suppression de SPECS, LIVRAISON, FICHE-REUNION
 5. Exécution             → /raffiner <lot> (LOT- retiré) + workflow 0→7
 ```
 
@@ -475,11 +475,11 @@ Seeder et fiche vivent sur une branche **`recette/<feature>`**, jamais fusionné
 
 ---
 
-### 5.10 `roadmap` — la feuille de route
+### 5.10 `backlog` — le backlog
 
-**But** : tenir l'amont du workflow sans tout détailler d'un coup. Une **liste ordonnée et permanente** des évolutions à venir, `.agents/feature/ROADMAP.md` ; on n'affine que ce qui arrive (affinage du haut du backlog, story mapping, flux tiré un par un).
+**But** : tenir l'amont du workflow sans tout détailler d'un coup. Une **liste ordonnée et permanente** des évolutions à venir, `.agents/feature/BACKLOG.md` ; on n'affine que ce qui arrive (affinage du haut du backlog, story mapping, flux tiré un par un).
 
-**Le fichier** (gabarit `core/templates/roadmap.md`) : le **cadre de décision** du projet (qui décide du contenu, ce qui se tranche sans le client, rôle des documents du client, horizon de préparation), les **thèmes** (grands besoins, chacun avec son objectif), puis les **cartes** (la première carte `prêt` est la prochaine), puis le **parking** (cartes `bloqué` par un tiers, nommé dans leur champ `Bloqué par`). Une carte :
+**Le fichier** (gabarit `core/templates/backlog.md`) : le **cadre de décision** du projet (qui décide du contenu, ce qui se tranche sans le client, rôle des documents du client, horizon de préparation), les **thèmes** (grands besoins, chacun avec son objectif), puis les **cartes** (la première carte `prêt` est la prochaine), puis le **parking** (cartes `bloqué` par un tiers, nommé dans leur champ `Bloqué par`). Une carte :
 
 ```
 ### C-012 · Corriger le n° d'agrément imprimé
@@ -490,18 +490,18 @@ Seeder et fiche vivent sur une branche **`recette/<feature>`**, jamais fusionné
 - Question : Quel numéro est en vigueur ?
 ```
 
-**Parcours** : la section `## Parcours` déclare les activités de l'utilisateur et leurs tâches (story mapping, Patton) ; déclaré, il rend `Activité` et `Tâche` obligatoires et contrôlés. `roadmap regroupements` en tire des **candidats à la fusion** (cartes de même activité et même tâche) : un signal, jamais appliqué ; la fusion est recommandée quand les cartes partagent leur point d'entrée, sont prêtes, restent ensemble un petit sujet et se recettent en une fois (skill `roadmap`), et se fait sur accord. `roadmap fusionner C-012 --dans C-002 --titre "…"` reprend questions, décisions et dépendances de la carte absorbée, préfixées `[C-012]`, avec une trace complète (`Fusionnée`, puis en fin de carte ce que l'absorbée avait en propre et ce que la fusion a changé) ; `roadmap defusionner C-012 --de C-002` la défait sans l'historique git (rebase et squash sans effet), en gardant ce qui a été ajouté depuis, et signale la valeur (`Pour que`) de la gardée à relire. Chaque carte porte sa **valeur** (`Pour que`), posée au plus tard au tirage. Après un rebase, `roadmap check` ; un numéro en double se répare par `roadmap renumeroter`.
+**Parcours** : la section `## Parcours` déclare les activités de l'utilisateur et leurs tâches (story mapping, Patton) ; déclaré, il rend `Activité` et `Tâche` obligatoires et contrôlés. `backlog regroupements` en tire des **candidats à la fusion** (cartes de même activité et même tâche) : un signal, jamais appliqué ; la fusion est recommandée quand les cartes partagent leur point d'entrée, sont prêtes, restent ensemble un petit sujet et se recettent en une fois (skill `backlog`), et se fait sur accord. `backlog fusionner C-012 --dans C-002 --titre "…"` reprend questions, décisions et dépendances de la carte absorbée, préfixées `[C-012]`, avec une trace complète (`Fusionnée`, puis en fin de carte ce que l'absorbée avait en propre et ce que la fusion a changé) ; `backlog defusionner C-012 --de C-002` la défait sans l'historique git (rebase et squash sans effet), en gardant ce qui a été ajouté depuis, et signale la valeur (`Pour que`) de la gardée à relire. Chaque carte porte sa **valeur** (`Pour que`), posée au plus tard au tirage. Après un rebase, `backlog check` ; un numéro en double se répare par `backlog renumeroter`.
 
-**Regroupement** : une carte porte au plus un **thème** déclaré (`- Thème : …`, `roadmap show --theme`) et ses **dépendances** (`- Dépend de : C-001`) : la commande refuse de tirer une carte avant ses dépendances, de la placer avant elles, ou un cycle ; un thème disparaît quand sa dernière carte est livrée.
+**Regroupement** : une carte porte au plus un **thème** déclaré (`- Thème : …`, `backlog show --theme`) et ses **dépendances** (`- Dépend de : C-001`) : la commande refuse de tirer une carte avant ses dépendances, de la placer avant elles, ou un cycle ; un thème disparaît quand sa dernière carte est livrée.
 
-**Mécanique et jugement** : la commande `workflow-kit roadmap` tient le format (numéros jamais réutilisés, valeurs fermées, deux cartes `en cours` au plus (une en réalisation, une en raffinement, d'après la Progression de leur feature), retrait des cartes livrées, contrôle) ; la skill juge (découper une demande, formuler le besoin, proposer un rang, juger la taille).
+**Mécanique et jugement** : la commande `workflow-kit backlog` tient le format (numéros jamais réutilisés, valeurs fermées, deux cartes `en cours` au plus (une en réalisation, une en raffinement, d'après la Progression de leur feature), retrait des cartes livrées, contrôle) ; la skill juge (découper une demande, formuler le besoin, proposer un rang, juger la taille).
 
 **Les trois actions** :
 - `ajouter` : une demande devient des cartes (titre = besoin, pas solution ; deux questions au plus) ; un défaut sur du livré n'est pas une carte ;
 - `suivante` : tirer la première carte `prêt` ; petit sujet → `/raffiner C-nnn` (la feature porte `> Carte : C-nnn` en en-tête) ; gros thème → découpage en cartes, sinon `cadrage-po` ;
 - `préparer` : sur les prochaines cartes choisies (horizon du cadre), chaque question devient une décision à annoncer, une recherche sourcée, une question du message au client, ou disparaît.
 
-**Raccordements** : l'étape 7 lance `roadmap livrer` ; toute écriture rattrape une carte citée par un `DONE-*` ou `ABANDON-*` ; à l'arrêt 1, le raffineur propose de réduire une carte trop grosse (commandes `roadmap ajouter` que l'utilisateur lance) ; une recette ou une retouche qui fait apparaître une nouvelle demande propose `/roadmap ajouter` ; la clôture d'un cadrage remplace la carte du thème par les cartes de ses lots ; `roadmap check` (et `check-meta`) signale une règle `SP-*` en attente que rien ne suit.
+**Raccordements** : l'étape 7 lance `backlog livrer` ; toute écriture rattrape une carte citée par un `DONE-*` ou `ABANDON-*` ; à l'arrêt 1, le raffineur propose de réduire une carte trop grosse (commandes `backlog ajouter` que l'utilisateur lance) ; une recette ou une retouche qui fait apparaître une nouvelle demande propose `/backlog ajouter` ; la clôture d'un cadrage remplace la carte du thème par les cartes de ses lots ; `backlog check` (et `check-meta`) signale une règle `SP-*` en attente que rien ne suit.
 
 ## 6. Aide-mémoire
 
@@ -515,8 +515,8 @@ Seeder et fiche vivent sur une branche **`recette/<feature>`**, jamais fusionné
 | Passer à la réalisation | nouvelle session, puis `/realiser [feature]` |
 | Reprendre une feature | `/raffiner` ou `/realiser` selon sa phase ; « consulte le workflow » pour savoir laquelle |
 | Contrôler une feature | `/controle-livraison` (ou `workflow-kit check <fichier>`) |
-| Noter une demande, choisir la suite | `/roadmap ajouter`, `/roadmap suivante` |
-| Éclaircir les prochaines cartes | `/roadmap préparer` |
+| Noter une demande, choisir la suite | `/backlog ajouter`, `/backlog suivante` |
+| Éclaircir les prochaines cartes | `/backlog préparer` |
 | Cadrer un gros thème (PO) | `/cadrage-po [carte ou sujet]` |
 | Clôturer un chantier PO (avant le premier lot) | `/cloturer-chantier [dossier]`, session Build |
 | Diagnostiquer un ticket antidaté | `/analyse-flashback [date/domaine]` |

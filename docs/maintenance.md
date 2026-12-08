@@ -60,9 +60,9 @@ workflow-kit/
 │  ├─ phase-raffinement.md  phase-realisation.md    (règles par phase, chargées à la demande)
 │  ├─ qualite-code.md                               (critères de qualité : @dev, @review, retouche)
 │  ├─ agents/{raffineur,explorateur,challenger,doc,test,dev,review}.md  (format neutre)
-│  ├─ skills/{consult-workflow,raffiner,realiser,roadmap,analyse-flashback,cadrage-po,doc,compacter-feature,controle-livraison,retouche,spec-pdf-feature,cloturer-recette}/
-│  ├─ commands/{consult-workflow,raffiner,realiser,roadmap,cadrage-po,cloturer-chantier,analyse-flashback,doc,compacter-feature,controle-livraison,retouche,spec-pdf-feature,cloturer-recette}.md
-│  ├─ templates/{feature,feature-cloturee,roadmap}.md
+│  ├─ skills/{consult-workflow,raffiner,realiser,backlog,analyse-flashback,cadrage-po,doc,compacter-feature,controle-livraison,retouche,spec-pdf-feature,cloturer-recette}/
+│  ├─ commands/{consult-workflow,raffiner,realiser,backlog,cadrage-po,cloturer-chantier,analyse-flashback,doc,compacter-feature,controle-livraison,retouche,spec-pdf-feature,cloturer-recette}.md
+│  ├─ templates/{feature,feature-cloturee,backlog}.md
 │  ├─ specs/ecrire-une-regle.md       -> .agents/specs/   (format d'une règle SP-*, copie tenue par le kit)
 │  └─ meta/ecrire-un-utilitaire.md    -> .agents/         (format d'un utilitaire, copie tenue par le kit)
 ├─ packs/<stack>/agents/**       -> .agents/     (SEEDS TECHNO, dont agents/skills/ -> .agents/skills/ : tests, recette…)
@@ -82,7 +82,7 @@ workflow-kit/
 ## Capacités incluses (`core/`)
 
 - **Workflow feature** : `agent-workflow.md` (étapes 0→7, règles communes), `agent-build.md` (règles communes du Build), `phase-raffinement.md` (étapes 0-1), `phase-realisation.md` (étapes 2-7), `qualite-code.md` (critères de qualité communs), `agents/*.md` (raffineur + 6 subagents).
-- **Skills génériques** : `consult-workflow`, `raffiner`, `realiser`, `roadmap`, `analyse-flashback`, `cadrage-po`, `doc`, `compacter-feature`, `controle-livraison`, `retouche`, `spec-pdf-feature`, `cloturer-recette` (+ 3 templates ; `spec-pdf-feature` porte ses gabarits (note, page d'accueil) dans `assets/`).
+- **Skills génériques** : `consult-workflow`, `raffiner`, `realiser`, `backlog`, `analyse-flashback`, `cadrage-po`, `doc`, `compacter-feature`, `controle-livraison`, `retouche`, `spec-pdf-feature`, `cloturer-recette` (+ 3 templates ; `spec-pdf-feature` porte ses gabarits (note, page d'accueil) dans `assets/`).
 - **Commandes** : une par skill, plus `cloturer-chantier` (qui charge la skill `cadrage-po`). Sous opencode, ce sont des commandes ; sous Claude Code, une commande qui a une skill du même nom est cette skill (`/doc`, …) et n'est pas dupliquée dans `.claude/commands/` ; `cloturer-chantier` y est générée. Un pack peut ajouter les siennes (`packs/<stack>/commands/`, ex. `/recette` et `/recette-navigateur` : complètes dans `laravel-livewire`, en squelette dans `_blank`, absentes d'`electron-react-ts` pour l'instant).
 
 ## Écrasement & sécurité
@@ -130,7 +130,7 @@ Détail et limites (session cloud, conteneur monté sur le checkout principal) :
 | `init` / `sync` | Installer le kit dans un projet / rematérialiser seeds, copies et adaptateurs après un pull |
 | `verify` | Audit du kit lui-même (voir « Auditer ») |
 | `check <fichiers…>` | Contrôle d'un fichier de feature (jalons 1→2 et 6→7, avant commit, après backtrack) |
-| `check-meta` | Fichiers meta du projet : spec parallèle, référence des utilitaires, références mortes, tolérances des tests d'architecture, conventions et sommaire des règles, feuille de route (`--spec`, `--utilitaires`, `--refs`, `--tolerances`, `--conventions`, `--roadmap` pour un seul contrôle) |
+| `check-meta` | Fichiers meta du projet : spec parallèle, référence des utilitaires, références mortes, tolérances des tests d'architecture, conventions et sommaire des règles, backlog (`--spec`, `--utilitaires`, `--refs`, `--tolerances`, `--conventions`, `--backlog` pour un seul contrôle) |
 | `regles` | Régénère `.agents/regles-architecture.md` depuis les lignes « Règle : » des tests d'architecture |
 | `recherches <terme…>` | Ligne « Recherches » du plan (étape 3) : chaque terme cherché au commit courant |
 | `tolerances <fichier…>` | Ligne « Tolérances » du plan (étape 3) ; `--bilan` : variation par règle depuis le départ de la branche (revue, étape 5) |
@@ -138,9 +138,9 @@ Détail et limites (session cloud, conteneur monté sur le checkout principal) :
 | `compact <fichier>` | Squelette compacté d'un fichier de feature clos (skill `compacter-feature`) ; `--check`, `--dry-run` |
 | `worktree` | Équipe un worktree git (voir « Worktrees ») |
 | `cloturer-recette <feature>` | Clôture une branche de recette (skill `cloturer-recette`), depuis le checkout principal |
-| `roadmap <action>` | Feuille de route (skill `roadmap`) ; actions ci-dessous |
+| `backlog <action>` | Backlog (skill `backlog`) ; actions ci-dessous |
 
-Actions de `roadmap` : `ajouter`, `tirer`, `maj`, `retirer`, `livrer`, `show`, `theme`, `parcours`, `regroupements`, `fusionner`, `defusionner`, `renumeroter`, `check`. `check` contrôle : le format, le parcours déclaré (activité et tâche contrôlées), deux cartes en cours au plus dont une en réalisation, les cartes livrées oubliées, les thèmes déclarés, les dépendances (livrées avant, placées avant, sans cycle), les règles `SP-*` en attente sans carte ni feature qui les suit.
+Actions de `backlog` : `ajouter`, `tirer`, `maj`, `retirer`, `livrer`, `show`, `theme`, `parcours`, `regroupements`, `fusionner`, `defusionner`, `renumeroter`, `check`. `check` contrôle : le format, le parcours déclaré (activité et tâche contrôlées), deux cartes en cours au plus dont une en réalisation, les cartes livrées oubliées, les thèmes déclarés, les dépendances (livrées avant, placées avant, sans cycle), les règles `SP-*` en attente sans carte ni feature qui les suit.
 
 ## Auditer
 
@@ -166,7 +166,7 @@ Actions de `roadmap` : `ajouter`, `tirer`, `maj`, `retirer`, `livrer`, `show`, `
 18. **Ligne Recherches du plan** (format, relance au commit noté, lots précédents de la branche).
 19. **Lignes calculées d'un DONE** (décisions déjà codées, bilan des tolérances : écrites par `compact`, contrôlées par `compact --check`).
 20. **Budget de texte** : les consignes lues par les agents ne dépassent pas le plafond de `lib/budget-texte.json` (hausse seulement sur décision explicite).
-21. **Feuille de route** (numéros jamais réutilisés, valeurs fermées, positions, cartes en cours (chevauchement), lien par l'en-tête `> Carte`, livraison et rattrapage, règles en attente sans suivi, thèmes déclarés et retirés une fois vides, dépendances, parcours, candidats au regroupement, fusion et défusion (aller-retour exact), renumérotation d'un numéro en double, valeur `Pour que`).
+21. **Backlog** (numéros jamais réutilisés, valeurs fermées, positions, cartes en cours (chevauchement), lien par l'en-tête `> Carte`, livraison et rattrapage, règles en attente sans suivi, thèmes déclarés et retirés une fois vides, dépendances, parcours, candidats au regroupement, fusion et défusion (aller-retour exact), renumérotation d'un numéro en double, valeur `Pour que`).
 
 ## Créer un nouveau pack techno
 
