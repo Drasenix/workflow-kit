@@ -14,7 +14,7 @@ Le kit s'installe dans n'importe quel projet, quelle que soit sa techno, et fonc
 
 ## Le cycle d'une évolution
 
-![Le cycle d'une évolution : une demande arrive, 1. feuille de route (/roadmap ajouter), si besoin cadrage avec le client (/cadrage-po), 2. raffinement (/raffiner), 3. réalisation (/realiser, nouvelle session), 4. recette (/recette puis /recette-navigateur)](docs/assets/cycle.png)
+![Le cycle d'une évolution : une demande arrive, 1. feuille de route (/roadmap ajouter pour noter, /roadmap suivante pour tirer la prochaine carte ; un gros sujet passe d'abord par un cadrage avec le client : /cadrage-po, réunion, /cloturer-chantier, des lots), 2. raffinement (/raffiner), 3. réalisation (/realiser, nouvelle session), 4. recette (/recette puis /recette-navigateur)](docs/assets/cycle.png)
 
 ---
 

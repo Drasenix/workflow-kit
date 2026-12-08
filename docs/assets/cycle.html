@@ -2,26 +2,26 @@
 <!-- Source du schéma docs/assets/cycle.png.
      Régénérer (Chrome ou Edge, profil jetable pour ne pas bloquer sur une instance ouverte) :
        chrome --headless=new --hide-scrollbars --user-data-dir=<dossier-temp> --force-device-scale-factor=2
-              --window-size=900,806 --screenshot=<chemin>/docs/assets/cycle.png file:///<chemin>/docs/assets/cycle.html
+              --window-size=900,936 --screenshot=<chemin>/docs/assets/cycle.png file:///<chemin>/docs/assets/cycle.html
      Si le contenu change de hauteur : ajuster --window-size et la hauteur de html, body. -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <style>
   :root {
-    --ink: #1f2937; --muted: #6b7280; --line: #d6dce5; --bg: #f6f8fb; --card: #ffffff;
-    --mono: Consolas, "Cascadia Mono", monospace;
+    --ink: #1f2937; --muted: #6b7280; --bg: #f6f8fb; --card: #ffffff;
+    --mono: Consolas, "Cascadia Mono", monospace; --dash: #e2b26b;
   }
   * { box-sizing: border-box; margin: 0; }
-  html, body { width: 900px; height: 806px; background: var(--bg); font-family: "Segoe UI", system-ui, sans-serif; color: var(--ink); }
+  html, body { width: 900px; height: 936px; background: var(--bg); font-family: "Segoe UI", system-ui, sans-serif; color: var(--ink); }
   .wrap { padding: 34px 40px; position: relative; }
 
   .start { display: flex; align-items: center; gap: 14px; margin-left: 6px; }
-  .start .dot { width: 44px; height: 44px; border-radius: 50%; background: #e8ecf3; display: grid; place-items: center; font-size: 22px; }
+  .start .dot { width: 44px; height: 44px; border-radius: 50%; background: #e8ecf3; display: grid; place-items: center; }
   .start b { font-size: 19px; }
   .start span { color: var(--muted); font-size: 15px; }
 
-  .rail { position: absolute; left: 68px; top: 80px; bottom: 60px; width: 3px; background: linear-gradient(#c7d0dc, #c7d0dc); border-radius: 2px; }
+  .rail { position: absolute; left: 68px; top: 80px; bottom: 60px; width: 3px; background: #c7d0dc; border-radius: 2px; }
 
   .step { position: relative; display: flex; gap: 22px; margin-top: 26px; }
   .num { flex: none; width: 56px; height: 56px; border-radius: 50%; color: #fff; font-weight: 700; font-size: 22px;
@@ -36,14 +36,29 @@
   .desc { margin-top: 8px; font-size: 15.5px; color: #374151; }
   .valid { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 13.5px; font-weight: 600;
            color: #92400e; background: #fef3c7; padding: 3px 10px; border-radius: 999px; }
-  .note { margin-top: 10px; font-size: 13.5px; color: var(--muted); }
-  .note code { font-family: var(--mono); color: #475569; background: #eef1f5; padding: 1px 6px; border-radius: 5px; }
 
-  .branch { position: relative; margin: 18px 0 0 150px; --c: #d97706; --soft: #fff3df; }
-  .elbow { position: absolute; left: -122px; top: -18px; width: 122px; height: 60px; border-left: 3px dashed #e2b26b; border-bottom: 3px dashed #e2b26b; border-bottom-left-radius: 16px; }
-  .elbow::after { content: ""; position: absolute; right: -2px; bottom: -8px; border: 6.5px solid transparent; border-left: 9px solid #e2b26b; border-right: 0; }
+  /* Étape 1 : deux commandes, chacune avec son effet */
+  .rows { margin-top: 10px; display: grid; grid-template-columns: max-content 1fr; gap: 8px 14px; align-items: baseline; }
+  .rows .desc { margin: 0; }
+  .fork { margin-top: 10px; font-size: 14px; color: #374151; background: #f3f5f9; border-radius: 8px; padding: 7px 12px; }
+  .fork b { color: var(--ink); }
+
+  /* Branche du cadrage */
+  .branch { position: relative; margin: 22px 0 0 150px; --c: #d97706; --soft: #fff3df; }
+  .elbow-in { position: absolute; left: -122px; top: -22px; width: 122px; height: 64px;
+              border-left: 3px dashed var(--dash); border-bottom: 3px dashed var(--dash); border-bottom-left-radius: 16px; }
+  .elbow-in::after { content: ""; position: absolute; right: -2px; bottom: -8px; border: 6.5px solid transparent; border-left: 9px solid var(--dash); border-right: 0; }
+  .elbow-out { position: absolute; left: -122px; bottom: 34px; width: 122px; border-top: 3px dashed var(--dash); }
+  .elbow-out::before { content: ""; position: absolute; left: 2px; top: -8px; border: 6.5px solid transparent; border-right: 9px solid var(--dash); border-left: 0; }
+  .lbl { position: absolute; font-size: 12.5px; font-weight: 700; color: #b45309; background: var(--bg); padding: 0 6px; white-space: nowrap; }
+  .lbl-in { left: -88px; top: 16px; }
+  .lbl-out { left: -98px; bottom: 42px; }
   .bcard { border: 2px dashed #e9c28a; border-left: 5px solid var(--c); background: #fffdf8; box-shadow: none; }
   .tag { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #b45309; background: #fff3df; padding: 2px 8px; border-radius: 999px; vertical-align: 3px; margin-right: 4px; }
+  .when { margin-top: 8px; font-size: 15px; color: #374151; }
+  .when b { color: #92400e; }
+  .chain { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; margin-top: 12px; font-size: 14.5px; color: #374151; }
+  .chain .arrow { color: #c08a3e; font-weight: 700; }
 
   .s1 { --c: #2563eb; --soft: #e6efff; } .s1 .num { background: #2563eb; }
   .s2 { --c: #7c3aed; --soft: #f1e9ff; } .s2 .num { background: #7c3aed; }
@@ -63,16 +78,24 @@
   <div class="step s1">
     <div class="num">1</div>
     <div class="card">
-      <div class="head"><div class="title">Feuille de route</div><div class="cmds"><span class="cmd">/roadmap ajouter</span></div></div>
-      <div class="desc">Une carte par besoin, classée par priorité.</div>
+      <div class="title">Feuille de route</div>
+      <div class="rows">
+        <span class="cmd">/roadmap ajouter</span><div class="desc">Noter la demande : une carte par besoin, classée.</div>
+        <span class="cmd">/roadmap suivante</span><div class="desc">Tirer la prochaine carte prête. L'agent juge sa taille et te dit la suite.</div>
+      </div>
+      <div class="fork"><b>Petit sujet</b> → raffinement directement &nbsp;·&nbsp; <b>Gros sujet</b> → cadrage d'abord</div>
     </div>
   </div>
 
   <div class="branch">
-    <div class="elbow"></div>
+    <div class="elbow-in"></div><span class="lbl lbl-in">gros sujet</span>
+    <div class="elbow-out"></div><span class="lbl lbl-out">chaque lot</span>
     <div class="card bcard">
-      <div class="head"><div class="title"><span class="tag">Si besoin</span> Cadrage avec le client</div><div class="cmds"><span class="cmd">/cadrage-po [sujet]</span></div></div>
-      <div class="desc">Un sujet trop gros ou encore flou (un module, une refonte) : questions, réunion client, découpage en lots. Chaque lot repart ensuite en raffinement.</div>
+      <div class="head"><div class="title"><span class="tag">Gros sujet</span> Cadrage avec le client</div></div>
+      <div class="when"><b>Quand ?</b> <span class="cmd" style="font-size:13.5px;padding:2px 8px">/roadmap suivante</span> te le propose : la carte touche plusieurs activités ou une notion métier nouvelle, et ne se découpe pas en cartes plus petites.</div>
+      <div class="chain">
+        <span class="cmd">/cadrage-po C-nnn</span><span class="arrow">→</span><span>réunion client</span><span class="arrow">→</span><span class="cmd">/cloturer-chantier</span><span class="arrow">→</span><span>des lots</span>
+      </div>
       <div class="valid">✋ Le client tranche les questions</div>
     </div>
   </div>
