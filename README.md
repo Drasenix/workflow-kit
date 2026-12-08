@@ -27,7 +27,8 @@ Le kit s'installe dans n'importe quel projet, quelle que soit sa techno, et fonc
   3. Réalisation              /realiser [feature]     → tests, code, relecture, livraison
         │                     (nouvelle session)        (tu valides le plan et la revue)
         ▼
-  4. Recette                  /recette [feature]      → on vérifie comme un utilisateur, PDF pour le client
+  4. Recette                  /recette [feature]      → on écrit les scénarios, comme un utilisateur
+                              /recette-navigateur     → l'agent les joue, PDF pour le client
 ```
 
 Un sujet trop gros ou encore flou (un module, une refonte) passe d'abord par un **cadrage** avec le client : `/cadrage-po [sujet]`.
@@ -77,9 +78,9 @@ Tes fichiers existants ne sont jamais écrasés : si le kit veut en poser un qui
 | Commencer une feature | `/raffiner [feature]` |
 | La coder, une fois validée | `/realiser [feature]`, **dans une nouvelle session** |
 | Savoir où en est une feature | « consulte le workflow » |
-| Faire une petite modif sans tout le processus | `/retouche [ce qu'il faut changer]` |
+| Faire une petite modif sans ouvrir de feature (tests et specs restent à jour) | `/retouche [ce qu'il faut changer]` |
 | Poser une question métier | `/doc [question]` |
-| Vérifier une feature livrée | `/recette [feature]` ou `/recette-navigateur [feature]` |
+| Vérifier une feature livrée | `/recette [feature]` (écrit les scénarios), puis `/recette-navigateur [feature]` (l'agent les joue) |
 | Préparer le dossier pour le client | `/spec-pdf-feature [feature]` |
 
 La liste complète est dans le [guide](docs/guide.md), § 6 « Aide-mémoire ».
