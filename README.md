@@ -14,24 +14,7 @@ Le kit s'installe dans n'importe quel projet, quelle que soit sa techno, et fonc
 
 ## Le cycle d'une évolution
 
-```
-  Une demande arrive          (mail, retour client, idée)
-        │
-        ▼
-  1. Feuille de route         /roadmap ajouter        → une carte par besoin, classée
-        │
-        ▼
-  2. Raffinement              /raffiner [feature]     → on se met d'accord sur le comportement attendu
-        │                                               (tu valides avant de passer à la suite)
-        ▼
-  3. Réalisation              /realiser [feature]     → tests, code, relecture, livraison
-        │                     (nouvelle session)        (tu valides le plan et la revue)
-        ▼
-  4. Recette                  /recette [feature]      → on écrit les scénarios, comme un utilisateur
-                              /recette-navigateur     → l'agent les joue, PDF pour le client
-```
-
-Un sujet trop gros ou encore flou (un module, une refonte) passe d'abord par un **cadrage** avec le client : `/cadrage-po [sujet]`.
+![Le cycle d'une évolution : une demande arrive, 1. feuille de route (/roadmap ajouter), si besoin cadrage avec le client (/cadrage-po), 2. raffinement (/raffiner), 3. réalisation (/realiser, nouvelle session), 4. recette (/recette puis /recette-navigateur)](docs/assets/cycle.png)
 
 ---
 

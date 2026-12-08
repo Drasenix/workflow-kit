@@ -1,0 +1,107 @@
+<!doctype html>
+<!-- Source du schéma docs/assets/cycle.png.
+     Régénérer (Chrome ou Edge, profil jetable pour ne pas bloquer sur une instance ouverte) :
+       chrome --headless=new --hide-scrollbars --user-data-dir=<dossier-temp> --force-device-scale-factor=2
+              --window-size=900,806 --screenshot=<chemin>/docs/assets/cycle.png file:///<chemin>/docs/assets/cycle.html
+     Si le contenu change de hauteur : ajuster --window-size et la hauteur de html, body. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --ink: #1f2937; --muted: #6b7280; --line: #d6dce5; --bg: #f6f8fb; --card: #ffffff;
+    --mono: Consolas, "Cascadia Mono", monospace;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 900px; height: 806px; background: var(--bg); font-family: "Segoe UI", system-ui, sans-serif; color: var(--ink); }
+  .wrap { padding: 34px 40px; position: relative; }
+
+  .start { display: flex; align-items: center; gap: 14px; margin-left: 6px; }
+  .start .dot { width: 44px; height: 44px; border-radius: 50%; background: #e8ecf3; display: grid; place-items: center; font-size: 22px; }
+  .start b { font-size: 19px; }
+  .start span { color: var(--muted); font-size: 15px; }
+
+  .rail { position: absolute; left: 68px; top: 80px; bottom: 60px; width: 3px; background: linear-gradient(#c7d0dc, #c7d0dc); border-radius: 2px; }
+
+  .step { position: relative; display: flex; gap: 22px; margin-top: 26px; }
+  .num { flex: none; width: 56px; height: 56px; border-radius: 50%; color: #fff; font-weight: 700; font-size: 22px;
+         display: grid; place-items: center; box-shadow: 0 0 0 6px var(--bg); z-index: 1; margin-top: 18px; }
+  .card { flex: 1; background: var(--card); border-radius: 14px; padding: 16px 20px; border-left: 5px solid var(--c);
+          box-shadow: 0 1px 2px rgba(16,24,40,.06), 0 4px 14px rgba(16,24,40,.06); }
+  .head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .title { font-size: 20px; font-weight: 700; }
+  .cmds { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .cmd { font-family: var(--mono); font-size: 14.5px; padding: 3px 10px; border-radius: 7px; background: var(--soft); color: var(--c); font-weight: 600; white-space: nowrap; }
+  .then { color: var(--muted); font-size: 14px; align-self: center; }
+  .desc { margin-top: 8px; font-size: 15.5px; color: #374151; }
+  .valid { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 13.5px; font-weight: 600;
+           color: #92400e; background: #fef3c7; padding: 3px 10px; border-radius: 999px; }
+  .note { margin-top: 10px; font-size: 13.5px; color: var(--muted); }
+  .note code { font-family: var(--mono); color: #475569; background: #eef1f5; padding: 1px 6px; border-radius: 5px; }
+
+  .branch { position: relative; margin: 18px 0 0 150px; --c: #d97706; --soft: #fff3df; }
+  .elbow { position: absolute; left: -122px; top: -18px; width: 122px; height: 60px; border-left: 3px dashed #e2b26b; border-bottom: 3px dashed #e2b26b; border-bottom-left-radius: 16px; }
+  .elbow::after { content: ""; position: absolute; right: -2px; bottom: -8px; border: 6.5px solid transparent; border-left: 9px solid #e2b26b; border-right: 0; }
+  .bcard { border: 2px dashed #e9c28a; border-left: 5px solid var(--c); background: #fffdf8; box-shadow: none; }
+  .tag { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #b45309; background: #fff3df; padding: 2px 8px; border-radius: 999px; vertical-align: 3px; margin-right: 4px; }
+
+  .s1 { --c: #2563eb; --soft: #e6efff; } .s1 .num { background: #2563eb; }
+  .s2 { --c: #7c3aed; --soft: #f1e9ff; } .s2 .num { background: #7c3aed; }
+  .s3 { --c: #0d9488; --soft: #ddf6f2; } .s3 .num { background: #0d9488; }
+  .s4 { --c: #db2777; --soft: #fde7f1; } .s4 .num { background: #db2777; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="rail"></div>
+
+  <div class="start">
+    <div class="dot"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+    <div><b>Une demande arrive</b> <span>&nbsp;mail, retour client, idée</span></div>
+  </div>
+
+  <div class="step s1">
+    <div class="num">1</div>
+    <div class="card">
+      <div class="head"><div class="title">Feuille de route</div><div class="cmds"><span class="cmd">/roadmap ajouter</span></div></div>
+      <div class="desc">Une carte par besoin, classée par priorité.</div>
+    </div>
+  </div>
+
+  <div class="branch">
+    <div class="elbow"></div>
+    <div class="card bcard">
+      <div class="head"><div class="title"><span class="tag">Si besoin</span> Cadrage avec le client</div><div class="cmds"><span class="cmd">/cadrage-po [sujet]</span></div></div>
+      <div class="desc">Un sujet trop gros ou encore flou (un module, une refonte) : questions, réunion client, découpage en lots. Chaque lot repart ensuite en raffinement.</div>
+      <div class="valid">✋ Le client tranche les questions</div>
+    </div>
+  </div>
+
+  <div class="step s2">
+    <div class="num">2</div>
+    <div class="card">
+      <div class="head"><div class="title">Raffinement</div><div class="cmds"><span class="cmd">/raffiner [feature]</span></div></div>
+      <div class="desc">On se met d'accord sur le comportement attendu, avant toute ligne de code.</div>
+      <div class="valid">✋ Tu valides avant de passer à la suite</div>
+    </div>
+  </div>
+
+  <div class="step s3">
+    <div class="num">3</div>
+    <div class="card">
+      <div class="head"><div class="title">Réalisation</div><div class="cmds"><span class="cmd">/realiser [feature]</span></div></div>
+      <div class="desc">Tests, code, relecture, livraison — dans une <b>nouvelle session</b>.</div>
+      <div class="valid">✋ Tu valides le plan et la revue</div>
+    </div>
+  </div>
+
+  <div class="step s4">
+    <div class="num">4</div>
+    <div class="card">
+      <div class="head"><div class="title">Recette</div><div class="cmds"><span class="cmd">/recette [feature]</span><span class="then">puis</span><span class="cmd">/recette-navigateur [feature]</span></div></div>
+      <div class="desc">On écrit les scénarios comme un utilisateur, puis l'agent les joue et produit le PDF pour le client.</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
