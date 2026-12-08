@@ -151,6 +151,6 @@ node workflow-kit/bin/workflow-kit.mjs verify
 
 ## Voir aussi
 
-- `README.md` : modèle « kit imbriqué + adaptateurs », écrasement et quarantaine.
+- `docs/maintenance.md` : modèle « kit imbriqué + adaptateurs », écrasement et quarantaine.
 - `bin/workflow-kit.mjs` (`init`, `sync`, `verify`, `check`, `check-meta`, `derive`, `compact`) et `lib/` : installation, matérialisation, migration, audit, contrôle et compaction des fichiers de feature.
 - `adapters/` : ce qui est généré pour chaque outil IA.

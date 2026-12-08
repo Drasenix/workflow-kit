@@ -526,5 +526,5 @@ Seeder et fiche vivent sur une branche **`recette/<feature>`**, jamais fusionné
 | Faire jouer la recette par l'agent (PDF pour la cliente) | `/recette-navigateur [feature]` |
 | Expliquer une feature livrée à la cliente (note PDF) | `/spec-pdf-feature [feature]` |
 | Jeter une recette livrée (worktree, branche, environnement) | `/cloturer-recette [feature]`, depuis le checkout principal |
-| Auditer le kit (agnostisme, neutralité) | `workflow-kit verify` |
+| Auditer le kit (agnostisme, neutralité) | `workflow-kit verify` (détail : `docs/maintenance.md`) |
 | Créer un nouveau pack techno | copier `packs/_blank/`, remplir, voir `packs/_schema.md` |
