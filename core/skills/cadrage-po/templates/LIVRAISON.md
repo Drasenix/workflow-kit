@@ -1,6 +1,6 @@
-# <Sujet> — Backlog dev
+# <Sujet> — Plan de livraison
 
-> Roadmap ordonnée des lots de développement. **Specs métier** : `SPECS.md` (même dossier).
+> Ordre de livraison des lots de développement. **Specs métier** : `SPECS.md` (même dossier).
 > **Convention** : un lot = une feature exécutable. À la clôture du chantier (`/cloturer-chantier`), chaque ligne de lot devient `LOT-<nn>-<slug>.md` dans ce dossier, puis ce fichier est supprimé.
 >
 > Parcours : **<étape 1> → <étape 2> → <étape 3> → …**.

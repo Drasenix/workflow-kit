@@ -1,6 +1,6 @@
 ---
 name: "cadrage-po"
-description: "Use when starting a new PO cadrage/chantier (consolidating specs for a subject, building a backlog, preparing a client meeting) or when the user asks to set up the SPECS/BACKLOG/FICHE-REUNION pattern. Also use to close a chantier (« /cloturer-chantier », « clôture le chantier [sujet] ») : decisions to the parallel spec, one LOT-* file per lot, then the three chantier files are deleted."
+description: "Use when starting a new PO cadrage/chantier (consolidating specs for a subject, building a delivery plan, preparing a client meeting) or when the user asks to set up the SPECS/LIVRAISON/FICHE-REUNION pattern. Also use to close a chantier (« /cloturer-chantier », « clôture le chantier [sujet] ») : decisions to the parallel spec, one LOT-* file per lot, then the three chantier files are deleted."
 ---
 
 # cadrage-po
@@ -9,19 +9,19 @@ Patron **réutilisable** pour cadrer un sujet métier de bout en bout (travail d
 
 ## Déclenchement
 
-- Une **carte de gros thème** tirée de la feuille de route (`/roadmap suivante`, carte `en cours`).
+- Une **carte de gros thème** tirée du backlog (`/backlog suivante`, carte `en cours`).
 - « je commence [sujet] » en mode **cadrage** (pas une feature).
 - « mets en place le chantier PO », « consolide les specs de [sujet] ».
 - « nouvelle US/spec à cadrer », « prépare une réunion cliente sur [sujet] ».
-- Demande d'initialiser le trio `SPECS` / `BACKLOG` / `FICHE-REUNION`.
+- Demande d'initialiser le trio `SPECS` / `LIVRAISON` / `FICHE-REUNION`.
 - **Clôture** : `/cloturer-chantier <dossier>`, « clôture le chantier [sujet] », ou le raffineur qui la réclame au démarrage d'un lot (§ « Clôture du chantier »).
 
 ## Entrée : une carte, un seul thème
 
-- **Un seul thème par chantier.** Quand le projet tient une feuille de route (`.agents/feature/ROADMAP.md`, skill `roadmap`), le thème est celui d'une carte `en cours` (`node workflow-kit/bin/workflow-kit.mjs roadmap show C-nnn`) ; `SPECS.md` porte en en-tête la ligne `> Carte : C-nnn`.
-- **Une liste de demandes ou plusieurs thèmes** (cahier des charges, série de retours) : pas de cadrage. Proposer `/roadmap ajouter`, qui en fait des cartes ; le cadrage reprend sur **une** carte.
+- **Un seul thème par chantier.** Quand le projet tient un backlog (`.agents/feature/BACKLOG.md`, skill `backlog`), le thème est celui d'une carte `en cours` (`node workflow-kit/bin/workflow-kit.mjs backlog show C-nnn`) ; `SPECS.md` porte en en-tête la ligne `> Carte : C-nnn`.
+- **Une liste de demandes ou plusieurs thèmes** (cahier des charges, série de retours) : pas de cadrage. Proposer `/backlog ajouter`, qui en fait des cartes ; le cadrage reprend sur **une** carte.
 - **Un seul chantier ouvert à la fois** : un autre dossier de `.agents/feature/` contient encore `SPECS.md` → le signaler et s'arrêter.
-- **Cadre de décision** (en tête de la feuille de route) : il dit ce qui se tranche sans le client. Le lire avant le système de questions.
+- **Cadre de décision** (en tête du backlog) : il dit ce qui se tranche sans le client. Le lire avant le système de questions.
 
 ## Le patron
 
@@ -30,7 +30,7 @@ Un **dossier de chantier** : `<domaine>/<sujet>/`, contenant **3 fichiers** aux 
 | Fichier | Rôle | Public |
 |---|---|---|
 | `SPECS.md` | Référentiel de specs consolidé | Cliente (échange) |
-| `BACKLOG.md` | Roadmap des lots de dev | Dev |
+| `LIVRAISON.md` | Plan de livraison des lots | Dev |
 | `FICHE-REUNION.md` | Support de réunion (brut) | Cliente (réunion) |
 
 Le patron s'articule **en amont** du workflow (étapes 0→7 par feature). Les trois fichiers sont **temporaires** : ils servent à construire les décisions, puis la clôture répartit leur contenu à sa place définitive et les supprime. Tant qu'ils existent, ils ne font jamais foi face à la spec officielle et à la spec parallèle.
@@ -49,10 +49,10 @@ Squelettes complets dans `templates/` (à copier à l'instanciation) :
 | 4 | User stories | `US-*`, réparties en thèmes |
 | 5 | État de l'existant (code) | « Ce qui existe » / « Ce qui manque », réfs `fichier:ligne` |
 | 6 | Décisions ouvertes (Q) | Cœur du dispositif (voir « Système de questions ») |
-| 7 | Roadmap de développement | Simple pointeur vers `BACKLOG.md` |
+| 7 | Plan de livraison | Simple pointeur vers `LIVRAISON.md` |
 | 8 | `SP-*` à ajouter | Registre (vide au départ), rempli après validation cliente |
 
-### `BACKLOG.md`
+### `LIVRAISON.md`
 
 - Intro : pointeur vers les specs + convention « 1 lot = 1 `.agents/feature/<slug>.md` ».
 - Parcours : le cycle de vie du sujet, en étapes.
@@ -166,11 +166,11 @@ La liste est « Done » quand **l'inventaire est fait et toutes les lentilles on
 4. Clôture du chantier   → /cloturer-chantier, session Build, sur « go » :
                            Q [VALIDE] → spec parallèle (SP-*) · termes → glossaire
                            lots → .agents/feature/<domaine>/<sujet>/LOT-<nn>-<slug>.md
-                           suppression de SPECS, BACKLOG, FICHE-REUNION
+                           suppression de SPECS, LIVRAISON, FICHE-REUNION
 5. Exécution             → /raffiner <lot> : LOT-<nn>-<slug>.md renommé <nn>-<slug>.md, workflow 0→7
 ```
 
-Lien avec le workflow : `SPECS` + `BACKLOG` = phase PO **amont**, qui se termine par la clôture ; `.agents/feature/<slug>.md` = unité exécutable (étapes 0→7) ; le raffineur (étapes 0-1) consomme spec officielle + parallèle + glossaire (via `@doc`), le code (via `@explorateur`) et le fichier du lot ; l'**étape 6** de chaque lot affine les `SP-*`. Le raffineur ne démarre aucun lot d'un chantier non clos (`workflow-kit/core/phase-raffinement.md` § « Création d'une feature »).
+Lien avec le workflow : `SPECS` + `LIVRAISON` = phase PO **amont**, qui se termine par la clôture ; `.agents/feature/<slug>.md` = unité exécutable (étapes 0→7) ; le raffineur (étapes 0-1) consomme spec officielle + parallèle + glossaire (via `@doc`), le code (via `@explorateur`) et le fichier du lot ; l'**étape 6** de chaque lot affine les `SP-*`. Le raffineur ne démarre aucun lot d'un chantier non clos (`workflow-kit/core/phase-raffinement.md` § « Création d'une feature »).
 
 ## Clôture du chantier
 
@@ -180,19 +180,19 @@ Lien avec le workflow : `SPECS` + `BACKLOG` = phase PO **amont**, qui se termine
 
 **Chantier non clos** = son dossier contient encore `SPECS.md`. C'est le seul critère.
 
-1. **Inventaire** — lire la section 6 de `SPECS.md` et `BACKLOG.md`. Présenter : les Q par tag ; pour chaque Q `[HYPOTHESE]` / `[INCONNU]`, le lot qui la reçoit (le premier lot de la table « Q → lots » qui en a besoin, un seul) ; la liste des fichiers `LOT-*` à créer. Vérifier avec l'utilisateur que les réponses de la fiche de réunion sont bien consignées en § 6. **Attendre le « go »**.
+1. **Inventaire** — lire la section 6 de `SPECS.md` et `LIVRAISON.md`. Présenter : les Q par tag ; pour chaque Q `[HYPOTHESE]` / `[INCONNU]`, le lot qui la reçoit (le premier lot de la table « Q → lots » qui en a besoin, un seul) ; la liste des fichiers `LOT-*` à créer. Vérifier avec l'utilisateur que les réponses de la fiche de réunion sont bien consignées en § 6. **Attendre le « go »**.
 2. **Spec parallèle** — chaque Q `[VALIDE]` qui fixe une règle de comportement devient une entrée `SP-*` (à partir du registre, section 8 de `SPECS.md`, s'il est rempli) au format du fichier, statut `en vigueur (validé <date>)`, **Source** : `cadrage PO <sujet>, décision du <date>` (jamais un chemin vers les docs de chantier), **Gardé par** : le marqueur d'attente de la convention du projet (section « Statuts & types » de la spec parallèle) ; le lot qui la livre le complète (contrôlé à la livraison). Une Q `[VALIDE]` « hors périmètre » ou purement technique ne crée pas d'entrée : elle part dans le lot concerné. Puis `node workflow-kit/bin/workflow-kit.mjs check-meta --spec`.
 3. **Glossaire** — les nouveaux termes du domaine vont dans `.agents/domain-glossary.md`.
-4. **Fichiers de lot** — pour chaque ligne du BACKLOG, créer `LOT-<nn>-<slug>.md` dans le dossier du chantier, depuis `workflow-kit/core/templates/feature.md` (Progression intacte). `<nn>` = ordre d'exécution sur deux chiffres. En tête, sous `> Date`, la ligne `> Lot : <nn> — <intitulé> · dépend de : <nn>, <nn> (ou —)`. Sa section `## Périmètre du lot` **recopie** (texte, pas de renvoi) :
+4. **Fichiers de lot** — pour chaque ligne de `LIVRAISON.md`, créer `LOT-<nn>-<slug>.md` dans le dossier du chantier, depuis `workflow-kit/core/templates/feature.md` (Progression intacte). `<nn>` = ordre d'exécution sur deux chiffres. En tête, sous `> Date`, la ligne `> Lot : <nn> — <intitulé> · dépend de : <nn>, <nn> (ou —)`. Sa section `## Périmètre du lot` **recopie** (texte, pas de renvoi) :
    - les US du lot ;
    - les décisions qui le concernent : identifiants `SP-*` créés en 2, et les décisions `[VALIDE]` sans `SP-*` (hors périmètre, choix techniques) en une phrase ;
-   - le transverse à préserver du BACKLOG et les vigilances techniques utiles au lot (section 5 de `SPECS.md`) (`fichier:ligne`, à revérifier par `@explorateur`).
+   - le transverse à préserver de `LIVRAISON.md` et les vigilances techniques utiles au lot (section 5 de `SPECS.md`) (`fichier:ligne`, à revérifier par `@explorateur`).
 
    Les Q ouvertes reçues par le lot vont dans `## Questions specs (étape 0)`, en cases `- [ ]` au format du gabarit (source dans la spec officielle + trou), **sans leur numéro Q** : il disparaît avec le chantier.
 
-   **Feuille de route** (si le projet en tient une) : chaque lot devient une carte, dans l'ordre d'exécution, la première juste après la carte du thème : `node workflow-kit/bin/workflow-kit.mjs roadmap ajouter --titre "<intitulé du lot>" --activite "…" --classe <classe de la carte du thème> --etat prêt --source "cadrage <sujet>" --apres <carte précédente> --theme "<thème du chantier>" [--tache "<tâche du lot>"] [--depend <cartes des lots de sa ligne dépend de>]` (`--tache` obligatoire quand le parcours est déclaré) (`--etat à éclaircir` et une `--question` en une ligne par Q ouverte reçue). Le thème du chantier est celui de la carte du thème, sinon un thème déclaré pour lui (`roadmap theme ajouter`). Les cartes qui dépendaient de la carte du thème dépendent de la carte du dernier lot. Chaque fichier `LOT-*` porte sous sa ligne `> Lot` la ligne `> Carte : C-nnn` de sa carte.
-5. **Vérification** — aucune mention de `SPECS.md`, `BACKLOG.md`, `FICHE-REUNION.md`, ni d'un numéro Q du chantier, hors du dossier du chantier et hors des trois fichiers eux-mêmes (`grep -rn` sur `.agents/`). Toute mention trouvée est réécrite (texte recopié ou `SP-*`) avant de continuer. Puis `node workflow-kit/bin/workflow-kit.mjs check-meta --refs`.
-6. **Suppression** — supprimer `SPECS.md`, `BACKLOG.md`, `FICHE-REUNION.md` ; puis, avec une feuille de route, retirer la carte du thème (`roadmap retirer C-nnn`, possible une fois `SPECS.md` supprimé) et lancer `roadmap check`. Proposer **un seul commit** (fichiers `LOT-*`, spec parallèle, glossaire, feuille de route, suppressions). L'historique git garde le chantier.
+   **Backlog** (si le projet en tient un) : chaque lot devient une carte, dans l'ordre d'exécution, la première juste après la carte du thème : `node workflow-kit/bin/workflow-kit.mjs backlog ajouter --titre "<intitulé du lot>" --activite "…" --classe <classe de la carte du thème> --etat prêt --source "cadrage <sujet>" --apres <carte précédente> --theme "<thème du chantier>" [--tache "<tâche du lot>"] [--depend <cartes des lots de sa ligne dépend de>]` (`--tache` obligatoire quand le parcours est déclaré) (`--etat à éclaircir` et une `--question` en une ligne par Q ouverte reçue). Le thème du chantier est celui de la carte du thème, sinon un thème déclaré pour lui (`backlog theme ajouter`). Les cartes qui dépendaient de la carte du thème dépendent de la carte du dernier lot. Chaque fichier `LOT-*` porte sous sa ligne `> Lot` la ligne `> Carte : C-nnn` de sa carte.
+5. **Vérification** — aucune mention de `SPECS.md`, `LIVRAISON.md`, `FICHE-REUNION.md`, ni d'un numéro Q du chantier, hors du dossier du chantier et hors des trois fichiers eux-mêmes (`grep -rn` sur `.agents/`). Toute mention trouvée est réécrite (texte recopié ou `SP-*`) avant de continuer. Puis `node workflow-kit/bin/workflow-kit.mjs check-meta --refs`.
+6. **Suppression** — supprimer `SPECS.md`, `LIVRAISON.md`, `FICHE-REUNION.md` ; puis, avec un backlog, retirer la carte du thème (`backlog retirer C-nnn`, possible une fois `SPECS.md` supprimé) et lancer `backlog check`. Proposer **un seul commit** (fichiers `LOT-*`, spec parallèle, glossaire, backlog, suppressions). L'historique git garde le chantier.
 
 ## Instanciation
 
@@ -208,9 +208,9 @@ Lien avec le workflow : `SPECS` + `BACKLOG` = phase PO **amont**, qui se termine
 
 - **Un thème, pas une liste** : un cadrage ne porte que sur un seul thème (§ « Entrée : une carte, un seul thème »).
 - **Pas de `SP-*` sans « go » explicite** : le report dans la spec parallèle se fait à la clôture, sur « go » (même garde-fou que `.agents/reference-utilitaires.md`).
-- **Rien ne cite le chantier** : aucun fichier hors du dossier du chantier ne renvoie à `SPECS.md`, `BACKLOG.md`, `FICHE-REUNION.md` ou à un numéro Q. Ce qui doit survivre est recopié ou porté par un `SP-*` (vérifié à l'étape 5 de la clôture).
+- **Rien ne cite le chantier** : aucun fichier hors du dossier du chantier ne renvoie à `SPECS.md`, `LIVRAISON.md`, `FICHE-REUNION.md` ou à un numéro Q. Ce qui doit survivre est recopié ou porté par un `SP-*` (vérifié à l'étape 5 de la clôture).
 - **Pas d'invention de règle métier** : en cas d'ambiguïté, `[INCONNU]` + question à la cliente — jamais de supposition. Une proposition `[HYPOTHESE]` ne contredit jamais une `SP-*` en vigueur sans le dire (« Revient sur `SP-xx` »).
 - **Pas de question déjà répondue** : une règle déjà décidée (`SP-*`, spec sans ambiguïté) ne se repose pas à la cliente ; seule une remise en cause explicite, signalée comme telle, le peut.
 - **`FICHE-REUNION.md` = document brut** : on ne le met pas à jour après la réunion ; la consignation se fait dans `SPECS §6`.
 - **Pas de référence à un chantier vivant** : le patron est auto-portant (templates) ; ne pas lier un chantier particulier comme « exemple » (il dériverait).
-- **Docs de chantier non auto-lus** : `SPECS.md`, `BACKLOG.md`, `FICHE-REUNION.md` ne sont **jamais préchargés** par le workflow (cf. skill `consult-workflow`) — lus uniquement sur demande explicite.
+- **Docs de chantier non auto-lus** : `SPECS.md`, `LIVRAISON.md`, `FICHE-REUNION.md` ne sont **jamais préchargés** par le workflow (cf. skill `consult-workflow`) — lus uniquement sur demande explicite.

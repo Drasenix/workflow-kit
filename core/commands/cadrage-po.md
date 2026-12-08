@@ -1,5 +1,5 @@
 ---
-description: Démarre un cadrage PO (chantier SPECS/BACKLOG/FICHE-REUNION) pour un sujet
+description: Démarre un cadrage PO (chantier SPECS/LIVRAISON/FICHE-REUNION) pour un sujet
 ---
 
 Charge la skill `cadrage-po`, puis mets en place le chantier PO pour le sujet suivant : $ARGUMENTS

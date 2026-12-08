@@ -52,7 +52,7 @@ L'agent principal (raffineur ou Build) lit **toujours** `workflow-kit/core/index
 
 ## Hors workflow (opt-in / grep uniquement)
 
-`DONE-*.md`, `ABANDON-*.md`, `IRREPRODUCTIBLE-*.md`, `PLAN-*.md`, `REFACTO-*.md`, `doc/*.md` (living docs), docs de chantier PO (`.agents/feature/**/SPECS.md`, `BACKLOG.md`, `FICHE-REUNION.md`, supprimés à la clôture), lots à venir (`LOT-*.md`, lus au démarrage de leur raffinement), feuille de route (`.agents/feature/ROADMAP.md`, lue par la skill `roadmap`), images `.agents/feature/**/maquettes/**` : jamais auto, sur demande explicite ou grep ciblé. Compaction : `workflow-kit/core/templates/feature-cloturee.md` (skill `compacter-feature`).
+`DONE-*.md`, `ABANDON-*.md`, `IRREPRODUCTIBLE-*.md`, `PLAN-*.md`, `REFACTO-*.md`, `doc/*.md` (living docs), docs de chantier PO (`.agents/feature/**/SPECS.md`, `LIVRAISON.md`, `FICHE-REUNION.md`, supprimés à la clôture), lots à venir (`LOT-*.md`, lus au démarrage de leur raffinement), backlog (`.agents/feature/BACKLOG.md`, lu par la skill `backlog`), images `.agents/feature/**/maquettes/**` : jamais auto, sur demande explicite ou grep ciblé. Compaction : `workflow-kit/core/templates/feature-cloturee.md` (skill `compacter-feature`).
 
 ## Skills (chargement à la demande)
 
@@ -61,8 +61,8 @@ L'agent principal (raffineur ou Build) lit **toujours** `workflow-kit/core/index
 | `consult-workflow` | socle commun, appelé par `raffiner` et `realiser` ; seul (« consulte le workflow ») : dit où en est la feature et quelle commande lancer, sans charger de phase |
 | `raffiner` | `/raffiner [feature]` : point d'entrée du raffinement — socle + `phase-raffinement.md` ; dans une session non lancée sur l'agent raffineur, l'agent principal en endosse le rôle |
 | `realiser` | `/realiser [feature]` : point d'entrée de la réalisation — garde-fous (session neuve, raffinement gelé, Definition of Ready), socle + `phase-realisation.md` |
-| `roadmap` | `/roadmap` : feuille de route `.agents/feature/ROADMAP.md` (format tenu par `workflow-kit roadmap`) — ajouter une demande en cartes, tirer la carte suivante (petit sujet → `/raffiner`, gros thème → `cadrage-po`), préparer les prochaines cartes |
-| `cadrage-po` | une carte de gros thème tirée de la feuille de route, ou « je commence [sujet] » en mode cadrage PO / mise en place du chantier (SPECS/BACKLOG/FICHE-REUNION) ; clôture du chantier (`/cloturer-chantier`, session Build) : décisions vers la spec parallèle, un `LOT-*` par lot, suppression des trois fichiers |
+| `backlog` | `/backlog` : le backlog `.agents/feature/BACKLOG.md` (format tenu par `workflow-kit backlog`) — ajouter une demande en cartes, tirer la carte suivante (petit sujet → `/raffiner`, gros thème → `cadrage-po`), préparer les prochaines cartes |
+| `cadrage-po` | une carte de gros thème tirée du backlog, ou « je commence [sujet] » en mode cadrage PO / mise en place du chantier (SPECS/LIVRAISON/FICHE-REUNION) ; clôture du chantier (`/cloturer-chantier`, session Build) : décisions vers la spec parallèle, un `LOT-*` par lot, suppression des trois fichiers |
 | `doc` | question métier / cliente / audit rapide (« comment ça marche X ? ») — lecture seule, réponse en deux blocs |
 | `.agents/skills/tests/SKILL.md` | avant tout run de test (ciblé ou global) : commandes, calibrage, fallback |
 | `.agents/skills/recette/SKILL.md` | après une feature passée en `DONE-*` (ou le dernier lot d'un chantier) : recette manuelle — scénarios, seeder jetable, fiche à part sur la branche `recette/<feature>` |

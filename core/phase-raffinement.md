@@ -25,14 +25,14 @@ Les deux arrêts sont les pauses des étapes 0 et 1 : entre eux, l'échange est 
 ## Création d'une feature
 
 - **Nouvelle feature** : quand l'utilisateur annonce "je commence [nom]", **demander d'abord où créer le fichier** : proposer un dossier de `.agents/feature/` (thème existant ou nouveau, selon la convention de chemin du projet) avec un pourquoi d'une ligne, et attendre la réponse. Créer ensuite `.agents/feature/<dossier>/<slug>.md` à partir du template `workflow-kit/core/templates/feature.md`, remplacer les marqueurs (`<Nom>`, date), et considérer qu'on travaille sur cette feature
-- **Lot d'un chantier PO non clos** : la demande nomme un lot (`F<n>` ou intitulé) d'un `BACKLOG.md` de `.agents/feature/**/` (repéré par `grep`), et le dossier de ce `BACKLOG.md` contient encore `SPECS.md`. Ne créer **aucun** fichier, n'écrire nulle part, ne lire ni `SPECS.md` ni `BACKLOG.md` au-delà de ce repérage, et répondre :
+- **Lot d'un chantier PO non clos** : la demande nomme un lot (`F<n>` ou intitulé) d'un `LIVRAISON.md` de `.agents/feature/**/` (repéré par `grep`), et le dossier de ce `LIVRAISON.md` contient encore `SPECS.md`. Ne créer **aucun** fichier, n'écrire nulle part, ne lire ni `SPECS.md` ni `LIVRAISON.md` au-delà de ce repérage, et répondre :
 
   > Chantier `<dossier>` non clos : `SPECS.md` est encore présent. Clôture d'abord le chantier dans une session Build (`/cloturer-chantier <dossier>`), puis relance `/raffiner <lot>`.
 
   Puis s'arrêter.
 - **Lot d'un chantier clos** : un fichier `LOT-<nn>-<slug>.md` de `.agents/feature/**/` correspond au lot demandé (numéro ou intitulé ; plusieurs ou aucun → demander). **Dépendances** : sa ligne `> Lot : <nn> — <intitulé> · dépend de : <nn>, …` ; un lot requis sans `DONE-<nn>-*.md` dans le même dossier → le nommer et demander à l'utilisateur s'il faut continuer (un travail en parallèle reste possible) ; sans réponse positive, ne rien renommer. Le renommer sans le préfixe (`git mv` → `<nn>-<slug>.md`, dans le même dossier) : c'est la feature active. Sa section `## Périmètre du lot` (US, `SP-*`, décisions, transverse à préserver) est le **périmètre** transmis à `@doc` et `@explorateur` ; ses `## Questions specs (étape 0)` pré-remplies sont reprises à l'étape 0, complétées par les trous que remontent les sous-agents
 
-- **Carte de la feuille de route** : la demande nomme une carte `C-nnn`, lue par `roadmap show C-nnn` ; pas `en cours` → la faire tirer (`/roadmap suivante`) et s'arrêter ; un fichier `LOT-*` la cite → démarrer ce lot (puce suivante). Créer la feature comme une nouvelle, avec la ligne d'en-tête `> Carte : C-nnn` sous `> Date` ; la carte (besoin, questions, décisions) est le **périmètre** transmis à `@doc` et `@explorateur`, ses questions reprises à l'étape 0
+- **Carte du backlog** : la demande nomme une carte `C-nnn`, lue par `backlog show C-nnn` ; pas `en cours` → la faire tirer (`/backlog suivante`) et s'arrêter ; un fichier `LOT-*` la cite → démarrer ce lot (puce suivante). Créer la feature comme une nouvelle, avec la ligne d'en-tête `> Carte : C-nnn` sous `> Date` ; la carte (besoin, questions, décisions) est le **périmètre** transmis à `@doc` et `@explorateur`, ses questions reprises à l'étape 0
 
 ## Étape 0 — Compréhension
 
@@ -42,7 +42,7 @@ Les deux arrêts sont les pauses des étapes 0 et 1 : entre eux, l'échange est 
    - `## Specs consultées (étape 0)` : les **références** rendues par `@doc` (§ « Références »), sans recopier leur contenu, et les **sources externes** consultées en ligne par le raffineur (URL, date, ce qu'elles établissent) ;
    - `## Contexte technique (étape 0)` : les faits de `@explorateur` utiles à la réalisation, avec leur `fichier:ligne` — point d'entrée, tests existants touchés, contraintes techniques, et la dérive (commits relus, avec leur verdict). Le comportement actuel sert aux baselines ; les zones d'ombre bloquantes deviennent des questions. `Aucun` si rien d'utile ;
    - `## Questions specs (étape 0)` : les **questions bloquantes** (ci-dessous).
-4. **ARRÊT 1** : présenter la synthèse, puis attendre la réponse de l'utilisateur. Une carte qui cache plusieurs comportements (plusieurs activités, notion métier nouvelle, points d'entrée distincts) : proposer de garder le premier et, pour le reste, les commandes `roadmap ajouter … --apres C-nnn` que l'utilisateur lance.
+4. **ARRÊT 1** : présenter la synthèse, puis attendre la réponse de l'utilisateur. Une carte qui cache plusieurs comportements (plusieurs activités, notion métier nouvelle, points d'entrée distincts) : proposer de garder le premier et, pour le reste, les commandes `backlog ajouter … --apres C-nnn` que l'utilisateur lance.
 
 ### Questions bloquantes
 

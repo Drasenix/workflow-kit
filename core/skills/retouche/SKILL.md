@@ -48,7 +48,7 @@ Dire ce qui arrête et proposer `/raffiner` ; l'utilisateur décide de continuer
 - une migration de schéma est nécessaire ;
 - la demande laisse un choix de comportement à trancher (règle métier, cas non prévu) : ne pas le trancher seul.
 
-Un besoin nouveau qui apparaît en chemin, hors du périmètre de la retouche : ne pas élargir la retouche ; proposer `/roadmap ajouter` si le projet tient une feuille de route (`.agents/feature/ROADMAP.md`).
+Un besoin nouveau qui apparaît en chemin, hors du périmètre de la retouche : ne pas élargir la retouche ; proposer `/backlog ajouter` si le projet tient un backlog (`.agents/feature/BACKLOG.md`).
 
 ## Fin
 

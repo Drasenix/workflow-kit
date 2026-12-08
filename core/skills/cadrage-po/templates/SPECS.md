@@ -2,7 +2,7 @@
 
 > **Dossier de consolidation métier.** Ce n'est PAS une feature exécutable (pas de Progression / TDD).
 > **Temporaire** : ne fait pas foi face à la spec officielle et à la spec parallèle. Supprimé à la clôture du chantier (`/cloturer-chantier`), après report des décisions.
-> La roadmap de dev vit dans `BACKLOG.md` (même dossier) — voir § 7.
+> Le plan de livraison vit dans `LIVRAISON.md` (même dossier) — voir § 7.
 >
 > Date : <date>
 > Sources : spec officielle (`.agents/specs/spec.txt`) + spec parallèle (`SP-*`) + glossaire + exploration du code.
@@ -93,9 +93,9 @@
 
 ---
 
-## 7. Roadmap de développement
+## 7. Plan de livraison
 
-> La roadmap ordonnée des lots vit dans **`BACKLOG.md`** (même dossier).
+> L'ordre de livraison des lots vit dans **`LIVRAISON.md`** (même dossier).
 > Ce document est le **référentiel de specs** (échange cliente) : contexte, règles, US, existant, décisions.
 
 ---

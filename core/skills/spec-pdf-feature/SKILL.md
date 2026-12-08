@@ -27,7 +27,7 @@ Lecture ciblée, jamais un fichier entier.
    - **Version amendée.** Une entrée en vigueur peut porter `Amendé par` ou `Précisé par` : elle vaut telle que les entrées citées la modifient. La note décrit l'état qui résulte de l'ensemble, jamais une phrase qu'une entrée plus récente a changée (« le produit ne crée jamais de code », amendée par « il en attribue un quand le client n'en a pas » : seule la seconde existe pour la note).
    - Écart entre un `DONE-*` et une règle en vigueur : la règle prime.
 3. **Le glossaire** (`.agents/domain-glossary.md`) : les mots de la cliente. La spec officielle (`.agents/specs/spec.txt`) seulement pour situer une règle.
-4. **Jamais** : les lots à venir (`LOT-*`), les documents de chantier (`SPECS.md`, `BACKLOG.md`, `FICHE-REUNION.md`), les `PLAN-*` et `REFACTO-*`. Le code, seulement pour vérifier un libellé d'écran.
+4. **Jamais** : les lots à venir (`LOT-*`), les documents de chantier (`SPECS.md`, `LIVRAISON.md`, `FICHE-REUNION.md`), les `PLAN-*` et `REFACTO-*`. Le code, seulement pour vérifier un libellé d'écran.
 5. **Feature en partie livrée** : la note couvre les seuls `DONE-*` ; le rapport le dit.
 
 ## Règles d'écriture
