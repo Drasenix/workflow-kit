@@ -1,7 +1,7 @@
-# Feuille de route
+# Backlog
 
 > Évolutions à venir, une carte par besoin, dans l'ordre où elles seront tirées. Une carte livrée est retirée.
-> Format tenu par `workflow-kit roadmap` (skill `roadmap`) : modifier par la commande ; une retouche à la main se vérifie par `workflow-kit roadmap check`.
+> Format tenu par `workflow-kit backlog` (skill `backlog`) : modifier par la commande ; une retouche à la main se vérifie par `workflow-kit backlog check`.
 > Dernier numéro attribué : C-000
 
 ## Cadre de décision

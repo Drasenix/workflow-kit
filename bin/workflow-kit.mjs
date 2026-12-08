@@ -13,7 +13,7 @@ import { verify } from '../lib/verify.mjs';
 import { prepareWorktree } from '../lib/worktree.mjs';
 import { writeSommaireRegles } from '../lib/regles.mjs';
 import { ligneBilanTolerances, ligneTolerancesPlan } from '../lib/tolerances.mjs';
-import * as roadmap from '../lib/roadmap.mjs';
+import * as backlog from '../lib/backlog.mjs';
 
 const kitRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -28,7 +28,7 @@ const HELP = `workflow-kit <commande> [options]
                      seule ; --utilitaires : reference des utilitaires seule ; --refs : references seules ;
                      --tolerances : tolerances seules (aucune ne remonte par rapport a --base, defaut master ou main) ;
                      --conventions : regles etiquetees des fichiers-roles et sommaire des regles a jour ;
-                     --roadmap : feuille de route (roadmap check), dont les regles en attente sans suivi
+                     --backlog : backlog (backlog check), dont les regles en attente sans suivi
   regles             Genere .agents/regles-architecture.md depuis les lignes "Regle :" des tests d'architecture
   recherches <terme...>  Ligne "Recherches" du plan (etape 3) : chaque terme cherche litteralement au commit courant,
                      fichiers suivis hors .agents/ et tests/ (nombre de lignes) ; sans terme : Aucune
@@ -47,7 +47,7 @@ const HELP = `workflow-kit <commande> [options]
                      Lance depuis le checkout principal. --teardown <commande> : demontage propre au projet, lance dans
                      le worktree ; --dry-run : decrit sans rien faire ; --force : passe outre un worktree non propre ou
                      des commits non pousses (perdus)
-  roadmap <action>   Feuille de route .agents/feature/ROADMAP.md (skill roadmap), format tenu par la commande :
+  backlog <action>   Backlog .agents/feature/BACKLOG.md (skill backlog), format tenu par la commande :
                      ajouter --titre --activite [--tache] [--pour-que] --classe --etat --source [--bloque-par] [--theme] [--depend C-nnn …]
                        [--question …] [--decision …]
                        [--rang N | --apres C-nnn | --parking] : nouvelle carte (C-nnn), cree le fichier au besoin ;
@@ -113,6 +113,7 @@ const { values, positionals } = parseArgs({
     rang: { type: 'string' },
     apres: { type: 'string' },
     parking: { type: 'boolean', default: false },
+    backlog: { type: 'boolean', default: false },
     roadmap: { type: 'boolean', default: false },
     'sans-questions': { type: 'boolean', default: false },
     theme: { type: 'string' },
@@ -132,6 +133,7 @@ const [command] = positionals;
 const onConflict = values.force ? 'overwrite' : values['on-conflict'];
 
 try {
+  if (values.roadmap) throw new Error('option renommee : --backlog');
   if (values.help || !command) {
     console.log(HELP);
   } else if (command === 'init') {
@@ -147,8 +149,8 @@ try {
   } else if (command === 'check-meta') {
     const root = projectRoot(values.target || process.cwd());
     if (!root) throw new Error('check-meta : aucun dossier .agents/ trouve depuis le dossier courant (ou --target)');
-    const all = !values.spec && !values.refs && !values.utilitaires && !values.tolerances && !values.conventions && !values.roadmap;
-    process.exitCode = checkMeta(root, { spec: all || values.spec, refs: all || values.refs, utilitaires: all || values.utilitaires, tolerances: all || values.tolerances, conventions: all || values.conventions, roadmap: all || values.roadmap, base: values.base ?? null });
+    const all = !values.spec && !values.refs && !values.utilitaires && !values.tolerances && !values.conventions && !values.backlog;
+    process.exitCode = checkMeta(root, { spec: all || values.spec, refs: all || values.refs, utilitaires: all || values.utilitaires, tolerances: all || values.tolerances, conventions: all || values.conventions, backlog: all || values.backlog, base: values.base ?? null });
   } else if (command === 'regles') {
     const root = projectRoot(values.target || process.cwd());
     if (!root) throw new Error('regles : aucun dossier .agents/ trouve depuis le dossier courant (ou --target)');
@@ -176,35 +178,37 @@ try {
     process.exitCode = prepareWorktree({ target: values.target || process.cwd() });
   } else if (command === 'cloturer-recette') {
     process.exitCode = cloturerRecette({ target: values.target || process.cwd(), branche: positionals[1], teardown: values.teardown, dryRun: values['dry-run'], force: values.force });
-  } else if (command === 'roadmap') {
+  } else if (command === 'backlog') {
     const root = projectRoot(values.target || process.cwd());
-    if (!root) throw new Error('roadmap : aucun dossier .agents/ trouve depuis le dossier courant (ou --target)');
+    if (!root) throw new Error('backlog : aucun dossier .agents/ trouve depuis le dossier courant (ou --target)');
     const [, action, arg, arg2] = positionals;
     if (action === 'check') {
-      const r = roadmap.check(root);
+      const r = backlog.check(root);
       console.log(r.out);
       process.exitCode = r.code;
-    } else if (action === 'ajouter') console.log(roadmap.ajouter(root, values));
-    else if (action === 'tirer') console.log(roadmap.tirer(root, arg));
-    else if (action === 'maj') console.log(roadmap.maj(root, arg, values));
-    else if (action === 'retirer') console.log(roadmap.retirer(root, arg));
-    else if (action === 'livrer') console.log(roadmap.livrer(root, arg));
-    else if (action === 'show') console.log(roadmap.show(root, arg, { theme: values.theme }));
+    } else if (action === 'ajouter') console.log(backlog.ajouter(root, values));
+    else if (action === 'tirer') console.log(backlog.tirer(root, arg));
+    else if (action === 'maj') console.log(backlog.maj(root, arg, values));
+    else if (action === 'retirer') console.log(backlog.retirer(root, arg));
+    else if (action === 'livrer') console.log(backlog.livrer(root, arg));
+    else if (action === 'show') console.log(backlog.show(root, arg, { theme: values.theme }));
     else if (action === 'parcours') {
-      if (arg === 'ajouter') console.log(roadmap.parcoursAjouter(root, arg2, values.tache ?? []));
-      else if (arg === 'retirer') console.log(roadmap.parcoursRetirer(root, arg2, values.tache?.at(-1)));
-      else throw new Error('roadmap parcours : ajouter ou retirer (ex. roadmap parcours ajouter "Liste des dossiers" --tache "Consulter la liste")');
-    } else if (action === 'regroupements') console.log(roadmap.texteRegroupements(root));
-    else if (action === 'fusionner') console.log(roadmap.fusionner(root, arg, values.dans, { titre: values.titre }));
-    else if (action === 'defusionner') console.log(roadmap.defusionner(root, arg, values.de));
-    else if (action === 'renumeroter') console.log(roadmap.renumeroter(root, arg));
+      if (arg === 'ajouter') console.log(backlog.parcoursAjouter(root, arg2, values.tache ?? []));
+      else if (arg === 'retirer') console.log(backlog.parcoursRetirer(root, arg2, values.tache?.at(-1)));
+      else throw new Error('backlog parcours : ajouter ou retirer (ex. backlog parcours ajouter "Liste des dossiers" --tache "Consulter la liste")');
+    } else if (action === 'regroupements') console.log(backlog.texteRegroupements(root));
+    else if (action === 'fusionner') console.log(backlog.fusionner(root, arg, values.dans, { titre: values.titre }));
+    else if (action === 'defusionner') console.log(backlog.defusionner(root, arg, values.de));
+    else if (action === 'renumeroter') console.log(backlog.renumeroter(root, arg));
     else if (action === 'theme') {
-      if (arg === 'ajouter') console.log(roadmap.themeAjouter(root, arg2, values.objectif));
-      else if (arg === 'maj') console.log(roadmap.themeMaj(root, arg2, values.objectif));
-      else if (arg === 'retirer') console.log(roadmap.themeRetirer(root, arg2));
-      else throw new Error('roadmap theme : ajouter, maj ou retirer (ex. roadmap theme ajouter "Depose" --objectif "...")');
+      if (arg === 'ajouter') console.log(backlog.themeAjouter(root, arg2, values.objectif));
+      else if (arg === 'maj') console.log(backlog.themeMaj(root, arg2, values.objectif));
+      else if (arg === 'retirer') console.log(backlog.themeRetirer(root, arg2));
+      else throw new Error('backlog theme : ajouter, maj ou retirer (ex. backlog theme ajouter "Depose" --objectif "...")');
     }
-    else throw new Error('roadmap : action attendue (ajouter, tirer, maj, retirer, livrer, show, theme, parcours, regroupements, fusionner, defusionner, renumeroter, check)');
+    else throw new Error('backlog : action attendue (ajouter, tirer, maj, retirer, livrer, show, theme, parcours, regroupements, fusionner, defusionner, renumeroter, check)');
+  } else if (command === 'roadmap') {
+    throw new Error('commande renommee : workflow-kit backlog <action> (.agents/feature/BACKLOG.md, skill backlog)');
   } else {
     console.error(`Commande inconnue : ${command}\n\n${HELP}`);
     process.exitCode = 2;
