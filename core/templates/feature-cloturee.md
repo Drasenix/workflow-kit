@@ -45,7 +45,7 @@
 
 ## Dette connue
 
-> Edge cases non couverts et hors-périmètre, avec le lot ou la feature qui les reprend.
+> Edge cases non couverts et hors-périmètre, avec le lot ou la feature qui les reprend. Repris par un lot à venir : ligne recopiée dans le fichier de ce lot (§ Vigilances techniques), contrôlé par `compact --check`.
 
 | # | Edge case / sujet | Repris par | Justification |
 |---|---|---|---|
