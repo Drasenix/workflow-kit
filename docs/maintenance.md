@@ -168,6 +168,7 @@ Actions de `backlog` : `ajouter`, `tirer`, `maj`, `retirer`, `livrer`, `show`, `
 20. **Budget de texte** : les consignes lues par les agents ne dépassent pas le plafond de `lib/budget-texte.json` (hausse seulement sur décision explicite).
 21. **Backlog** (numéros jamais réutilisés, valeurs fermées, positions, cartes en cours (chevauchement), lien par l'en-tête `> Carte`, livraison et rattrapage, règles en attente sans suivi, thèmes déclarés et retirés une fois vides, dépendances, parcours, candidats au regroupement, fusion et défusion (aller-retour exact), renumérotation d'un numéro en double, valeur `Pour que`).
 22. **Reports vers un lot à venir** (edge case non couvert à la livraison, Dette connue à la compaction : recopiés dans le fichier du lot visé, qui cite le fichier d'origine ; lot clos ou introuvable non bloquant).
+23. **Références des fichiers meta depuis un worktree** (kit imbriqué en lien symbolique ignoré par git : ses chemins ne sont pas signalés ; référence morte et faute de casse toujours signalées).
 
 ## Créer un nouveau pack techno
 
